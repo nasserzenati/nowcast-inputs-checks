@@ -62,6 +62,23 @@ style.entete(s_cat["grouping"], s_cat["series"], f"From {d.fournisseur(sid)}  ·
 if inactive:
     style.note("This series no longer feeds any nowcast. It is still collected, but not checked.")
 
+# ---------- alertes de la semaine sur cette série (14.12.2026 : l'alerte mène ici, la page dit pourquoi) ----------
+_code = _codes.get(sid)
+_rapports = sorted((d.RACINE / "controle_production" / "rapports").glob("alerts_20??-??-??_public.csv"))
+if _code and _rapports:
+    try:
+        _al = pd.read_csv(_rapports[-1], sep=";", dtype=str, keep_default_na=False)
+        _al = _al[_al.series == _code]
+    except Exception:  # noqa: BLE001
+        _al = pd.DataFrame()
+    _semaine = _rapports[-1].stem[7:17]
+    if len(_al):
+        style.note(f"<b>Weekly checks of {d.fmt_date(_semaine)}: {len(_al)} alert{'s' if len(_al) > 1 else ''} on this series.</b><br>"
+                   + "<br>".join(f"&bull; <b>{escape(r.check)}</b>: {escape(r.detail)}" for _, r in _al.iterrows()))
+    else:
+        style.petit(f"No alert on this series in the weekly checks of {d.fmt_date(_semaine)}.")
+style.lien_page("\u2190 Back to the weekly checks", "controles_publics" if d.SITE else "pipeline")
+
 # ---------- fiche ----------
 poids, rang = de_l_audit("part_total_pct"), de_l_audit("rang_total")
 texte_poids = None
