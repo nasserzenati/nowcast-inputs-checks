@@ -124,18 +124,62 @@ style.tableau([("Week", ""), ("New input alerts", "ac-nombre"), ("New nowcast al
                 style.etiquette(f"{a + b + c} / {BUDGET}", "ok" if a + b + c <= BUDGET else "eleve")]
                for j, a, b, c in historique[::-1]], compact=True)
 
-# ---------- alertes ----------
-style.section("This week's alerts", "One line per series: new alerts first, then those still open from earlier weeks.")
+# ---------- alertes (14.12.2026, retour de Daniel Hopp : les séries arrêtées d'abord, de plus en plus visibles avec le
+# retard ; ce qui ne demande rien, comme le mois de révision annuelle habituel, à part et replié) ----------
+from alertes import TEMPS, niveau_retard, retard  # noqa: E402
+
+
+# production code (x_kr) -> id of the series page (merchandise_exports_south_korea), from the data dictionary
+try:
+    _dico = d.lire_dictionnaire()
+    VERS_PAGE = {c: i for i, c in _dico["unctad_code_2024"].items() if c}
+except Exception:  # noqa: BLE001
+    VERS_PAGE = {}
+
+
+def rangees(x, colonne_niveau):
+    """Clickable rows: the series name opens its page (history, versions, arrivals)."""
+    style.rangees_alertes([{
+        "badge": colonne_niveau(r), "nom": r["name"] or r.series,
+        "code": " \u00b7 ".join([r.series] + [MODELES.get(m, m) for m in str(r.models).split("+") if m]),
+        "page": "series" if r.series in VERS_PAGE else None, "params": {"id": VERS_PAGE.get(r.series)},
+        "checks": r.checks, "detail": r.detail} for _, r in x.iterrows()])
+
+
+COLS = [("Priority", "ac-serre"), ("Series", "ac-large"), ("Models", ""), ("Checks", ""), ("Detail", "ac-large")]
 if len(al):
-    par_ordre = {v[0]: v for v in SUIVI.values()}
-    lignes = [[style.etiquette(par_ordre.get(int(r.ordre), (4, "Other", "neutre"))[1], par_ordre.get(int(r.ordre), (4, "", "neutre"))[2])
-               + f"<br><span class='ac-petit'>since {escape(str(r.since))}</span>",
-               style.etiquette(NIVEAU[int(r.severity)], TON[int(r.severity)]),
-               f"{escape(r['name'])}<br><span class='ac-petit'>{escape(r.series)}</span>",
-               escape(", ".join(MODELES.get(m, m) for m in str(r.models).split("+") if m)),
-               escape(r.checks), escape(r.detail)] for _, r in par_serie.iterrows()]
-    style.tableau([("Status", "ac-serre"), ("Priority", "ac-serre"), ("Series", "ac-large"), ("Models", ""), ("Checks", ""),
-                   ("Detail", "ac-large")], lignes, compact=True)
+    al["temps"] = al.check.isin(TEMPS)
+    al["pour_info"] = al.severity <= 1
+    g = (al.groupby("series").agg(name=("name", "first"), models=("models", "first"), severity=("severity", "max"),
+                                  temps=("temps", "any"), pour_info=("pour_info", "all"), since=("first_seen", "min"),
+                                  checks=("check", lambda x: ", ".join(dict.fromkeys(x))),
+                                  detail=("detail", lambda x: "; ".join(dict.fromkeys(x))))
+           .reset_index())
+    g[["mois", "jours"]] = [retard(x) for x in g.detail]
+    arretees = g[g.temps & ~g.pour_info].copy()
+    valeurs = g[~g.temps & ~g.pour_info].copy()
+    infos = g[g.pour_info].copy()
+
+    style.section("Series stopped or late: to fix first",
+                  "Series that stopped arriving, the latest first in importance: a year or more behind is treated as "
+                  "stopped and needs a fix at the source or in the download.")
+    if len(arretees):
+        arretees["rang"] = [niveau_retard(r)[2] for _, r in arretees.iterrows()]
+        arretees = arretees.sort_values(["rang", "mois", "jours"], ascending=[True, False, False])
+        rangees(arretees, lambda r: style.etiquette(*niveau_retard(r)[:2]))
+    else:
+        style.note("<b>Every series arrived on time.</b>")
+
+    style.section("Values to check", "Unusual, impossible, repeated or rescaled values and large revisions.")
+    if len(valeurs):
+        valeurs = valeurs.sort_values(["severity", "series"], ascending=[False, True])
+        rangees(valeurs, lambda r: style.etiquette(NIVEAU[int(r.severity)], TON[int(r.severity)]))
+    else:
+        style.note("<b>No unusual value this week.</b>")
+
+    if len(infos):
+        with st.expander(f"For information, nothing to do ({len(infos)})"):
+            rangees(infos, lambda r: style.etiquette("For information", "normal"))
 else:
     style.note("<b>No alert this week.</b>")
 
@@ -152,6 +196,10 @@ if f_liste.exists():
                       [[escape(str(r["rank"])), escape(r.series), escape(r["item"]), escape(r.detail),
                         f"{float(r.weight):.1f}" if r.weight != "" else "", escape(str(r.alert))]
                        for _, r in liste.head(5).iterrows()], compact=True)
+        a_ouvrir = [s for s in dict.fromkeys(liste.head(5).series) if s in VERS_PAGE]
+        if a_ouvrir:  # each series of the list opens its page
+            for col, s in zip(st.columns(len(a_ouvrir)), a_ouvrir):
+                style.lien_page(f"{s} \u2192", "series", {"id": VERS_PAGE[s]}, col)
 
 # ---------- sorties ----------
 style.section("Published nowcasts", "What comes out of the models, in the files published on UNCTADstat: nowcast not "
@@ -166,10 +214,10 @@ if sorties:
         so["ordre"] = so.status.map(lambda x: SUIVI.get(x, (4,))[0])  # known issues (review log) go last
         so = so.sort_values(["ordre", "severity"], ascending=[True, False])
         statut = lambda s: style.etiquette(SUIVI.get(s, (4, s.capitalize(), "neutre"))[1], SUIVI.get(s, (4, "", "neutre"))[2])
-        style.tableau([("Status", "ac-serre"), ("Priority", "ac-serre"), ("Nowcast", ""), ("Period", ""), ("Check", ""),
-                       ("Detail", "ac-large")],
-                      [[statut(r.status), style.etiquette(NIVEAU[int(r.severity)], TON[int(r.severity)]), escape(r.nowcast),
-                        escape(str(r.period)), escape(r.check), escape(r.detail)] for _, r in so.iterrows()], compact=True)
+        style.rangees_alertes([{
+            "badge": style.etiquette(NIVEAU[int(r.severity)], TON[int(r.severity)]) + "<br>" + statut(r.status),
+            "nom": f"{r.nowcast} {r.period}".strip(), "code": "published nowcast", "page": "nowcasts", "params": None,
+            "checks": r.check, "detail": r.detail} for _, r in so.iterrows()])
     else:
         style.note("<b>No alert on the published nowcasts.</b>")
     style.petit(f"Published files of {d.fmt_date(sorties[-1].stem[15:25])}.")

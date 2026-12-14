@@ -99,6 +99,13 @@ CSS = """
 .ac-res-barre { height: 6px; border-radius: 3px; }
 .ac-res-pied { font-size: .8rem; color: var(--ac-discret); margin-top: .55rem; }
 
+/* Alertes en rangées cliquables (14.12.2026) */
+.ac-rangee-tete { display: grid; grid-template-columns: 1.35fr 2.3fr 4.6fr; gap: 1rem; font-size: .72rem; font-weight: 650;
+                  letter-spacing: .06em; text-transform: uppercase; color: var(--ac-discret); padding: .2rem 0 .3rem;
+                  border-bottom: 1px solid var(--ac-trait); }
+.ac-rangee-trait { border-bottom: 1px solid var(--ac-trait); margin: -.4rem 0 .2rem; }
+.ac-rangee-nom { font-weight: 600; }
+
 /* Puce de légende */
 .ac-puce { width: 11px; height: 11px; border-radius: 3px; display: inline-block; margin-right: .6rem; vertical-align: -1px; }
 
@@ -321,6 +328,36 @@ def note(texte_html):
 
 def petit(texte):
     _html(f'<div class="ac-petit">{escape(texte)}</div>')
+
+
+def lien_page(texte, page, params=None, conteneur=None):
+    """A link to another page of the app that switches page without reloading the app (st.page_link), with the
+    query of the page (series?id=...); falls back to an HTML link on an older Streamlit (14.12.2026)."""
+    c = conteneur or st
+    try:
+        c.page_link(f"vues/{page}.py", label=texte, query_params=params or None)
+    except TypeError:
+        from urllib.parse import urlencode
+        adresse = page + ("?" + urlencode(params) if params else "")
+        c.markdown(f'<a href="{escape(adresse, quote=True)}" target="_self">{escape(texte)}</a>', unsafe_allow_html=True)
+
+
+def rangees_alertes(lignes):
+    """Alerts as rows: badge (HTML), series (a link to its page when it has one, else text), checks, detail.
+    lignes: list of dicts {badge, nom, code, page, params, checks, detail}. A row is clickable: Daniel Hopp's feedback of
+    14.12.2026 (an alert takes you to the series' history)."""
+    _html('<div class="ac-rangee-tete"><span>Priority</span><span>Series</span><span>What was seen</span></div>')
+    for r in lignes:
+        c1, c2, c3 = st.columns([1.35, 2.3, 4.6], vertical_alignment="top", gap="small")
+        c1.markdown(r["badge"], unsafe_allow_html=True)
+        if r.get("page"):
+            lien_page(r["nom"], r["page"], r.get("params"), c2)
+        else:
+            c2.markdown(f"<span class='ac-rangee-nom'>{escape(r['nom'])}</span>", unsafe_allow_html=True)
+        c2.markdown(f"<span class='ac-petit'>{escape(r['code'])}</span>", unsafe_allow_html=True)
+        c3.markdown(f"<b>{escape(r['checks'])}</b><br><span class='ac-petit'>{escape(r['detail'])}</span>",
+                    unsafe_allow_html=True)
+        _html('<div class="ac-rangee-trait"></div>')
 
 
 def lien(texte, adresse):

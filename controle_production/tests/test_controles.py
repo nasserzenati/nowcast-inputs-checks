@@ -3056,6 +3056,32 @@ class Resume(unittest.TestCase):
         self.assertEqual(self.r.resumes(c, "2026-12-05")[0], "2026-12-01")  # latest on or before
 
 
+class Alertes(unittest.TestCase):
+    """Late and stopped series ranked by lateness on the public page (app_controle/alertes.py, 14.12.2026)."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ICI)), "app_controle"))
+        import alertes
+        cls.a = alertes
+
+    def ligne(self, detail, checks="late data"):
+        mois, jours = self.a.retard(detail)
+        return pd.Series({"detail": detail, "checks": checks, "mois": mois, "jours": jours})
+
+    def test_retard_lu_dans_le_detail(self):
+        self.assertEqual(self.a.retard("latest month 2023-10, 34 months behind its usual lag"), (34, 0))
+        self.assertEqual(self.a.retard("2026-11 announced for 01.12.2026, not in the database (7 days later)"), (0, 7))
+
+    def test_plus_visible_avec_le_retard(self):
+        niveaux = [self.a.niveau_retard(self.ligne(f"{m} months behind")) for m in (2, 6, 12)]
+        self.assertEqual([n[2] for n in niveaux], [2, 1, 0])
+        self.assertTrue(niveaux[2][0].startswith("Stopped"))
+        self.assertEqual(niveaux[2][1], "critique")
+        arretee = self.a.niveau_retard(self.ligne("3 months behind", "late data, probably discontinued"))
+        self.assertEqual(arretee[2], 0)
+
+
 class Secours(unittest.TestCase):
     """IN-26: input series against their validated backup source (comparer_secours.py), 14.12.2026."""
 

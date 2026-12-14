@@ -1113,7 +1113,7 @@ def main():
                 # value indices, euro area 19 services): a question for the source or the backup, not a download issue
                 if r >= C["discontinued_months"]:
                     alerte("probably discontinued", v, f"{r} months behind its usual lag (latest month {dern:%Y-%m}): "
-                           "has the producer stopped this series? Check the source, or a backup source", 2)
+                           "has the producer stopped this series? Check the source, or a backup source", 3)
 
     with garde(alerte, "ALL", "related series"):
         if d_now is not None:
