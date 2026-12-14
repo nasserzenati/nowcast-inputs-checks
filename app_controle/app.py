@@ -83,7 +83,7 @@ with st.sidebar:
         st.rerun()
     style.petit("Prototype for UNCTAD's weekly trade nowcasts. Public data only. "
                 + ("Updated each week from the public collection; code and data: "
-                   "github.com/nasserzenati/unctad-nowcast-inputs-public." if d.SITE else
+                   "github.com/nasserzenati/nowcast-inputs-checks." if d.SITE else
                    "The app only reads the files; the version base, the weekly report and the calendar are rebuilt "
                    "by the existing scripts."))
 

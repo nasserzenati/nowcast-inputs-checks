@@ -14,7 +14,7 @@ import streamlit as st
 import donnees as d
 import style
 
-GITHUB = "https://github.com/nasserzenati/unctad-nowcast-inputs-public"
+GITHUB = "https://github.com/nasserzenati/nowcast-inputs-checks"
 
 
 def details(texte_markdown, titre="Details"):

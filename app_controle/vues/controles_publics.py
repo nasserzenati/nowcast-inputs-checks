@@ -177,4 +177,4 @@ else:
     style.petit("No comparison with the backup sources yet.")
 
 style.petit("Every check, its rule and its status: page « Checks overview ». Thresholds: "
-            "controle_production/config_controles.json. Code: github.com/nasserzenati/unctad-nowcast-inputs-public.")
+            "controle_production/config_controles.json. Code: github.com/nasserzenati/nowcast-inputs-checks.")
