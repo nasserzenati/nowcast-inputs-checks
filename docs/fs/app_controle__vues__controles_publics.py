@@ -158,6 +158,11 @@ if len(al):
                                   detail=("detail", lambda x: "; ".join(dict.fromkeys(x))))
            .reset_index())
     g[["mois", "jours"]] = [retard(x) for x in g.detail]
+    # shorter detail for stopped or late series: the badge already says how late; "probably discontinued" and "silent
+    # in the nowcasts" repeat it, so only the other details are kept (all of them if nothing else is left)
+    REDITES = {"probably discontinued", "silent in the nowcasts"}
+    _court = al[~al.check.isin(REDITES)].groupby("series").detail.apply(lambda x: "; ".join(dict.fromkeys(x)))
+    g["detail"] = [(_court.get(s) or d_) if t_ else d_ for s, d_, t_ in zip(g.series, g.detail, g.temps)]
     arretees = g[g.temps & ~g.pour_info].copy()
     valeurs = g[~g.temps & ~g.pour_info].copy()
     infos = g[g.pour_info].copy()
