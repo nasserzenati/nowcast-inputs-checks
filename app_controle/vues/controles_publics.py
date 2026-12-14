@@ -128,7 +128,7 @@ style.tableau([("Week", ""), ("New input alerts", "ac-nombre"), ("New nowcast al
 
 # ---------- alertes (14.12.2026, retour de Daniel Hopp : les séries arrêtées d'abord, de plus en plus visibles avec le
 # retard ; ce qui ne demande rien, comme le mois de révision annuelle habituel, à part et replié) ----------
-from alertes import TEMPS, niveau_retard, retard  # noqa: E402
+from alertes import TEMPS, echecs_collecte, niveau_retard, retard  # noqa: E402
 
 
 # production code (x_kr) -> id of the series page (merchandise_exports_south_korea), from the data dictionary
@@ -165,6 +165,26 @@ if len(al):
     style.section("Series stopped or late: to fix first",
                   "Series that stopped arriving, the latest first in importance: a year or more behind is treated as "
                   "stopped and needs a fix at the source or in the download.")
+    # the collection code itself failing (Daniel Hopp, 14.12.2026): read in the daily collection log, not in the data
+    try:
+        _journal = pd.read_csv(d.COLLECTE / "archive" / "journal.csv", sep=";", dtype=str, keep_default_na=False)
+        _echecs = echecs_collecte(_journal, jour)
+        _jour_coll = _journal[_journal.date <= jour].date.max()
+    except Exception:  # noqa: BLE001
+        _echecs, _jour_coll = None, None
+    if _echecs is not None and len(_echecs):
+        _cat = d.lire_catalogue()
+        style.rangees_alertes([{
+            "badge": style.etiquette(f"Download failing \u00b7 {int(r.jours)} day{'s' if r.jours > 1 else ''}",
+                                     "critique" if r.jours >= 3 else "eleve"),
+            "nom": _cat.at[r.serie, "series"] if r.serie in _cat.index else r.serie, "code": r.serie,
+            "page": "series" if r.serie in _cat.index else None, "params": {"id": r.serie},
+            "checks": "download failed in the collection",
+            "detail": f"{r.erreur}; last successful download {d.fmt_date(r.dernier_succes) if r.dernier_succes else 'never'}"}
+            for _, r in _echecs.sort_values("jours", ascending=False).iterrows()])
+    elif _jour_coll:
+        style.petit(f"Collection code: every series downloaded without error on {d.fmt_date(_jour_coll)}, the last "
+                    "collection day of this week.")
     if len(arretees):
         arretees["rang"] = [niveau_retard(r)[2] for _, r in arretees.iterrows()]
         arretees = arretees.sort_values(["rang", "mois", "jours"], ascending=[True, False, False])

@@ -24,3 +24,29 @@ def niveau_retard(r):
     if r.jours:
         return f"Behind \u00b7 {r.jours} days", "normal", 3
     return "Not updated", "normal", 3
+
+
+OK_COLLECTE = {"ok", "inchangée", "modifiée"}
+
+
+def echecs_collecte(journal, jour):
+    """Download failures of the public collection (collecte_entrees/archive/journal.csv), Daniel Hopp's ideal case of
+    14.12.2026: an alert from the collection code failing, not from the data being late. For each series whose last
+    collected day on or before `jour` ended in failure (no successful pass that day), the number of failing days in a row,
+    the last success and the last error. Days with only manual or information rows do not count either way."""
+    import pandas as pd
+    j = journal[journal.date <= jour]
+    j = j[j.statut.isin(OK_COLLECTE | {"échec"})]
+    if j.empty:
+        return pd.DataFrame(columns=["serie", "jours", "dernier_succes", "erreur"])
+    par_jour = j.groupby(["serie", "date"]).statut.apply(lambda s: bool(set(s) & OK_COLLECTE)).reset_index(name="ok")
+    out = []
+    for serie, g in par_jour.sort_values("date").groupby("serie"):
+        if g.ok.iloc[-1]:
+            continue
+        reussis = g[g.ok]
+        depuis = g[g.date > reussis.date.max()] if len(reussis) else g
+        erreur = j[(j.serie == serie) & (j.statut == "échec")].detail.iloc[-1]
+        out.append({"serie": serie, "jours": len(depuis),
+                    "dernier_succes": reussis.date.max() if len(reussis) else "", "erreur": erreur})
+    return pd.DataFrame(out, columns=["serie", "jours", "dernier_succes", "erreur"])

@@ -3081,6 +3081,19 @@ class Alertes(unittest.TestCase):
         mois, jours = self.a.retard(detail)
         return pd.Series({"detail": detail, "checks": checks, "mois": mois, "jours": jours})
 
+    def journal(self, lignes):
+        return pd.DataFrame(lignes, columns=["date", "serie", "statut", "detail"])
+
+    def test_echec_de_telechargement_jours_de_suite(self):
+        j = self.journal([("2026-12-01", "a", "ok", ""), ("2026-12-02", "a", "échec", "HTTP 503"),
+                          ("2026-12-03", "a", "échec", "HTTP 503"), ("2026-12-03", "b", "échec", "timeout"),
+                          ("2026-12-03", "b", "ok", "")])  # b failed then succeeded the same day: fine
+        e = self.a.echecs_collecte(j, "2026-12-03")
+        self.assertEqual(e.serie.tolist(), ["a"])
+        self.assertEqual(int(e.jours.iloc[0]), 2)
+        self.assertEqual(e.dernier_succes.iloc[0], "2026-12-01")
+        self.assertEqual(self.a.echecs_collecte(j, "2026-12-01").serie.tolist(), [])
+
     def test_retard_lu_dans_le_detail(self):
         self.assertEqual(self.a.retard("latest month 2023-10, 34 months behind its usual lag"), (34, 0))
         self.assertEqual(self.a.retard("2026-11 announced for 01.12.2026, not in the database (7 days later)"), (0, 7))

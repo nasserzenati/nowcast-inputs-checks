@@ -78,4 +78,5 @@ IN-42;Inputs;Treatment (proposal);Correction proposal for each flagged value: un
 IN-43;Inputs;Treatment (automatic);Corrected copy of the week's databases: scale errors undone and impossible values left empty, written beside the reports with a log of every cell. The originals are never changed and the model keeps reading them;3;;Done;;copie_corrigee.py, controle_hebdo.py, evaluation/rejeu_copie_corrigee.py, tests_aveugles/copie_aveugle.py;Done
 IN-44;Inputs;Revisions;Values removed from the history (past values present last week, empty now);1;;Done;;controle_hebdo.py;Done
 IN-45;Inputs;Revisions;Values added to the history (past months filled in that were empty last week);1;;Done;;controle_hebdo.py;Done
+IN-46;Inputs;Timeliness;Download failing in the public collection (the collection code itself, from its daily log);0;;Tested;;app_controle/alertes.py;Done
 OPS-16;Operation;Usability;Weekly alert load against the agreed budget (new alerts a week);;;Done;;app_controle/vues/controles_publics.py, config_controles.json;Done

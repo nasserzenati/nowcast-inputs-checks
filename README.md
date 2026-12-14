@@ -55,6 +55,7 @@ API keys (FRED, WTO) are read from `collecte_entrees/.cle_fred` and `.cle_omc` i
   37-64% of cases on the public bench. The weekly ranked list is there for the modest errors that matter.
 - **A one-month dating shift** is found only by comparing two sources.
 - **Thresholds are provisional**: the final tuning follows the thesis protocol, on public data 2010-2019.
-- **Most alerts come from the data** (a series later than usual), not from the download code failing. When the
-  collection pipeline is rebuilt, each download error should be reported directly.
+- **Most alerts on the production data come from the data** (a series later than usual), not from the download code
+  failing. For the public collection, the download errors are read from its own daily log and shown first. When the
+  production pipeline is rebuilt, each download error should be reported directly.
 - Code comments and some working notes are in French.
