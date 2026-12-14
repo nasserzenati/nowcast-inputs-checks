@@ -1,0 +1,5 @@
+date;check;nowcast;period;series;detail;severity;target;month;value;base;part;ref;mode;first_seen;reopened;reopened_skip;closed_severity;status;closed
+2026-12-01;no new run;ALL;;;latest run is 2026-12-01, 13 days old;3;ALL;;;;;;state;2026-12-01;;;;new;
+2026-12-01;not published;GDP;;;"missing from the files of 2026-12-01; last published on 2026-11-03";3;GDP;;;;;;state;2026-12-01;;;;new;
+2026-12-01;one series;Merchandise, values;2026Q4;Merchandise exports - Merchandise exports, India;"Merchandise exports - Merchandise exports, India: +1.02 pt (90% of the week's news); check this input";2;Merchandise, values 2026Q4;;;;Merchandise exports - Merchandise exports, India;;event;2026-12-01;;;;new;
+2026-12-01;one input dominates the period;Services;2026Q4;Export volumes - Export volumes, Africa and Middle East;"Export volumes - Export volumes, Africa and Middle East: -2.61 pt since 2026-09-08, 67% of the news of 12 runs; check this input";2;Services 2026Q4;;;;Export volumes - Export volumes, Africa and Middle East;;state;2026-12-01;;;;new;

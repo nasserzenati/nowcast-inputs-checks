@@ -1,0 +1,142 @@
+serie,groupe,source,nowcast,cible,impact_pp,semaines,plus_forte_pp,semaine_plus_forte
+"Business confidence index, China",Economic sentiment,OECD,"Marchandises, volume",T3 2026,0.0184,3,0.0161,2026-09-08
+"Business confidence index, China",Economic sentiment,OECD,"Marchandises, volume",T4 2026,0.0362,2,0.0268,2026-09-08
+"Business confidence index, Germany",Economic sentiment,OECD,PIB mondial,Année 2026,0.0056,4,0.0035,2026-09-08
+"Business confidence index, United Kingdom",Economic sentiment,OECD,"Marchandises, volume",T3 2026,0.0641,4,0.0361,2026-07-14
+"Business confidence index, United Kingdom",Economic sentiment,OECD,"Marchandises, volume",T4 2026,0.1387,4,0.0762,2026-10-13
+"Consumer confidence index, China",Economic sentiment,OECD,"Marchandises, volume",T3 2026,0.011,4,0.0066,2026-06-09
+"Consumer confidence index, China",Economic sentiment,OECD,"Marchandises, volume",T4 2026,0.0052,2,0.004,2026-09-08
+"Consumer confidence index, South Korea",Economic sentiment,OECD,PIB mondial,Année 2026,0.007,4,0.0043,2026-07-14
+"Container throughput, Hong Kong port",Port traffic,Port of Hong Kong,Services,T3 2026,0.1007,5,0.0448,2026-06-16
+"Container throughput, Hong Kong port",Port traffic,Port of Hong Kong,Services,T4 2026,0.2271,3,0.1776,2026-09-22
+"Export volume of goods and services incl. forecasts, Germany",Export volumes,OECD,PIB mondial,Année 2026,0.0099,2,0.0066,2026-09-01
+"Export volume of goods and services incl. forecasts, Japan",Export volumes,OECD,"Marchandises, valeur",T3 2026,0.0015,1,0.0015,2026-09-01
+"Export volume of goods and services incl. forecasts, Japan",Export volumes,OECD,"Marchandises, valeur",T4 2026,0.0054,1,0.0054,2026-12-01
+"Export volumes, Africa and Middle East",Export volumes,CPB,Services,T3 2026,1.9876,1,1.9876,2026-11-03
+"Export volumes, Africa and Middle East",Export volumes,CPB,Services,T4 2026,2.6141,1,2.6141,2026-11-03
+"Export volumes, Eastern Europe and CIS",Export volumes,CPB,"Marchandises, valeur",T3 2026,0.759,1,0.759,2026-11-03
+"Export volumes, Eastern Europe and CIS",Export volumes,CPB,"Marchandises, valeur",T4 2026,0.3114,1,0.3114,2026-11-03
+"Export volumes, Japan",Export volumes,CPB,"Marchandises, valeur",T3 2026,0.0618,1,0.0618,2026-11-03
+"Export volumes, Japan",Export volumes,CPB,"Marchandises, valeur",T4 2026,0.0373,1,0.0373,2026-11-03
+"Export volumes, World",Export volumes,CPB,"Marchandises, valeur",T3 2026,0.0963,1,0.0963,2026-11-03
+"Export volumes, World",Export volumes,CPB,"Marchandises, valeur",T4 2026,0.0183,1,0.0183,2026-11-03
+"Export volumes, World",Export volumes,CPB,"Marchandises, volume",T3 2026,0.0837,1,0.0837,2026-11-03
+"Export volumes, World",Export volumes,CPB,"Marchandises, volume",T4 2026,0.1595,1,0.1595,2026-11-03
+"Export volumes, emerging Asia",Export volumes,CPB,"Marchandises, valeur",T3 2026,0.179,1,0.179,2026-11-03
+"Export volumes, emerging Asia",Export volumes,CPB,"Marchandises, valeur",T4 2026,0.027,1,0.027,2026-11-03
+"Export volumes, emerging Asia",Export volumes,CPB,"Marchandises, volume",T3 2026,0.4018,1,0.4018,2026-11-03
+"Export volumes, emerging Asia",Export volumes,CPB,"Marchandises, volume",T4 2026,0.2432,1,0.2432,2026-11-03
+"Exports of services, France",Services trade,Eurostat,"Marchandises, valeur",T3 2026,0.1662,6,0.0695,2026-07-07
+"Exports of services, France",Services trade,Eurostat,"Marchandises, valeur",T4 2026,0.1966,3,0.101,2026-09-22
+"Exports of services, United States",Services trade,FRED,Services,T3 2026,0.5765,6,0.2318,2026-09-08
+"Exports of services, United States",Services trade,FRED,Services,T4 2026,0.1783,3,0.076,2026-10-13
+"GDP volume incl. forecasts, United Kingdom",GDP,OECD,PIB mondial,Année 2026,0.0041,2,0.003,2026-09-01
+Impact des révisions (toutes séries),Révisions,—,"Marchandises, valeur",T3 2026,0.4774,22,0.0773,2026-11-10
+Impact des révisions (toutes séries),Révisions,—,"Marchandises, valeur",T4 2026,0.1675,14,0.0858,2026-10-27
+Impact des révisions (toutes séries),Révisions,—,"Marchandises, volume",T3 2026,0.4059,21,0.1354,2026-10-06
+Impact des révisions (toutes séries),Révisions,—,"Marchandises, volume",T4 2026,0.2062,14,0.0632,2026-11-10
+Impact des révisions (toutes séries),Révisions,—,PIB mondial,Année 2026,0.1402,17,0.0737,2026-06-09
+Impact des révisions (toutes séries),Révisions,—,Services,T3 2026,0.6001,21,0.2041,2026-09-08
+Impact des révisions (toutes séries),Révisions,—,Services,T4 2026,0.1955,13,0.056,2026-09-08
+"Industrial production index, Brazil",Industrial production,IBGE,"Marchandises, valeur",T3 2026,0.2078,6,0.0897,2026-07-07
+"Industrial production index, Brazil",Industrial production,IBGE,"Marchandises, valeur",T4 2026,0.18,4,0.1243,2026-09-08
+"Industrial production index, Germany",Industrial production,OECD,"Marchandises, volume",T3 2026,0.3967,6,0.2191,2026-09-29
+"Industrial production index, Germany",Industrial production,OECD,"Marchandises, volume",T4 2026,0.2281,3,0.1508,2026-11-17
+"Industrial production index, Italy",Industrial production,OECD,"Marchandises, valeur",T3 2026,0.079,6,0.0288,2026-09-01
+"Industrial production index, Italy",Industrial production,OECD,"Marchandises, valeur",T4 2026,0.0394,3,0.0202,2026-11-17
+"Industrial production index, Italy",Industrial production,OECD,"Marchandises, volume",T3 2026,0.116,6,0.0411,2026-09-01
+"Industrial production index, Italy",Industrial production,OECD,"Marchandises, volume",T4 2026,0.0534,3,0.0315,2026-11-17
+"Industrial production index, Japan",Industrial production,OECD,PIB mondial,Année 2026,0.0897,5,0.0617,2026-10-27
+"Industrial production index, Mexico",Industrial production,OECD,Services,T3 2026,0.0626,6,0.0194,2026-11-17
+"Industrial production index, Mexico",Industrial production,OECD,Services,T4 2026,0.065,3,0.0445,2026-11-17
+"Industrial production index, South Korea",Industrial production,OECD,"Marchandises, valeur",T3 2026,0.6732,6,0.3261,2026-11-10
+"Industrial production index, South Korea",Industrial production,OECD,"Marchandises, valeur",T4 2026,0.3597,4,0.1222,2026-12-08
+"Manufacturers' new orders, United States",Manufacturing,FRED,"Marchandises, valeur",T3 2026,0.1361,6,0.0368,2026-06-09
+"Manufacturers' new orders, United States",Manufacturing,FRED,"Marchandises, valeur",T4 2026,0.0899,4,0.0555,2026-11-10
+"Manufacturers' shipments, United States",Manufacturing,FRED,"Marchandises, valeur",T3 2026,0.1098,6,0.0337,2026-07-07
+"Manufacturers' shipments, United States",Manufacturing,FRED,"Marchandises, valeur",T4 2026,0.0983,4,0.0446,2026-12-08
+"Manufacturers' shipments, United States",Manufacturing,FRED,"Marchandises, volume",T3 2026,0.1311,6,0.0498,2026-11-10
+"Manufacturers' shipments, United States",Manufacturing,FRED,"Marchandises, volume",T4 2026,0.1,4,0.0561,2026-12-08
+"Manufacturers' shipments, United States",Manufacturing,FRED,PIB mondial,Année 2026,0.0475,5,0.0161,2026-06-09
+"Manufacturing business activity confidence indicator, Germany",Manufacturing,OECD,"Marchandises, valeur",T3 2026,0.0907,4,0.0372,2026-09-08
+"Manufacturing business activity confidence indicator, Germany",Manufacturing,OECD,"Marchandises, valeur",T4 2026,0.0813,4,0.0288,2026-10-06
+"Manufacturing business activity confidence indicator, Germany",Manufacturing,OECD,PIB mondial,Année 2026,0.0265,5,0.0131,2026-09-08
+"Manufacturing business activity confidence indicator, Poland",Manufacturing,OECD,Services,T3 2026,0.0935,4,0.0385,2026-06-09
+"Manufacturing business activity confidence indicator, Poland",Manufacturing,OECD,Services,T4 2026,0.0485,4,0.0192,2026-10-06
+"Manufacturing employment future tendency, Germany",Manufacturing,OECD,Services,T3 2026,0.0871,4,0.0737,2026-09-08
+"Manufacturing employment future tendency, Germany",Manufacturing,OECD,Services,T4 2026,0.0184,4,0.0093,2026-09-08
+"Manufacturing employment future tendency, Italy",Manufacturing,OECD,"Marchandises, valeur",T3 2026,0.035,5,0.0249,2026-09-08
+"Manufacturing employment future tendency, Italy",Manufacturing,OECD,"Marchandises, valeur",T4 2026,0.0324,4,0.0228,2026-09-08
+"Manufacturing employment future tendency, Italy",Manufacturing,OECD,"Marchandises, volume",T3 2026,0.1541,5,0.0557,2026-07-07
+"Manufacturing employment future tendency, Italy",Manufacturing,OECD,"Marchandises, volume",T4 2026,0.2887,4,0.2427,2026-09-08
+"Manufacturing employment future tendency, Netherlands",Manufacturing,OECD,"Marchandises, volume",T3 2026,0.1895,4,0.1622,2026-09-08
+"Manufacturing employment future tendency, Netherlands",Manufacturing,OECD,"Marchandises, volume",T4 2026,0.4004,4,0.2187,2026-09-08
+"Manufacturing export order books, France",Manufacturing,OECD,"Marchandises, volume",T3 2026,0.1479,4,0.0968,2026-09-08
+"Manufacturing export order books, France",Manufacturing,OECD,"Marchandises, volume",T4 2026,0.3794,4,0.2644,2026-11-03
+"Manufacturing export order books, Germany",Manufacturing,OECD,PIB mondial,Année 2026,0.1309,5,0.0561,2026-09-08
+"Manufacturing export order books, Germany",Manufacturing,OECD,Services,T3 2026,0.1019,4,0.0491,2026-09-08
+"Manufacturing export order books, Germany",Manufacturing,OECD,Services,T4 2026,0.0948,4,0.0555,2026-11-03
+"Manufacturing export order books, Italy",Manufacturing,OECD,"Marchandises, volume",T3 2026,0.1135,5,0.0595,2026-10-06
+"Manufacturing export order books, Italy",Manufacturing,OECD,"Marchandises, volume",T4 2026,0.0522,4,0.0275,2026-09-08
+"Manufacturing export order books, Netherlands",Manufacturing,OECD,"Marchandises, valeur",T3 2026,0.0117,4,0.0056,2026-09-08
+"Manufacturing export order books, Netherlands",Manufacturing,OECD,"Marchandises, valeur",T4 2026,0.0178,4,0.0067,2026-10-06
+"Manufacturing export order books, Netherlands",Manufacturing,OECD,Services,T3 2026,0.0137,4,0.0066,2026-09-08
+"Manufacturing export order books, Netherlands",Manufacturing,OECD,Services,T4 2026,0.0215,4,0.0116,2026-10-06
+"Manufacturing order books, Germany",Manufacturing,OECD,PIB mondial,Année 2026,0.0692,5,0.0324,2026-09-08
+"Manufacturing order books, Germany",Manufacturing,OECD,Services,T3 2026,0.0322,4,0.0187,2026-07-07
+"Manufacturing order books, Germany",Manufacturing,OECD,Services,T4 2026,0.0417,4,0.0181,2026-09-08
+"Manufacturing order books, Netherlands",Manufacturing,OECD,PIB mondial,Année 2026,0.0357,5,0.0111,2026-09-08
+"Manufacturing order books, Netherlands",Manufacturing,OECD,Services,T3 2026,0.0132,4,0.0061,2026-06-09
+"Manufacturing order books, Netherlands",Manufacturing,OECD,Services,T4 2026,0.0297,4,0.0158,2026-09-08
+"Manufacturing order books, United States",Manufacturing,OECD,Services,T3 2026,0.188,5,0.074,2026-10-06
+"Manufacturing order books, United States",Manufacturing,OECD,Services,T4 2026,0.0979,4,0.044,2026-09-08
+"Merchandise exports, Canada",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,0.3937,6,0.1629,2026-09-08
+"Merchandise exports, Canada",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.3406,3,0.1667,2026-11-10
+"Merchandise exports, Canada",Merchandise exports,OECD,PIB mondial,Année 2026,0.0774,5,0.0492,2026-09-08
+"Merchandise exports, France",Merchandise exports,OECD,Services,T3 2026,1.1452,6,0.5835,2026-08-11
+"Merchandise exports, France",Merchandise exports,OECD,Services,T4 2026,0.1577,3,0.0746,2026-11-17
+"Merchandise exports, Germany",Merchandise exports,OECD,PIB mondial,Année 2026,0.0798,5,0.0345,2026-08-25
+"Merchandise exports, India",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,2.3553,6,0.7223,2026-06-09
+"Merchandise exports, India",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,1.3863,3,1.0223,2026-12-01
+"Merchandise exports, India",Merchandise exports,OECD,"Marchandises, volume",T3 2026,1.0812,6,0.8192,2026-06-09
+"Merchandise exports, India",Merchandise exports,OECD,"Marchandises, volume",T4 2026,0.4086,3,0.3115,2026-12-01
+"Merchandise exports, Japan",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,0.1693,5,0.1021,2026-09-22
+"Merchandise exports, Japan",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.1049,3,0.0998,2026-11-24
+"Merchandise exports, Netherlands",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,0.3042,6,0.1096,2026-06-16
+"Merchandise exports, Netherlands",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.0736,3,0.0687,2026-11-17
+"Merchandise exports, OECD",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,0.2498,6,0.0768,2026-11-03
+"Merchandise exports, OECD",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.1008,3,0.0775,2026-12-01
+"Merchandise exports, OECD",Merchandise exports,OECD,"Marchandises, volume",T3 2026,0.1148,6,0.0538,2026-09-29
+"Merchandise exports, OECD",Merchandise exports,OECD,"Marchandises, volume",T4 2026,0.1185,3,0.1028,2026-12-01
+"Merchandise exports, Singapore",Merchandise exports,Singapore DOS,"Marchandises, valeur",T3 2026,0.1021,1,0.1021,2026-11-03
+"Merchandise exports, Singapore",Merchandise exports,Singapore DOS,"Marchandises, valeur",T4 2026,1.4742,2,1.3476,2026-11-17
+"Merchandise exports, South Korea",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,1.4625,5,0.7729,2026-10-27
+"Merchandise exports, South Korea",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.6234,3,0.4889,2026-10-27
+"Merchandise exports, United Kingdom",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,1.0976,6,0.4057,2026-08-18
+"Merchandise exports, United Kingdom",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.2633,3,0.1688,2026-11-17
+"Merchandise exports, United Kingdom",Merchandise exports,OECD,Services,T3 2026,2.1301,6,0.9396,2026-08-18
+"Merchandise exports, United Kingdom",Merchandise exports,OECD,Services,T4 2026,0.4834,3,0.3402,2026-11-17
+"Merchandise exports, United States",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,0.5159,6,0.1934,2026-09-08
+"Merchandise exports, United States",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.0934,3,0.0585,2026-11-10
+"Merchandise exports, World",Merchandise exports,WTO,"Marchandises, volume",T3 2026,0.1636,2,0.1078,2026-07-07
+"Merchandise exports, World",Merchandise exports,WTO,"Marchandises, volume",T4 2026,0.1472,1,0.1472,2026-10-13
+"Retail trade index, volume, Brazil",Retail trade,OECD,PIB mondial,Année 2026,0.0231,5,0.0149,2026-07-07
+"Retail trade index, volume, Canada",Retail trade,OECD,PIB mondial,Année 2026,0.0494,4,0.0206,2026-10-13
+"Retail trade index, volume, Germany",Retail trade,OECD,Services,T3 2026,0.6507,4,0.4848,2026-11-10
+"Retail trade index, volume, Germany",Retail trade,OECD,Services,T4 2026,0.2974,2,0.2322,2026-11-10
+"Retail trade index, volume, Japan",Retail trade,OECD,Services,T3 2026,0.3101,4,0.1842,2026-09-01
+"Retail trade index, volume, Japan",Retail trade,OECD,Services,T4 2026,0.0391,2,0.0348,2026-12-08
+"Retail trade index, volume, United Kingdom",Retail trade,OECD,PIB mondial,Année 2026,0.0461,6,0.0111,2026-09-01
+"Service confidence indicator, France",Economic sentiment,OECD,Services,T3 2026,0.0705,4,0.0293,2026-09-08
+"Service confidence indicator, France",Economic sentiment,OECD,Services,T4 2026,0.1311,4,0.0524,2026-12-01
+"Services production index, Brazil",Services production,IBGE,Services,T3 2026,0.1451,6,0.0344,2026-10-20
+"Services production index, Brazil",Services production,IBGE,Services,T4 2026,0.0917,3,0.0475,2026-10-20
+"Services production index, United Kingdom",Services production,ONS,"Marchandises, volume",T3 2026,0.0156,6,0.0079,2026-06-16
+"Services production index, United Kingdom",Services production,ONS,"Marchandises, volume",T4 2026,0.0061,3,0.0055,2026-09-15
+"Total air freight, Hong Kong airport",Port traffic,Hong Kong International Airport,"Marchandises, valeur",T3 2026,0.0336,5,0.0198,2026-08-25
+"Total air freight, Hong Kong airport",Port traffic,Hong Kong International Airport,"Marchandises, valeur",T4 2026,0.0263,3,0.0215,2026-11-17
+"Unit value of exports, World",Merchandise exports,CPB,"Marchandises, valeur",T3 2026,0.0245,1,0.0245,2026-11-03
+"Unit value of exports, World",Merchandise exports,CPB,"Marchandises, valeur",T4 2026,0.0136,1,0.0136,2026-11-03
+"Unit value of exports, World",Merchandise exports,CPB,"Marchandises, volume",T3 2026,0.1102,1,0.1102,2026-11-03
+"Unit value of exports, World",Merchandise exports,CPB,"Marchandises, volume",T4 2026,0.0024,1,0.0024,2026-11-03
+"Unit value of exports, World",Merchandise exports,CPB,PIB mondial,Année 2026,0.0497,1,0.0497,2026-11-03

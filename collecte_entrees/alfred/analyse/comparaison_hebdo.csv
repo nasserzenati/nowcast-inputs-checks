@@ -1,0 +1,70 @@
+semaine;nowcast;impact_T3_pp;impact_T4_pp;periode_couverte;series_revisees;somme_max_en_variations_typiques;series_principales
+2026-06-09;merch_vol;-0.0123;;4 séries FRED (ALFRED);1;0.1188;Manufacturers' shipments, United States (0.12)
+2026-06-09;merch_val;-0.0053;;4 séries FRED (ALFRED);2;0.1827;"Manufacturers' shipments, United States (0.12); Manufacturers' new orders, United States (0.06)"
+2026-06-09;serv;-0.0165;;4 séries FRED (ALFRED);1;1.0326;Exports of services, United States (1.03)
+2026-06-16;merch_vol;;;4 séries FRED (ALFRED);0;0.0;
+2026-06-16;merch_val;0.0147;;4 séries FRED (ALFRED);0;0.0;
+2026-06-16;serv;0.1113;;4 séries FRED (ALFRED);0;0.0;
+2026-07-07;merch_vol;-0.0066;;4 séries FRED (ALFRED);1;0.279;Manufacturers' shipments, United States (0.28)
+2026-07-07;merch_val;0.0246;;4 séries FRED (ALFRED);2;0.5269;"Manufacturers' shipments, United States (0.28); Manufacturers' new orders, United States (0.25)"
+2026-07-07;serv;0.0049;;4 séries FRED (ALFRED);1;0.4378;Exports of services, United States (0.44)
+2026-07-14;merch_vol;0.0106;;4 séries FRED (ALFRED);0;0.0;
+2026-07-14;merch_val;0.0119;;4 séries FRED (ALFRED);0;0.0;
+2026-07-14;serv;0.0101;;4 séries FRED (ALFRED);0;0.0;
+2026-07-21;merch_vol;0.0004;;4 séries FRED (ALFRED);1;0.623;Retail trade index, value, United States (0.62)
+2026-07-21;merch_val;0.0747;;4 séries FRED (ALFRED);0;0.0;
+2026-07-21;serv;0.014;;4 séries FRED (ALFRED);0;0.0;
+2026-07-28;merch_vol;0.0105;;4 séries FRED (ALFRED);0;0.0;
+2026-07-28;merch_val;0.0022;;4 séries FRED (ALFRED);0;0.0;
+2026-07-28;serv;0.0007;;4 séries FRED (ALFRED);0;0.0;
+2026-08-11;merch_vol;-0.0006;;4 séries FRED (ALFRED);0;0.0;
+2026-08-11;merch_val;0.0271;;4 séries FRED (ALFRED);0;0.0;
+2026-08-11;serv;-0.0411;;4 séries FRED (ALFRED);0;0.0;
+2026-08-18;merch_vol;0.001;;4 séries FRED (ALFRED);1;0.1582;Retail trade index, value, United States (0.16)
+2026-08-18;merch_val;0.0123;;4 séries FRED (ALFRED);0;0.0;
+2026-08-18;serv;0.0403;;4 séries FRED (ALFRED);0;0.0;
+2026-08-25;merch_vol;-0.0011;;4 séries FRED (ALFRED);0;0.0;
+2026-08-25;merch_val;-0.0287;;4 séries FRED (ALFRED);0;0.0;
+2026-08-25;serv;0.0307;;4 séries FRED (ALFRED);0;0.0;
+2026-09-01;merch_vol;0.0119;;4 séries FRED (ALFRED);0;0.0;
+2026-09-01;merch_val;-0.0063;;4 séries FRED (ALFRED);0;0.0;
+2026-09-01;serv;-0.0031;;4 séries FRED (ALFRED);0;0.0;
+2026-09-08;merch_vol;-0.0151;-0.0038;4 séries FRED (ALFRED);1;0.1967;Manufacturers' shipments, United States (0.20)
+2026-09-08;merch_val;0.002;-0.0003;4 séries FRED (ALFRED);2;0.2503;"Manufacturers' shipments, United States (0.20); Manufacturers' new orders, United States (0.05)"
+2026-09-08;serv;0.2041;0.056;4 séries FRED (ALFRED);1;1.2866;Exports of services, United States (1.29)
+2026-09-15;merch_vol;0.0005;0.0001;4 séries FRED (ALFRED);0;0.0;
+2026-09-15;merch_val;0.0007;-0.0;4 séries FRED (ALFRED);0;0.0;
+2026-09-15;serv;0.0029;0.0015;4 séries FRED (ALFRED);0;0.0;
+2026-09-22;merch_vol;0.0002;-0.0003;4 séries FRED (ALFRED);1;0.3854;Retail trade index, value, United States (0.39)
+2026-09-22;merch_val;0.0333;0.0003;4 séries FRED (ALFRED);0;0.0;
+2026-09-22;serv;0.0003;0.0028;4 séries FRED (ALFRED);0;0.0;
+2026-09-29;merch_vol;0.0244;-0.0049;4 séries FRED (ALFRED);1;0.8684;Retail trade index, value, United States (0.87)
+2026-09-29;merch_val;0.0104;0.0007;4 séries FRED (ALFRED);0;0.0;
+2026-09-29;serv;-0.0007;-0.001;4 séries FRED (ALFRED);0;0.0;
+2026-10-06;merch_vol;-0.1354;0.0449;4 séries FRED (ALFRED);1;0.0269;Manufacturers' shipments, United States (0.03)
+2026-10-06;merch_val;0.0016;-0.0001;4 séries FRED (ALFRED);2;0.057;"Manufacturers' new orders, United States (0.03); Manufacturers' shipments, United States (0.03)"
+2026-10-06;serv;-0.0191;-0.0174;4 séries FRED (ALFRED);1;0.1726;Exports of services, United States (0.17)
+2026-10-13;merch_vol;-0.0236;-0.0036;4 séries FRED (ALFRED);0;0.0;
+2026-10-13;merch_val;0.0137;0.0056;4 séries FRED (ALFRED);0;0.0;
+2026-10-13;serv;-0.0464;-0.0155;4 séries FRED (ALFRED);0;0.0;
+2026-10-20;merch_vol;-0.0038;-0.0046;4 séries FRED (ALFRED);1;0.1663;Retail trade index, value, United States (0.17)
+2026-10-20;merch_val;-0.0107;-0.0041;4 séries FRED (ALFRED);0;0.0;
+2026-10-20;serv;0.0211;0.0053;4 séries FRED (ALFRED);0;0.0;
+2026-10-27;merch_vol;-0.0026;-0.0017;65 séries;0;0.0;
+2026-10-27;merch_val;-0.0602;0.0858;65 séries;0;0.0;
+2026-10-27;serv;-0.0051;-0.0032;65 séries;0;0.0;
+2026-11-03;merch_vol;0.031;0.0335;65 séries;5;1.0457;"Manufacturing export order books, France (0.42); Industrial production index, Italy (0.36); Manufacturers' shipments, United States (0.14)"
+2026-11-03;merch_val;0.0004;0.0001;65 séries;5;0.7958;"Industrial production index, Italy (0.36); Manufacturers' new orders, United States (0.17); Manufacturers' shipments, United States (0.14)"
+2026-11-03;serv;-0.0088;-0.0049;65 séries;4;1.0274;"Industrial production index, Mexico (0.62); Retail trade index, volume, United Kingdom (0.31); Manufacturing export order books, Netherlands (0.06)"
+2026-11-10;merch_vol;-0.0959;0.0632;65 séries;8;2.6903;"Business confidence index, United Kingdom (1.58); Merchandise exports, India (0.55); Business confidence index, China (0.21)"
+2026-11-10;merch_val;0.0773;0.0217;65 séries;8;1.1428;"Merchandise exports, India (0.55); Merchandise exports, Canada (0.31); Industrial production index, South Korea (0.11)"
+2026-11-10;serv;0.0078;0.0046;65 séries;7;1.446;"Retail trade index, volume, Germany (0.66); Exports of services, United States (0.24); Manufacturing employment future tendency, Germany (0.19)"
+2026-11-17;merch_vol;0.0182;0.0316;65 séries;4;0.5828;"Industrial production index, Germany (0.22); Services production index, United Kingdom (0.21); Industrial production index, Italy (0.08)"
+2026-11-17;merch_val;0.0594;0.0306;65 séries;5;0.6931;"Merchandise exports, Netherlands (0.39); Merchandise exports, United Kingdom (0.15); Industrial production index, Italy (0.08)"
+2026-11-17;serv;0.0112;0.0257;65 séries;6;1.7522;"Container throughput, Hong Kong port (0.52); Industrial production index, Mexico (0.45); Merchandise exports, France (0.45)"
+2026-11-24;merch_vol;-0.0004;-0.0001;65 séries;2;0.1876;"Retail trade index, value, Canada (0.17); Merchandise exports, OECD (0.02)"
+2026-11-24;merch_val;0.0001;0.0086;65 séries;3;0.2569;"Merchandise exports, Japan (0.16); Merchandise exports, South Korea (0.07); Merchandise exports, OECD (0.02)"
+2026-11-24;serv;;;65 séries;0;0.0;
+2026-12-01;merch_vol;;0.0098;65 séries;8;1.6623;"Unit value of exports, World (0.43); Export volumes, World (0.43); Manufacturing employment future tendency, Netherlands (0.26)"
+2026-12-01;merch_val;;0.0006;65 séries;9;1.7126;"Unit value of exports, World (0.43); Export volumes, World (0.43); Export volumes, emerging Asia (0.26)"
+2026-12-01;serv;;0.0182;65 séries;11;2.2095;"International tourist arrivals, Thailand (0.75); Export volumes, Africa and Middle East (0.61); Retail trade index, volume, United Kingdom (0.21)"

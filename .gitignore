@@ -1,0 +1,56 @@
+# Never publish: keys, personal documents, internal UNCTAD material, backups, raw archives
+.cle_*
+*.key
+.env
+Documents_stage_a_signer/
+Envoi_RH_UNCTAD/
+sharepoint/
+*.zip
+app_controle_sauvegardes/
+*.bak
+**/logs/
+*.plist
+**/archive/
+nowcasts_unctad_archive/raw/
+__pycache__/
+.DS_Store
+.claude/
+
+# corrected copies of the production databases (IN-43): production data
+controle_production/rapports/corrected/
+
+# never commit (standing list): state copies with keys, blind-test cases, scratch and to-delete folders
+controle_production/etat/
+controle_production/etat_rejeu/
+controle_production/tests_aveugles/*/cases/
+controle_production/tests_aveugles/_autotest/
+controle_production/sources/public/
+controle_production/banc_public/_to_delete/
+**/_to_delete/
+
+# personal, internal or sealed material (lot 3 review): recordings, transfers, production reports and review log,
+# sealed answer keys of the blind tests, documents for the professor
+anglais/
+_transfert/
+BRIEF_APP_CONTROLE.md
+controle_production/rapports/
+controle_production/journal_revue.csv
+**/CLE_SCELLEE.csv
+**/NOTES_SABOTEUR.md
+controle_production/banc_public/Protocole_reglage_TM_Nasser_Zenati.pdf
+controle_production/banc_public/PROTOCOLE_REGLAGE_version_prof.md
+
+# 14.12.2026, local git: production-derived data stays out of the history (rule: public data only);
+# stale copy, internal audit, copyrighted papers
+depot_github/
+audit_TM/
+revue_litterature/textes/
+controle_production/data_dictionary_production.csv
+controle_production/PASSAGE_08-12.md
+controle_production/evaluation/*.csv
+controle_production/tests_injection/*.csv
+controle_production/tests_injection/_avant_*/
+controle_production/tests_aveugles/_manche*/
+controle_production/banc_public/NOTE_SQ1_CONSOLIDEE.md
+modele/**/sorties/
+controle_production/tests_aveugles/**/*.csv

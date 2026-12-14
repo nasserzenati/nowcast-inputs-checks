@@ -1,0 +1,11 @@
+error;n;error size (median);shown first;shown: error removed;shown: 80% of the error removed;shown: distance left (median);scale: removed;last_week: removed;trend: removed
+comma_div10;40;52.0;scale;100% [91-100] n=40;100% [91-100] n=40;0.0;100% (n=40);;50% (n=40)
+comma_x10;40;548.2;scale;98% [87-100] n=40;100% [91-100] n=40;0.0;100% (n=39);;35% (n=40)
+repeat;40;0.8;trend;42% [29-58] n=40;18% [9-32] n=40;0.59;;;42% (n=40)
+revision_old_k10;40;10.0;last_week;100% [91-100] n=40;100% [91-100] n=40;0.0;;100% (n=40);40% (n=40)
+revision_recent_k5;40;5.0;last_week;100% [91-100] n=40;100% [91-100] n=40;0.0;;100% (n=40);48% (n=40)
+sign;40;111.8;trend;40% [26-55] n=40;100% [91-100] n=40;0.68;;;40% (n=40)
+spike_k5;40;5.0;trend;48% [33-63] n=40;72% [57-84] n=40;0.59;;;48% (n=40)
+spike_k7;40;7.0;trend;38% [24-53] n=40;70% [55-82] n=40;0.82;;;38% (n=40)
+unit_x1000;40;71773.9;scale;98% [87-100] n=40;100% [91-100] n=40;0.0;100% (n=39);;45% (n=40)
+zero;40;35.3;trend;42% [29-58] n=40;88% [74-95] n=40;0.73;;;42% (n=40)

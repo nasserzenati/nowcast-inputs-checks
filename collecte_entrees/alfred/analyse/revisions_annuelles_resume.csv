@@ -1,0 +1,17 @@
+code;type;portee;publications;periodes_revisees_mediane;ecart_niveau_moy_abs_pct;revision_croissance_moy_abs_pp;part_passee_dans_la_croissance;publications_avec_alerte_croissance
+AMTMVS;annuelle;24 derniers mois;13;22.0;1.837;0.238;0.205;0
+AMTMVS;annuelle;toutes;13;183.0;0.449;0.146;0.482;2
+AMTMVS;courante;24 derniers mois;176;1.0;0.17;0.158;1.003;1
+AMTMVS;courante;toutes;176;1.0;0.158;0.157;1.003;1
+AMXDNO;annuelle;24 derniers mois;13;22.0;1.959;0.554;0.508;5
+AMXDNO;annuelle;toutes;13;182.0;0.587;0.324;0.586;6
+AMXDNO;courante;24 derniers mois;176;1.0;0.261;0.251;1.002;0
+AMXDNO;courante;toutes;176;1.0;0.249;0.249;1.002;1
+BOPSEXP;annuelle;24 derniers mois;29;22.0;1.851;0.536;0.432;24
+BOPSEXP;annuelle;toutes;29;87.0;1.165;0.316;0.311;24
+BOPSEXP;courante;24 derniers mois;327;1.0;0.516;0.36;1.001;52
+BOPSEXP;courante;toutes;327;1.0;0.507;0.357;1.001;52
+RSXFS;annuelle;24 derniers mois;25;24.0;0.888;0.174;0.242;7
+RSXFS;annuelle;toutes;25;135.0;0.443;0.103;0.463;8
+RSXFS;courante;24 derniers mois;299;4.0;0.18;0.181;1.012;13
+RSXFS;courante;toutes;299;4.0;0.179;0.181;1.012;13

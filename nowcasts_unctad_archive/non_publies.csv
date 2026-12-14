@@ -1,0 +1,2 @@
+fichier_archive;raison
+raw/2026-12-08/2026-12-08_gdp_2026.csv;GDP no longer shown on the UNCTADstat page since the release of 03.11.2026 (removed on purpose by UNCTAD). Downloaded on 14.12.2026 by outils/telecharger.py from the file still online behind the page (source: raw/2026-12-08/source/gdp-2026.csv). Kept in the archive, left out of derived/, of the app and of the public page.

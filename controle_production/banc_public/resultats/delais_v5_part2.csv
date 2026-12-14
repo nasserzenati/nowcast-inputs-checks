@@ -1,0 +1,16 @@
+period;start;series;due;found;first_alert;weeks_after_due;checks
+calibration 2010-2019;2012-02-28;x_vol_ema;2012-03-26;True;2012-04-24;4.142857142857143;release later than usual
+calibration 2010-2019;2015-04-14;x_de;2015-04-16;True;2015-05-12;3.7142857142857144;release later than usual
+calibration 2010-2019;2015-12-29;ipi_jp;2016-01-15;True;2016-02-09;3.5714285714285716;release later than usual
+calibration 2010-2019;2016-10-18;is_br;2016-11-12;True;2016-12-06;3.4285714285714284;release later than usual
+calibration 2010-2019;2019-08-27;x_kr;2019-09-20;True;2019-10-15;3.5714285714285716;release later than usual
+stress 2020;2020-04-21;x_de;2020-05-16;True;2020-06-16;4.428571428571429;release later than usual
+stress 2020;2020-06-23;air_freight_hkg;2020-07-12;True;2020-08-11;4.285714285714286;release later than usual
+stress 2020;2020-06-30;rti_vol_de;2020-07-15;True;2020-08-11;3.857142857142857;release later than usual
+stress 2020;2020-10-06;export_orders_de;2020-10-28;True;2020-11-24;3.857142857142857;release later than usual
+stress 2020;2020-10-20;x_servs_fr;2020-11-20;True;2020-12-15;3.5714285714285716;release later than usual
+test 2021-2025;2021-08-10;x_nl;2021-08-16;True;2021-09-14;4.142857142857143;release later than usual
+test 2021-2025;2023-03-07;manuf_ba_conf_pl;2023-03-28;True;2023-04-25;4.0;release later than usual
+test 2021-2025;2024-10-08;x_ca;2024-10-15;True;2024-11-12;4.0;release later than usual
+test 2021-2025;2025-07-22;bci_cn;2025-08-15;True;2025-09-09;3.5714285714285716;release later than usual
+test 2021-2025;2025-09-30;container_hk;2025-10-16;True;2025-11-11;3.7142857142857144;release later than usual

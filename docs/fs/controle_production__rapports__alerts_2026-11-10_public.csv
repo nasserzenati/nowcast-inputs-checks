@@ -1,0 +1,2 @@
+date;check;series;name;source;models;detail;severity;month;value;base;part;ref;mode;first_seen;status
+2026-11-10;late data;x_servs_ez;Exports of services, Euro Area (EZ19);ECB;not_in_published_nowcasts;"latest month 2025-12, 8 months behind its usual lag; late since 2026-10-27";3;;;;;;state;2026-11-03;ongoing

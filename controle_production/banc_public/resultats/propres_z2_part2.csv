@@ -1,0 +1,17 @@
+date;check;series;name;source;models;detail;severity;month;value;base;part;ref;period;week
+2018-03-20;unusual new value;bci_uk;Business confidence index, United Kingdom;OECD;merch_vol;2018-02: change -0.0067, robust z -2.2;2;2018-02;102.2281;sa;;102.9181;calibration 2010-2019;2018-03-20
+2018-03-20;unusual new value;ipi_jp;Industrial production index, Japan;OECD;gdp;2018-01: change -0.0359, robust z -2.5;2;2018-01;102.0091;sa;;105.81;calibration 2010-2019;2018-03-20
+2018-03-20;unusual new value;rti_vol_jp;Retail trade index, volume, Japan;OECD;serv;2017-11: change +0.0226, robust z +2.5;2;2017-11;101.1803;sa;;98.94632;calibration 2010-2019;2018-03-20
+2018-03-20;unusual new value;x_servs_ez;Exports of services, Euro Area (EZ19);ECB;not_in_published_nowcasts;2018-01: change -0.0681, robust z -4.4;2;2018-01;77970.7153;sa;;83672.5745;calibration 2010-2019;2018-03-20
+2020-05-26;unusual new value;rti_val_ca;Retail trade index, value, Canada;OECD;merch_vol;2020-03: change -0.111, robust z -18.9;2;2020-03;48808933;sa;;54879879;stress 2020;2020-05-26
+2020-05-26;unusual new value;x_jp;Merchandise exports, Japan;OECD;merch_val;2020-04: change -0.143, robust z -5.4;2;2020-04;47.08133;sa;;54.92387;stress 2020;2020-05-26
+2020-05-26;unusual new value;x_kr;Merchandise exports, South Korea;OECD;merch_val;2020-04: change -0.211, robust z -4.3;2;2020-04;35.46631;sa;;44.93903;stress 2020;2020-05-26
+2020-05-26;unusual new value;x_oecd;Merchandise exports, OECD;OECD;merch_vol+merch_val;2020-03: change -0.0862, robust z -5.8;2;2020-03;823.9703;sa;;901.7276;stress 2020;2020-05-26
+2020-05-26;unusual new value;x_uv_world;Unit value of exports, World;CPB;merch_vol+merch_val+gdp;2020-03: change -0.0269, robust z -2.5;2;2020-03;84.10859712;sa;;86.43377934;stress 2020;2020-05-26
+2020-05-26;unusual new value;x_vol_ema;Export volumes, emerging Asia;CPB;merch_vol+merch_val;2020-03: change -0.126, robust z -4.2;2;2020-03;82.16010568;sa;;93.96697518;stress 2020;2020-05-26
+2020-05-26;unusual new value;x_vol_world;Export volumes, World;CPB;merch_vol+merch_val;2020-03: change -0.0264, robust z -3.1;2;2020-03;91.35253427;sa;;93.83356038;stress 2020;2020-05-26
+2021-01-12;unusual new value;is_uk;Services production index, United Kingdom;ONS;merch_vol;2020-11: change -0.0263, robust z -7.6;2;2020-11;85.1;sa;;87.4;test 2021-2025;2021-01-12
+2021-01-12;unusual new value;x_servs_us;Exports of services, United States;FRED;serv;2020-11: change +0.0153, robust z +2.2;2;2020-11;56449;sa;;55596;test 2021-2025;2021-01-12
+2024-11-19;unusual new value;x_servs_ez;Exports of services, Euro Area (EZ19);ECB;not_in_published_nowcasts;2024-09: change -0.0361, robust z -2.2;2;2024-09;125388.2067;sa;;130087.7935;test 2021-2025;2024-11-19
+2025-05-06;unusual new value;manuf_orders_us_2;Manufacturers' new orders, United States;FRED;merch_val;2025-03: change +0.0477, robust z +2.7;2;2025-03;603137;sa;;575667;test 2021-2025;2025-05-06
+2025-05-06;unusual new value;rti_val_es;Retail trade index, value, Spain;OECD;merch_vol;2025-03: change -0.0129, robust z -2.1;2;2025-03;130.2;sa;;131.9;test 2021-2025;2025-05-06

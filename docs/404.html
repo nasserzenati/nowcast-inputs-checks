@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="UTF-8"><script>
+const b = "/unctad-nowcast-inputs-public/";
+const p = location.pathname.startsWith(b) ? location.pathname.slice(b.length) : location.pathname.replace(/^\//, "");
+const q = new URLSearchParams(location.search);
+if (p) q.set("__page", p);
+location.replace(b + "?" + q.toString() + location.hash);
+</script></head><body></body></html>

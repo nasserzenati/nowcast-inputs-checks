@@ -1,0 +1,93 @@
+semaine;serie;id;nowcasts;poids_pct;source_des_versions;periodes_revisees;somme_abs_revision;max_abs_revision;periode_max;max_en_variations_typiques;fiabilite_date
+2026-06-09;Exports of services, United States;exports_of_services_united_states;services;2.5981;ALFRED;15;6.2547;1.136;2025-04;1.0326;±1 jour (ALFRED)
+2026-06-09;Manufacturers' shipments, United States;manufacturers_shipments_united_states;volumes+values;1.3285;ALFRED;1;0.1259;0.1259;2026-03;0.1188;±1 jour (ALFRED)
+2026-06-09;Manufacturers' new orders, United States;manufacturers_new_orders_united_states;values;0.6898;ALFRED;1;0.1089;0.1089;2026-03;0.0639;±1 jour (ALFRED)
+2026-07-07;Exports of services, United States;exports_of_services_united_states;services;2.5981;ALFRED;1;0.4705;0.4705;2026-04;0.4378;±1 jour (ALFRED)
+2026-07-07;Manufacturers' shipments, United States;manufacturers_shipments_united_states;volumes+values;1.3285;ALFRED;1;0.2968;0.2968;2026-04;0.279;±1 jour (ALFRED)
+2026-07-07;Manufacturers' new orders, United States;manufacturers_new_orders_united_states;values;0.6898;ALFRED;1;0.4224;0.4224;2026-04;0.2479;±1 jour (ALFRED)
+2026-07-21;Retail trade index, value, United States;retail_trade_index_value_united_states;volumes;0.0;ALFRED;5;1.3243;0.5004;2025-06;0.623;±1 jour (ALFRED)
+2026-08-18;Retail trade index, value, United States;retail_trade_index_value_united_states;volumes;0.0;ALFRED;5;0.3412;0.1269;2026-05;0.1582;±1 jour (ALFRED)
+2026-09-08;Exports of services, United States;exports_of_services_united_states;services;2.5981;ALFRED;6;3.6865;1.4176;2026-01;1.2866;±1 jour (ALFRED)
+2026-09-08;Manufacturers' shipments, United States;manufacturers_shipments_united_states;volumes+values;1.3285;ALFRED;1;0.2085;0.2085;2026-06;0.1967;±1 jour (ALFRED)
+2026-09-08;Manufacturers' new orders, United States;manufacturers_new_orders_united_states;values;0.6898;ALFRED;1;0.0909;0.0909;2026-06;0.0536;±1 jour (ALFRED)
+2026-09-22;Retail trade index, value, United States;retail_trade_index_value_united_states;volumes;0.0;ALFRED;5;0.7083;0.3095;2025-08;0.3854;±1 jour (ALFRED)
+2026-09-29;Retail trade index, value, United States;retail_trade_index_value_united_states;volumes;0.0;ALFRED;20;3.8997;0.7054;2026-01;0.8684;±1 jour (ALFRED)
+2026-10-06;Exports of services, United States;exports_of_services_united_states;services;2.5981;ALFRED;1;0.1898;0.1898;2026-07;0.1726;±1 jour (ALFRED)
+2026-10-06;Manufacturers' new orders, United States;manufacturers_new_orders_united_states;values;0.6898;ALFRED;1;0.0512;0.0512;2026-07;0.0301;±1 jour (ALFRED)
+2026-10-06;Manufacturers' shipments, United States;manufacturers_shipments_united_states;volumes+values;1.3285;ALFRED;1;0.0285;0.0285;2026-07;0.0269;±1 jour (ALFRED)
+2026-10-20;Retail trade index, value, United States;retail_trade_index_value_united_states;volumes;0.0;ALFRED;5;0.3121;0.1343;2026-08;0.1663;±1 jour (ALFRED)
+2026-11-03;Industrial production index, Mexico;industrial_production_index_mexico;services;0.2192;collecte;19;1.6359;0.614;2025-08;0.6199;borne haute : cache OCDE + API OCDE injoignable 26-27.10
+2026-11-03;Manufacturing export order books, France;manufacturing_export_order_books_france;volumes;1.5857;collecte;16;3.8;1.6;2026-09;0.4151;borne haute : cache OCDE
+2026-11-03;Industrial production index, Italy;industrial_production_index_italy;volumes+values;0.7186;collecte;14;1.6361;0.4582;2025-08;0.3556;borne haute : cache OCDE + API OCDE injoignable 26-27.10
+2026-11-03;Retail trade index, volume, United Kingdom;retail_trade_index_volume_united_kingdom;services;0.1588;collecte;14;1.3727;0.2907;2026-08;0.3064;borne haute : cache OCDE + API OCDE injoignable 26-27.10
+2026-11-03;Manufacturers' new orders, United States;manufacturers_new_orders_united_states;values;0.6898;ALFRED;1;0.2888;0.2888;2026-08;0.1696;±1 jour (ALFRED)
+2026-11-03;Manufacturers' shipments, United States;manufacturers_shipments_united_states;volumes+values;1.3285;ALFRED;1;0.1532;0.1532;2026-08;0.1445;±1 jour (ALFRED)
+2026-11-03;Retail trade index, volume, Brazil;retail_trade_index_volume_brazil;aucun;0.0795;collecte;19;0.3034;0.1263;2025-08;0.1207;borne haute : cache OCDE + API OCDE injoignable 26-27.10
+2026-11-03;Manufacturing export order books, Italy;manufacturing_export_order_books_italy;volumes;0.5463;collecte;6;0.7;0.2;2025-10;0.0658;borne haute : cache OCDE
+2026-11-03;Merchandise exports, OECD;merchandise_exports_oecd;volumes+values;1.3894;collecte;7;0.1347;0.1175;2026-07;0.0648;borne haute : cache OCDE + API OCDE injoignable 26-27.10
+2026-11-03;Manufacturing export order books, Netherlands;manufacturing_export_order_books_netherlands;values+services;0.2155;collecte;6;0.6;0.1;2025-02;0.0613;borne haute : cache OCDE
+2026-11-03;Manufacturing export order books, Germany;manufacturing_export_order_books_germany;services;1.1103;collecte;13;1.3;0.1;2025-02;0.0397;borne haute : cache OCDE
+2026-11-10;Business confidence index, United Kingdom;business_confidence_index_united_kingdom;volumes;0.6334;collecte;21;0.7693;0.5218;2026-09;1.5849;borne haute : cache OCDE
+2026-11-10;Retail trade index, volume, Germany;retail_trade_index_volume_germany;services;3.0395;collecte;13;3.9709;0.7761;2026-01;0.6622;borne haute : cache OCDE
+2026-11-10;Merchandise exports, India;merchandise_exports_india;volumes+values;13.4174;collecte;5;6.5431;3.469;2026-04;0.5532;borne haute : cache OCDE
+2026-11-10;Merchandise exports, Canada;merchandise_exports_canada;values;2.7942;collecte;20;5.415;1.0276;2026-01;0.3071;borne haute : cache OCDE
+2026-11-10;Exports of services, United States;exports_of_services_united_states;services;2.5981;ALFRED;1;0.2685;0.2685;2026-08;0.2449;±1 jour (ALFRED)
+2026-11-10;Business confidence index, China;business_confidence_index_china;volumes;0.1879;collecte;20;0.1223;0.066;2026-08;0.2053;borne haute : cache OCDE
+2026-11-10;Manufacturing employment future tendency, Germany;manufacturing_employment_future_tendency_germany;services;0.3469;collecte;11;1.4;0.4;2025-10;0.1927;borne haute : cache OCDE
+2026-11-10;Consumer confidence index, South Korea;consumer_confidence_index_south_korea;aucun;0.0241;collecte;21;0.0606;0.0388;2026-09;0.1736;borne haute : cache OCDE
+2026-11-10;Consumer confidence index, China;consumer_confidence_index_china;volumes;0.0557;collecte;19;0.0417;0.021;2026-07;0.1393;borne haute : cache OCDE
+2026-11-10;Business confidence index, Germany;business_confidence_index_germany;aucun;0.0194;collecte;21;0.0502;0.0224;2026-09;0.1372;borne haute : cache OCDE
+2026-11-10;Service confidence indicator, France;service_confidence_indicator_france;services;0.5134;collecte;5;0.6;0.2;2025-10;0.1226;borne haute : cache OCDE
+2026-11-10;Industrial production index, South Korea;industrial_production_index_south_korea;values;3.1348;collecte;2;0.4193;0.2447;2026-07;0.1074;borne haute : cache OCDE
+2026-11-10;Manufacturing employment future tendency, Netherlands;manufacturing_employment_future_tendency_netherlands;volumes;1.4798;collecte;11;1.3;0.2;2025-10;0.1038;borne haute : cache OCDE
+2026-11-10;Manufacturing business activity confidence indicator, Poland;manufacturing_business_activity_confidence_indicator_poland;services;0.4334;collecte;2;0.2;0.1;2025-08;0.0964;borne haute : cache OCDE
+2026-11-10;Retail trade index, volume, Canada;retail_trade_index_volume_canada;aucun;0.1699;collecte;4;0.1772;0.0753;2026-06;0.0843;borne haute : cache OCDE
+2026-11-10;Manufacturing order books, Germany;manufacturing_order_books_germany;services;0.4872;collecte;12;1.3;0.2;2025-10;0.071;borne haute : cache OCDE
+2026-11-10;Manufacturing employment future tendency, Italy;manufacturing_employment_future_tendency_italy;volumes+values;1.7348;collecte;2;0.2;0.1;2025-08;0.0674;borne haute : cache OCDE
+2026-11-10;Manufacturing order books, Netherlands;manufacturing_order_books_netherlands;services;0.2572;collecte;9;0.9;0.1;2026-02;0.0562;borne haute : cache OCDE
+2026-11-10;Manufacturing business activity confidence indicator, Germany;manufacturing_business_activity_confidence_indicator_germany;values;0.5971;collecte;11;1.1;0.1;2026-09;0.0519;borne haute : cache OCDE
+2026-11-10;Merchandise exports, United States;merchandise_exports_united_states;values;2.0975;collecte;1;0.0626;0.0626;2026-08;0.0269;borne haute : cache OCDE
+2026-11-10;Merchandise exports, OECD;merchandise_exports_oecd;volumes+values;1.3894;collecte;19;0.234;0.0332;2025-12;0.0186;borne haute : cache OCDE
+2026-11-10;Merchandise exports, World;merchandise_exports_world;volumes;1.07;collecte;4;0.1568;0.0837;2025-Q4;0.0177;borne haute : changement de source
+2026-11-10;Industrial production index, Brazil;industrial_production_index_brazil;values;1.333;collecte;8;0.1236;0.0628;2026-08;0.0102;fiable (±1 jour)
+2026-11-17;Container throughput, Hong Kong port;container_throughput_hong_kong_port;services;1.0866;collecte;2;6.6093;3.6134;2026-08;0.5219;fiable (±1 jour)
+2026-11-17;Industrial production index, Mexico;industrial_production_index_mexico;services;0.2192;collecte;20;2.7477;0.4545;2025-09;0.4519;fiable (±1 jour)
+2026-11-17;Merchandise exports, France;merchandise_exports_france;services;4.1239;collecte;20;5.3108;1.3556;2026-01;0.448;fiable (±1 jour)
+2026-11-17;Merchandise exports, Netherlands;merchandise_exports_netherlands;values;0.716;collecte;20;9.2695;1.1808;2026-01;0.3924;fiable (±1 jour)
+2026-11-17;Industrial production index, Germany;industrial_production_index_germany;volumes;1.2868;collecte;20;1.7611;0.3342;2026-08;0.2183;fiable (±1 jour)
+2026-11-17;Services production index, United Kingdom;services_production_index_united_kingdom;volumes;0.0738;collecte;1;0.0964;0.0964;2026-08;0.2144;fiable (±1 jour)
+2026-11-17;Retail trade index, volume, Japan;retail_trade_index_volume_japan;services;0.9562;collecte;18;0.9869;0.1435;2025-04;0.1506;fiable (±1 jour)
+2026-11-17;Merchandise exports, United Kingdom;merchandise_exports_united_kingdom;values+services;11.0276;collecte;2;0.8257;0.5571;2026-08;0.1501;fiable (±1 jour)
+2026-11-17;Merchandise exports, Germany;merchandise_exports_germany;aucun;0.2747;collecte;20;1.8041;0.331;2026-01;0.1128;fiable (±1 jour)
+2026-11-17;Industrial production index, Italy;industrial_production_index_italy;volumes+values;0.7186;collecte;12;0.8892;0.1081;2026-08;0.0833;fiable (±1 jour)
+2026-11-17;Merchandise exports, OECD;merchandise_exports_oecd;volumes+values;1.3894;collecte;20;0.9241;0.1214;2025-12;0.0669;fiable (±1 jour)
+2026-11-17;Services production index, Brazil;services_production_index_brazil;services;0.6995;collecte;12;0.3577;0.1066;2026-08;0.0297;fiable (±1 jour)
+2026-11-17;Merchandise exports, Singapore;merchandise_exports_singapore;values;0.7872;collecte;3;0.0062;0.0038;2026-08;0.0005;fiable (±1 jour)
+2026-11-24;Retail trade index, value, Canada;retail_trade_index_value_canada;volumes;0.0;collecte;3;0.3038;0.1914;2026-08;0.1691;fiable (±1 jour)
+2026-11-24;Merchandise exports, Japan;merchandise_exports_japan;values;0.6004;collecte;21;2.6845;0.5162;2025-10;0.1637;fiable (±1 jour)
+2026-11-24;Merchandise exports, South Korea;merchandise_exports_south_korea;values;6.7281;collecte;9;0.5826;0.3439;2026-09;0.0747;fiable (±1 jour)
+2026-11-24;Merchandise exports, OECD;merchandise_exports_oecd;volumes+values;1.3894;collecte;20;0.2173;0.0334;2026-04;0.0185;fiable (±1 jour)
+2026-12-01;International tourist arrivals, Thailand;international_tourist_arrivals_thailand;services;0.0;collecte;1;14.9026;14.9026;2026-01;0.7498;
+2026-12-01;Export volumes, Africa and Middle East;export_volumes_africa_and_middle_east;services;15.8411;collecte;20;4.3284;1.8797;2026-04;0.608;fiable (±1 jour)
+2026-12-01;Unit value of exports, World;unit_value_of_exports_world;volumes+values;0.6898;collecte;20;2.4051;0.5559;2026-08;0.4287;fiable (±1 jour)
+2026-12-01;Export volumes, World;export_volumes_world;volumes+values;1.2312;collecte;20;1.9176;0.4588;2026-08;0.4277;fiable (±1 jour)
+2026-12-01;Manufacturing employment future tendency, Netherlands;manufacturing_employment_future_tendency_netherlands;volumes;1.4798;collecte;12;1.6;0.5;2025-11;0.2594;fiable (±1 jour)
+2026-12-01;Export volumes, emerging Asia;export_volumes_emerging_asia;volumes+values;2.9292;collecte;20;2.0732;0.7708;2026-04;0.258;fiable (±1 jour)
+2026-12-01;Retail trade index, volume, Canada;retail_trade_index_volume_canada;aucun;0.1699;collecte;4;0.3077;0.2063;2026-08;0.2341;fiable (±1 jour)
+2026-12-01;Retail trade index, volume, United Kingdom;retail_trade_index_volume_united_kingdom;services;0.1588;collecte;15;1.1792;0.1934;2025-10;0.2085;fiable (±1 jour)
+2026-12-01;Manufacturing business activity confidence indicator, Germany;manufacturing_business_activity_confidence_indicator_germany;values;0.5971;collecte;12;1.5;0.4;2025-11;0.2075;fiable (±1 jour)
+2026-12-01;Manufacturing business activity confidence indicator, Poland;manufacturing_business_activity_confidence_indicator_poland;services;0.4334;collecte;3;0.4;0.2;2025-11;0.1927;fiable (±1 jour)
+2026-12-01;Export volumes, Eastern Europe and CIS;export_volumes_eastern_europe_and_cis;values;3.6848;collecte;20;1.8556;0.2836;2026-08;0.136;fiable (±1 jour)
+2026-12-01;Manufacturing export order books, France;manufacturing_export_order_books_france;volumes;1.5857;collecte;3;0.7;0.5;2026-10;0.1273;fiable (±1 jour)
+2026-12-01;Manufacturing order books, Netherlands;manufacturing_order_books_netherlands;services;0.2572;collecte;12;1.3;0.2;2025-11;0.1124;fiable (±1 jour)
+2026-12-01;Retail trade index, volume, Germany;retail_trade_index_volume_germany;services;3.0395;collecte;6;0.5913;0.1011;2026-08;0.0863;fiable (±1 jour)
+2026-12-01;Manufacturing employment future tendency, Italy;manufacturing_employment_future_tendency_italy;volumes+values;1.7348;collecte;5;0.5;0.1;2026-07;0.0674;fiable (±1 jour)
+2026-12-01;Export volumes, Japan;export_volumes_japan;values;0.3414;collecte;15;0.2078;0.1619;2026-07;0.0643;fiable (±1 jour)
+2026-12-01;Merchandise exports, OECD;merchandise_exports_oecd;volumes+values;1.3894;collecte;20;0.2704;0.1134;2026-08;0.0616;fiable (±1 jour)
+2026-12-01;Service confidence indicator, France;service_confidence_indicator_france;services;0.5134;collecte;9;0.9;0.1;2025-10;0.0613;fiable (±1 jour)
+2026-12-01;Manufacturing export order books, Netherlands;manufacturing_export_order_books_netherlands;values+services;0.2155;collecte;1;0.1;0.1;2025-02;0.0613;fiable (±1 jour)
+2026-12-01;Retail trade index, volume, Brazil;retail_trade_index_volume_brazil;aucun;0.0795;collecte;20;0.3043;0.0556;2026-08;0.0543;fiable (±1 jour)
+2026-12-01;Manufacturing employment future tendency, Germany;manufacturing_employment_future_tendency_germany;services;0.3469;collecte;4;0.4;0.1;2025-07;0.0519;fiable (±1 jour)
+2026-12-01;Manufacturing export order books, Germany;manufacturing_export_order_books_germany;services;1.1103;collecte;5;0.5;0.1;2026-06;0.0409;fiable (±1 jour)
+2026-12-01;Manufacturing order books, Germany;manufacturing_order_books_germany;services;0.4872;collecte;7;0.7;0.1;2025-01;0.0365;fiable (±1 jour)
+2026-12-01;Manufacturing export order books, Italy;manufacturing_export_order_books_italy;volumes;0.5463;collecte;9;0.9;0.1;2025-12;0.0321;fiable (±1 jour)

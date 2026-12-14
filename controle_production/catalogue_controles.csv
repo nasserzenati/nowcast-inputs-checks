@@ -1,0 +1,81 @@
+id;side;area;check;level;example;status;result;script;phase
+IN-01;Inputs;Completeness;Download failure (group not run in the weekly log);0;;Done;;controle_hebdo.py;Done
+IN-02;Inputs;Completeness;Series missing from the database, or present but empty;0;;Tested;;controle_hebdo.py;Done
+IN-03;Inputs;Completeness;Silent download failure (log OK, no new data);2;;Merged;;controle_hebdo.py;Done
+IN-04;Inputs;Completeness;Pipeline not run, or database or log identical to last week;0;;Done;;controle_hebdo.py;Done
+IN-05;Inputs;Completeness;Information set thinner than usual at this point of the quarter;2;;Tested;;controle_sorties.py;Done
+IN-06;Inputs;Completeness;Source discontinued by its producer;5;;Done;;controle_hebdo.py;Done
+IN-07;Inputs;Completeness;Source file or address changed;0;;Partial;;;Later
+IN-08;Inputs;Timeliness;Late data against the usual publication lag;2;;Tested;;controle_hebdo.py;Done
+IN-09;Inputs;Timeliness;Silent in the nowcasts (no news for 10+ weeks);2;;Done;;controle_hebdo.py;Done
+IN-10;Inputs;Timeliness;Release later than usual, or after the date announced in the release calendar;5;;Done;;controle_hebdo.py, sources/calendrier_publications.csv, evaluation/rejeu_publications.py;Done
+IN-11;Inputs;Timeliness;Latest month goes backwards;2;;Done;;controle_hebdo.py;Done
+IN-12;Inputs;Validity;Unit error (value x10, x1000 or /10);2;;Tested;;controle_hebdo.py;Done
+IN-13;Inputs;Validity;Empty cell read as zero;2;;Tested;;controle_hebdo.py;Done
+IN-14;Inputs;Validity;Sign error;2;;Tested;;controle_hebdo.py;Done
+IN-15;Inputs;Validity;Impossible value: a new or revised value at or below zero in a series in levels that has always been positive;1;;Done;;controle_hebdo.py;Done
+IN-16;Inputs;Validity;Wrong date (shifted month, value dated in the future);1;;Done;;controle_hebdo.py;Done
+IN-17;Inputs;Validity;Duplicate dates or duplicate codes;1;;Done;;controle_hebdo.py;Done
+IN-18;Inputs;Validity;Wrong frequency, gaps or non-numeric values inside the history;1;;Done;;controle_hebdo.py;Done
+IN-19;Inputs;Validity;Seasonal adjustment and growth rates recomputed and compared;1;;Tested;;controle_hebdo.py;Done
+IN-20;Inputs;Plausibility;Unusual new value (robust z of 5 or more);2;;Tested;;controle_hebdo.py;Done
+IN-21;Inputs;Plausibility;Stuck value (same raw value as the previous month);2;;Tested;;controle_hebdo.py;Done
+IN-22;Inputs;Plausibility;Persistent level shift (not a single outlier);2;;Not adopted;;banc_public/derive.py;Done
+IN-23;Inputs;Revisions;Large revision of a past value;2;;Tested;;controle_hebdo.py;Done
+IN-24;Inputs;Revisions;History rescaled or rebased;2;;Tested;;controle_hebdo.py;Done
+IN-25;Inputs;Coherence;Production database against the independent public collection (values, timeliness);5;;Done;;comparer_sources.py;Done
+IN-26;Inputs;Coherence;New value against the backup source;5;;Tested;;comparer_secours.py;Done
+IN-27;Inputs;Coherence;Related series agree (value close to volume x unit value);3;;Tested;;controle_hebdo.py;Done
+IN-28;Inputs;Configuration;Catalogue or model input list changed;0;;Done;;controle_hebdo.py;Done
+IN-29;Inputs;Configuration;Alerts ranked by the weight of the series in the nowcasts (share of the weekly news, last 26 weeks);2;;Done;;controle_hebdo.py;Done
+IN-30;Inputs;Completeness;Download group partly updated (some series of a group got the new month, others did not);2;;Done;;controle_hebdo.py;Done
+IN-31;Inputs;Validity;Transformed database rescaled (x10, x100, x1000 against last week);2;;Done;;controle_hebdo.py;Done
+IN-32;Inputs;Completeness;Rows lost in the seasonally adjusted or transformed database (truncated file);0;;Done;;controle_hebdo.py;Done
+IN-33;Inputs;Completeness;Model input missing from the download log;0;;Done;;controle_hebdo.py;Done
+IN-34;Inputs;Timeliness;Download group back to an older weekly version (stale cache);2;;Done;;controle_hebdo.py;Done
+IN-35;Inputs;Validity;Series dated one month off (identical to an independent source once shifted);5;;Done;;comparer_sources.py;Done
+OUT-01;Outputs;Completeness;Nowcast not published;0;;Tested;;controle_sorties.py;Done
+OUT-02;Outputs;Completeness;Share of the nowcast resting on stale inputs;2;;Tested;;controle_sorties.py;Done
+OUT-03;Outputs;Validity;File structure, past rewritten, input list;1;;Done;;nowcasts_unctad_archive;Done
+OUT-04;Outputs;Validity;News and revisions add up to the change;1;;Tested;;controle_sorties.py;Done
+OUT-05;Outputs;Plausibility;Large weekly change;2;;Tested;;controle_sorties.py;Done
+OUT-06;Outputs;Plausibility;Nowcast moved by a single input;2;;Tested;;controle_sorties.py;Done
+OUT-07;Outputs;Plausibility;Large impact of revisions;2;;Tested;;controle_sorties.py;Done
+OUT-08;Outputs;Plausibility;Frozen nowcast (no movement for 4 runs);2;;Tested;;controle_sorties.py;Done
+OUT-09;Outputs;Plausibility;Level outside the target's historical range;2;;Tested;;controle_sorties.py;Done
+OUT-10;Outputs;Plausibility;One input dominating the whole quarter;2;;Tested;;controle_sorties.py;Done
+OUT-11;Outputs;Plausibility;News with an unexpected sign for that input;2;;Proposed;;;Later
+OUT-12;Outputs;Coherence;Published files against the production output;4;;Tested;;controle_sorties.py;Done
+OUT-13;Outputs;Coherence;Nowcasts consistent with each other (values, volumes, unit values);4;;Proposed;;;Later
+OUT-14;Outputs;Accuracy;Error of the last nowcast when the actual is released;5;;Done;;controle_sorties.py;Done
+OUT-15;Outputs;Accuracy;Rolling accuracy and bias against simple benchmarks;5;;Partial;;;Later
+OUT-16;Outputs;Validity;Output file structure: duplicated rows, missing values, date format, every target period present;1;;Done;;controle_sorties.py;Done
+OUT-17;Outputs;Validity;News from a series that is not an input of that model;1;;Done;;controle_sorties.py;Done
+OUT-18;Outputs;Validity;Impossible period label (GDP not in December, quarter not at a quarter end);1;;Done;;controle_sorties.py;Done
+OUT-19;Outputs;Validity;Unreadable rows in the output file (repeated header, unknown target);0;;Done;;controle_sorties.py;Done
+OPS-01;Operation;Usability;Alerts kept open until resolved (new, ongoing, resolved);;;Tested;;suivi_alertes.py;Done
+OPS-02;Operation;Usability;All thresholds in one configuration file;;;Done;;config_controles.json;Done
+OPS-03;Operation;Usability;Review log: outcome of each alert (error, real shock, known issue);;;Done;;suivi_alertes.py;Done
+OPS-04;Operation;Usability;Checks run automatically after the Tuesday update;;;Done;;publication/mettre_a_jour_page.py;Done
+OPS-05;Operation;Validation;Replay on the history since 2020;;;Done;;controle_production/sharepoint;Done
+OPS-06;Operation;Validation;Error-injection test;;;Done;;tests_injection;Done
+OPS-07;Operation;Validation;False-alarm rate measured;;;Done;;tests_injection;Done
+OPS-08;Operation;Validation;Independent review;;;Done;;;Done
+OPS-09;Operation;Validation;Live test on a new week;;;Done;;controle_hebdo.py, controle_sorties.py;Done
+OPS-10;Operation;Validation;Blind test: errors chosen by an independent agent that did not see the checks;;;Done;;tests_aveugles;Done
+OPS-11;Operation;Validation;Checks never crash on a damaged file (a failing check reports itself, the others run);;;Done;;controle_hebdo.py, controle_sorties.py;Done
+OPS-12;Operation;Validation;Unit tests on synthetic data (no production data needed);;;Done;;tests/test_controles.py;Done
+OPS-13;Operation;Validation;Evaluation on real data (precision and recall);;;Done;;evaluation/;Done
+IN-36;Inputs;Coherence;Newer data at the source than in production (picked up by the public collection a week or more earlier);5;;Done;;comparer_sources.py;Done
+OPS-14;Operation;Usability;Same checks on any source exported in the production layout (production pipeline, public collection);;;Done;;controle_hebdo.py --source, sources/exporter_collecte_publique.py;Done
+IN-37;Inputs;Timeliness;Release expected by the official calendar but not collected (from the first prototype, rapport_controle.py);2;;Merged;;collecte_entrees/rapport_controle.py;Done
+IN-38;Inputs;Plausibility;"Whole-history revision in the series' usual annual revision month reported as ""annual revision"" (for information)";3;;Done;;controle_hebdo.py, sources/apprendre_revisions_annuelles.py, sources/revisions_annuelles.csv;Done
+IN-39;Inputs;Plausibility;Weekly checking list: the 5 items most likely to move the nowcasts, whatever the thresholds;3;;Done;;controle_hebdo.py, banc_public/banc.py;Done
+OPS-15;Operation;Usability;Pre-test of the weekly report with simulated statisticians (independent agents) before real reviewers;;;Proposed;;;Later
+IN-40;Inputs;Revisions;Revision that reverses the direction of a recent change (pre-project definition of an abnormal revision);2;;Done;;controle_hebdo.py;Done
+IN-41;Inputs;Plausibility;Isolation Forest on 6 signals of each new value (H2 of the TM), refitted weekly on the 3 years before;2;;Not adopted;;detecteur_foret.py, banc_public/isolation.py, evaluation/rejeu_foret.py;Done
+IN-42;Inputs;Treatment (proposal);Correction proposal for each flagged value: undo the scale, the source's value, last week's value or a trend estimate, by check, with keep when the source has the same value. Shown in the report and the alerts file, never written into the data or the follow-up;3;;Done;;propositions.py, controle_hebdo.py, banc_public/corrections.py, ../replique_nowcast/corrections_impact.py;Done
+IN-43;Inputs;Treatment (automatic);Corrected copy of the week's databases: scale errors undone and impossible values left empty, written beside the reports with a log of every cell. The originals are never changed and the model keeps reading them;3;;Done;;copie_corrigee.py, controle_hebdo.py, evaluation/rejeu_copie_corrigee.py, tests_aveugles/copie_aveugle.py;Done
+IN-44;Inputs;Revisions;Values removed from the history (past values present last week, empty now);1;;Done;;controle_hebdo.py;Done
+IN-45;Inputs;Revisions;Values added to the history (past months filled in that were empty last week);1;;Done;;controle_hebdo.py;Done
+OPS-16;Operation;Usability;Weekly alert load against the agreed budget (new alerts a week);;;Done;;app_controle/vues/controles_publics.py, config_controles.json;Done

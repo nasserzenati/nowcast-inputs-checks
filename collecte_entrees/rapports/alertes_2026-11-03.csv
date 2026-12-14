@@ -1,0 +1,13 @@
+id;series;period;check;detail;weight_pct
+merchandise_exports_india;Merchandise exports, India;2026-09;expected but not collected;announced for 2026-10-15;13.4174
+merchandise_exports_south_korea;Merchandise exports, South Korea;2026-10;expected but not collected;announced for 2026-11-01;6.7281
+industrial_production_index_south_korea;Industrial production index, South Korea;2026-09;expected but not collected;announced for 2026-10-30;3.1348
+retail_trade_index_volume_germany;Retail trade index, volume, Germany;2026-07;expected but not collected;announced for 2026-09-01;3.0395
+retail_trade_index_volume_germany;Retail trade index, volume, Germany;2026-08;expected but not collected;announced for 2026-09-30;3.0395
+retail_trade_index_volume_germany;Retail trade index, volume, Germany;2026-09;expected but not collected;announced for 2026-11-02;3.0395
+manufacturing_employment_future_tendency_italy;Manufacturing employment future tendency, Italy;2026-10;expected but not collected;announced for 2026-10-29;1.7348
+manufacturing_employment_future_tendency_netherlands;Manufacturing employment future tendency, Netherlands;2026-10;expected but not collected;announced for 2026-10-29;1.4798
+merchandise_exports_oecd;Merchandise exports, OECD;2026-08;behind usual lag;latest collected 2026-07, 2026-08 expected with a 2-month lag;1.3894
+manufacturers_shipments_united_states;Manufacturers' shipments, United States;2026-09;expected but not collected;announced for 2026-11-03;1.3285
+merchandise_exports_world;Merchandise exports, World;2026-Q2;behind usual lag;latest collected 2025-Q4, 2026-Q2 expected with a 4-month lag;1.07
+retail_trade_index_volume_japan;Retail trade index, volume, Japan;2026-07;behind usual lag;latest collected 2026-06, 2026-07 expected with a 3-month lag;0.9562

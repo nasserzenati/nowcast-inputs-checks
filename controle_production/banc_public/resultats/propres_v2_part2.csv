@@ -1,0 +1,7 @@
+date;check;series;name;source;models;detail;severity;month;value;base;part;ref;period;week
+2020-05-26;unusual new value;rti_val_ca;Retail trade index, value, Canada;OECD;merch_vol;2020-03: change -0.111, robust z -18.9;2;2020-03;48808933;sa;;54879879;stress 2020;2020-05-26
+2020-05-26;unusual new value;x_jp;Merchandise exports, Japan;OECD;merch_val;2020-04: change -0.143, robust z -5.4;2;2020-04;47.08133;sa;;54.92387;stress 2020;2020-05-26
+2020-05-26;unusual new value;x_oecd;Merchandise exports, OECD;OECD;merch_vol+merch_val;2020-03: change -0.0862, robust z -5.8;2;2020-03;823.9703;sa;;901.7276;stress 2020;2020-05-26
+2020-05-26;release later than usual;export_orders_it;Manufacturing export order books, Italy;OECD;merch_vol;"2020-04 not in the database: it usually arrives 0 days after the end of the period (expected by 21.05.2020); 25 days later than usual";1;2020-04;;;;;stress 2020;2020-05-26
+2020-05-26;release later than usual;manuf_emp_fut_it;Manufacturing employment future tendency, Italy;OECD;merch_vol+merch_val;"2020-04 not in the database: it usually arrives 0 days after the end of the period (expected by 21.05.2020); 25 days later than usual";1;2020-04;;;;;stress 2020;2020-05-26
+2021-01-12;unusual new value;is_uk;Services production index, United Kingdom;ONS;merch_vol;2020-11: change -0.0263, robust z -7.6;2;2020-11;85.1;sa;;87.4;test 2021-2025;2021-01-12

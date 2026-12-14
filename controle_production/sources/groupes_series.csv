@@ -1,0 +1,66 @@
+code;grouping
+bci_cn;Economic sentiment
+bci_de;Economic sentiment
+bci_uk;Economic sentiment
+cci_cn;Economic sentiment
+cci_kr;Economic sentiment
+serv_conf_fr;Economic sentiment
+fc_x_de;Export volumes
+fc_x_jp;Export volumes
+x_vol_afr;Export volumes
+x_vol_cis;Export volumes
+x_vol_ema;Export volumes
+x_vol_jp;Export volumes
+x_vol_world;Export volumes
+fc_gdp_uk;GDP
+ipi_br;Industrial production
+ipi_de;Industrial production
+ipi_it;Industrial production
+ipi_jp;Industrial production
+ipi_mx;Industrial production
+ipi_kr;Industrial production
+manuf_orders_us_2;Manufacturing
+manuf_shipments_us;Manufacturing
+manuf_ba_conf_de;Manufacturing
+manuf_ba_conf_pl;Manufacturing
+manuf_emp_fut_de;Manufacturing
+manuf_emp_fut_it;Manufacturing
+manuf_emp_fut_nl;Manufacturing
+export_orders_fr;Manufacturing
+export_orders_de;Manufacturing
+export_orders_it;Manufacturing
+export_orders_nl;Manufacturing
+manuf_orders_de;Manufacturing
+manuf_orders_nl;Manufacturing
+manuf_orders_us;Manufacturing
+x_ca;Merchandise exports
+x_fr;Merchandise exports
+x_de;Merchandise exports
+x_in;Merchandise exports
+x_jp;Merchandise exports
+x_nl;Merchandise exports
+x_oecd;Merchandise exports
+x_sg;Merchandise exports
+x_kr;Merchandise exports
+x_uk;Merchandise exports
+x_us;Merchandise exports
+x_world;Merchandise exports
+x_uv_world;Merchandise exports
+container_hk;Port traffic
+air_freight_hkg;Port traffic
+rti_val_ca;Retail trade
+rti_val_fr;Retail trade
+rti_val_it;Retail trade
+rti_val_es;Retail trade
+rti_val_us;Retail trade
+rti_vol_br;Retail trade
+rti_vol_ca;Retail trade
+rti_vol_de;Retail trade
+rti_vol_jp;Retail trade
+rti_vol_uk;Retail trade
+is_br;Services production
+is_uk;Services production
+x_servs_ez;Services trade
+x_servs_fr;Services trade
+x_servs_us;Services trade
+tourists_th;Services trade

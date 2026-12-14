@@ -1,0 +1,15 @@
+# Core (collection, checks, audit, app)
+pandas>=2.2,<4  # tested with 2.2.3 and 3.1.2 (14.12.2026): same reports, all unit tests pass
+numpy
+requests
+openpyxl
+scikit-learn  # Isolation Forest in observation (detecteur_foret.py)
+scipy  # evaluation tools (banc_public/outils_evaluation.py)
+streamlit>=1.45
+plotly>=5.24
+matplotlib
+# Model replica only (replique_nowcast)
+torch
+nowcast_lstm
+statsmodels
+pmdarima

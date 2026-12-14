@@ -1,0 +1,66 @@
+id;serie;notre_methode;notre_code;code_cnuced_2024;source_cnuced_2024;publication_lag_mois;cvs_a_la_source;transformation_cnuced;correspondance
+business_confidence_index_china;Business confidence index, China;oecd;CHN.M.BCICP...AA.IX..H;bci_cn;oecd;2;y;growthr;identique
+business_confidence_index_germany;Business confidence index, Germany;oecd;DEU.M.BCICP...AA.IX..H;bci_de;oecd;1;y;growthr;identique
+business_confidence_index_united_kingdom;Business confidence index, United Kingdom;oecd;GBR.M.BCICP...AA.IX..H;bci_uk;oecd;1;y;growthr;identique
+consumer_confidence_index_china;Consumer confidence index, China;oecd;CHN.M.CCICP...AA.IX..H;cci_cn;oecd;3;y;growthr;identique
+consumer_confidence_index_south_korea;Consumer confidence index, South Korea;oecd;KOR.M.CCICP...AA.IX..H;cci_kr;oecd;1;y;growthr;identique
+service_confidence_indicator_france;Service confidence indicator, France;oecd;FRA.M.BCICP..GTU....;serv_conf_fr;oecd;1;y;50_chg;identique
+export_volume_of_goods_and_services_incl_forecasts_germany;Export volume of goods and services incl. forecasts, Germany;oecd;DEU.XGSVD.Q;fc_x_de;oecd;1;y;growthr;identique
+export_volume_of_goods_and_services_incl_forecasts_japan;Export volume of goods and services incl. forecasts, Japan;oecd;JPN.XGSVD.Q;fc_x_jp;oecd;1;y;growthr;identique
+export_volumes_africa_and_middle_east;Export volumes, Africa and Middle East;cpb;xgz_f3_qnmi_sn;x_vol_afr;cpb;2;y;growthr;identique
+export_volumes_eastern_europe_and_cis;Export volumes, Eastern Europe and CIS;cpb;xgz_t1_qnmi_sn;x_vol_cis;cpb;2;y;growthr;identique
+export_volumes_emerging_asia;Export volumes, emerging Asia;cpb;xgz_a5_qnmi_sn;x_vol_ema;cpb;2;y;growthr;identique
+export_volumes_japan;Export volumes, Japan;cpb;xgz_jp_qnmi_sn;x_vol_jp;cpb;2;y;growthr;identique
+export_volumes_world;Export volumes, World;cpb;xgz_w1_qnmi_sn;x_vol_world;cpb;2;y;growthr;identique
+gdp_volume_incl_forecasts_united_kingdom;GDP volume incl. forecasts, United Kingdom;oecd;GBR.GDPV.Q;fc_gdp_uk;oecd;1;y;growthr;identique
+industrial_production_index_brazil;Industrial production index, Brazil;ibge;SIDRA 8888 v12606 c544/129314;ipi_br;ibge;2;y;growthr;identique
+industrial_production_index_germany;Industrial production index, Germany;oecd;DEU.M.PRVM.IX.C.Y...N;ipi_de;oecd;2;y;growthr;identique
+industrial_production_index_italy;Industrial production index, Italy;oecd;ITA.M.PRVM.IX.C.Y...N;ipi_it;oecd;2;y;growthr;identique
+industrial_production_index_japan;Industrial production index, Japan;oecd;JPN.M.PRVM.IX.C.Y...N;ipi_jp;oecd;2;y;growthr;identique
+industrial_production_index_mexico;Industrial production index, Mexico;oecd;MEX.M.PRVM.IX.C.Y...N;ipi_mx;oecd;2;y;growthr;identique
+industrial_production_index_south_korea;Industrial production index, South Korea;oecd;KOR.M.PRVM.IX.C.Y...N;ipi_kr;oecd;2;y;growthr;identique
+manufacturers_new_orders_united_states;Manufacturers' new orders, United States;fred;AMXDNO;manuf_orders_us_2;fred;2;y;growthr;identique
+manufacturers_shipments_united_states;Manufacturers' shipments, United States;fred;AMTMVS;manuf_shipments_us;fred;2;y;growthr;identique
+manufacturing_business_activity_confidence_indicator_germany;Manufacturing business activity confidence indicator, Germany;oecd;DEU.M.BCICP..C..._Z.;manuf_ba_conf_de;oecd;1;y;50_chg;identique
+manufacturing_business_activity_confidence_indicator_poland;Manufacturing business activity confidence indicator, Poland;oecd;POL.M.BCICP..C..._Z.;manuf_ba_conf_pl;oecd;1;y;50_chg;identique
+manufacturing_employment_future_tendency_germany;Manufacturing employment future tendency, Germany;oecd;DEU.M.EM..C...FT.;manuf_emp_fut_de;oecd;1;y;50_chg;identique
+manufacturing_employment_future_tendency_italy;Manufacturing employment future tendency, Italy;oecd;ITA.M.EM..C...FT.;manuf_emp_fut_it;oecd;1;y;50_chg;identique
+manufacturing_employment_future_tendency_netherlands;Manufacturing employment future tendency, Netherlands;oecd;NLD.M.EM..C...FT.;manuf_emp_fut_nl;oecd;1;y;50_chg;identique
+manufacturing_export_order_books_france;Manufacturing export order books, France;oecd;FRA.M.XR..C...C.;export_orders_fr;oecd;1;y;50_chg;identique
+manufacturing_export_order_books_germany;Manufacturing export order books, Germany;oecd;DEU.M.XR..C...C.;export_orders_de;oecd;1;y;50_chg;identique
+manufacturing_export_order_books_italy;Manufacturing export order books, Italy;oecd;ITA.M.XR..C...C.;export_orders_it;oecd;1;y;50_chg;identique
+manufacturing_export_order_books_netherlands;Manufacturing export order books, Netherlands;oecd;NLD.M.XR..C...C.;export_orders_nl;oecd;1;y;50_chg;identique
+manufacturing_order_books_germany;Manufacturing order books, Germany;oecd;DEU.M.OB..C...C.;manuf_orders_de;oecd;2;y;50_chg;identique
+manufacturing_order_books_netherlands;Manufacturing order books, Netherlands;oecd;NLD.M.OB..C...C.;manuf_orders_nl;oecd;2;y;50_chg;identique
+manufacturing_order_books_united_states;Manufacturing order books, United States;oecd;USA.M.OB..C...C.;manuf_orders_us;oecd;2;y;50_chg;identique
+merchandise_exports_canada;Merchandise exports, Canada;oecd;CAN..X..M.USD_EXC.Y.N;x_ca;oecd;2;y;growthr;identique
+merchandise_exports_france;Merchandise exports, France;oecd;FRA..X..M.USD_EXC.Y.N;x_fr;oecd;2;y;growthr;identique
+merchandise_exports_germany;Merchandise exports, Germany;oecd;DEU..X..M.USD_EXC.Y.N;x_de;oecd;2;y;growthr;identique
+merchandise_exports_india;Merchandise exports, India;oecd;IND..X..M.USD_EXC.Y.N;x_in;oecd;1;y;growthr;identique
+merchandise_exports_japan;Merchandise exports, Japan;oecd;JPN..X..M.USD_EXC.Y.N;x_jp;oecd;1;y;growthr;identique
+merchandise_exports_netherlands;Merchandise exports, Netherlands;oecd;NLD..X..M.USD_EXC.Y.N;x_nl;oecd;2;y;growthr;identique
+merchandise_exports_oecd;Merchandise exports, OECD;oecd;OECD..X..M.USD_EXC.Y.N;x_oecd;oecd;2;y;growthr;identique
+merchandise_exports_singapore;Merchandise exports, Singapore;singstat;M451521 ligne 1 (Total All Markets);x_sg;nso_sg;1;n;growthr;"même contenu, table renumérotée : CNUCED = M450091 (404 depuis 2026) ; nous = M451521"
+merchandise_exports_south_korea;Merchandise exports, South Korea;oecd;KOR..X..M.USD_EXC.Y.N;x_kr;oecd;1;y;growthr;identique
+merchandise_exports_united_kingdom;Merchandise exports, United Kingdom;oecd;GBR..X..M.USD_EXC.Y.N;x_uk;oecd;2;y;growthr;identique
+merchandise_exports_united_states;Merchandise exports, United States;oecd;USA..X..M.USD_EXC.Y.N;x_us;oecd;2;y;growthr;identique
+merchandise_exports_world;Merchandise exports, World;wto;WTO/ITS_MTV_QX/000.TO.000.Q;x_world;wto;4;n;growthr;identique
+unit_value_of_exports_world;Unit value of exports, World;cpb;xgz_w1_pdmi_sn;x_uv_world;cpb;2;y;growthr;identique
+container_throughput_hong_kong_port;Container throughput, Hong Kong port;hk_port;colonne Total (000 TEUs);container_hk;hk_ports;1;n;growthr;identique
+total_air_freight_hong_kong_airport;Total air freight, Hong Kong airport;hk_airport;fret total (feuille 1);air_freight_hkg;hkg;1;n;growthr;identique
+retail_trade_index_value_canada;Retail trade index, value, Canada;statcan;Canada / Retail trade [44-45] / Seasonally adjusted / Total retail sales;rti_val_ca;oecd;3;y;growthr;source alternative (série d'origine plus publiée ou payante)
+retail_trade_index_value_france;Retail trade index, value, France;eurostat;M.NETTUR.G47.SCA.I21.FR;rti_val_fr;oecd;2;y;growthr;source alternative (série d'origine plus publiée ou payante)
+retail_trade_index_value_italy;Retail trade index, value, Italy;eurostat;M.NETTUR.G47.SCA.I21.IT;rti_val_it;oecd;2;y;growthr;source alternative (série d'origine plus publiée ou payante)
+retail_trade_index_value_spain;Retail trade index, value, Spain;eurostat;M.NETTUR.G47.SCA.I21.ES;rti_val_es;oecd;2;y;growthr;source alternative (série d'origine plus publiée ou payante)
+retail_trade_index_value_united_states;Retail trade index, value, United States;fred;RSXFS;rti_val_us;oecd;2;y;growthr;source alternative (série d'origine plus publiée ou payante)
+retail_trade_index_volume_brazil;Retail trade index, volume, Brazil;oecd;BRA.M.TOVM.IX.G47.Y...N;rti_vol_br;oecd;2;y;growthr;identique
+retail_trade_index_volume_canada;Retail trade index, volume, Canada;oecd;CAN.M.TOVM.IX.G47.Y...N;rti_vol_ca;oecd;3;y;growthr;identique
+retail_trade_index_volume_germany;Retail trade index, volume, Germany;oecd;DEU.M.TOVM.IX.G47.Y...N;rti_vol_de;oecd;2;y;growthr;identique
+retail_trade_index_volume_japan;Retail trade index, volume, Japan;oecd;JPN.M.TOVM.IX.G47.Y...N;rti_vol_jp;oecd;3;y;growthr;identique
+retail_trade_index_volume_united_kingdom;Retail trade index, volume, United Kingdom;oecd;GBR.M.TOVM.IX.G47.Y...N;rti_vol_uk;oecd;2;y;growthr;identique
+services_production_index_brazil;Services production index, Brazil;ibge;SIDRA 5906 v7167 c11046/56725;is_br;ibge;2;y;growthr;identique
+services_production_index_united_kingdom;Services production index, United Kingdom;ons;S2KU;is_uk;ons;2;y;growthr;identique
+exports_of_services_euro_area_ez19;Exports of services, Euro Area (EZ19);ecb;BPS.M.Y.I9.W1.S1.S1.T.C.S._Z._Z._Z.EUR._T._X.N.ALL;x_servs_ez;ecb;2;y;growthr;"différente : CNUCED = BP6 zone euro à 19 (I8), figée depuis 02.2023 ; nous = BPS zone euro à 20 (I9), arrêtée en 12.2025 (U2, composition variable, n'existe pas dans BPS : 404 le 10.11)"
+exports_of_services_france;Exports of services, France;eurostat;M.MIO_EUR.S.S1.S1.CRE.WRL_REST.FR;x_servs_fr;eurostat;2;n;growthr;identique
+exports_of_services_united_states;Exports of services, United States;fred;BOPSEXP;x_servs_us;fred;2;y;growthr;identique
+international_tourist_arrivals_thailand;International tourist arrivals, Thailand;mots;Grand Total;tourists_th;eikon;2;n;growthr;source alternative (série d'origine plus publiée ou payante)

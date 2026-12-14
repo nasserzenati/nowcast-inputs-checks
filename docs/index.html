@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Nowcast inputs – data quality monitor</title>
+  <link rel="icon" href="/unctad-nowcast-inputs-public/fs/app_controle__assets__icone.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.css" />
+</head>
+<body>
+  <div id="root"><p style="font-family:sans-serif;margin:2rem">Loading the app in your browser (about 20 seconds the first
+  time)&hellip; Public data only. Code and data:
+  <a href="https://github.com/nasserzenati/unctad-nowcast-inputs-public">github.com/nasserzenati/unctad-nowcast-inputs-public</a>.</p></div>
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.14.0/build/stlite.js";
+    mount({
+      requirements: ["plotly", "tzdata"],  // tzdata: Calendar uses Europe/Zurich
+      entrypoint: "app_controle/app.py",
+      streamlitConfig: {"theme.primaryColor": "#009EDB", "theme.baseRadius": "0.5rem", "client.toolbarMode": "minimal"},
+      files: {
+ "app_controle/.streamlit/config.toml": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__.streamlit__config.toml"
+ },
+ "app_controle/Lancer_app.command": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__Lancer_app.command"
+ },
+ "app_controle/README.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__README.md"
+ },
+ "app_controle/app.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__app.py"
+ },
+ "app_controle/assets/icone.png": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__assets__icone.png"
+ },
+ "app_controle/assets/logo.svg": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__assets__logo.svg"
+ },
+ "app_controle/assets/logo_reduit.svg": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__assets__logo_reduit.svg"
+ },
+ "app_controle/donnees.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__donnees.py"
+ },
+ "app_controle/requirements.txt": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__requirements.txt"
+ },
+ "app_controle/style.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__style.py"
+ },
+ "app_controle/vues/audit.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__audit.py"
+ },
+ "app_controle/vues/briefing.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__briefing.py"
+ },
+ "app_controle/vues/calendar.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__calendar.py"
+ },
+ "app_controle/vues/checks.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__checks.py"
+ },
+ "app_controle/vues/collection.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__collection.py"
+ },
+ "app_controle/vues/controles_publics.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__controles_publics.py"
+ },
+ "app_controle/vues/data.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__data.py"
+ },
+ "app_controle/vues/nowcasts.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__nowcasts.py"
+ },
+ "app_controle/vues/pipeline.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__pipeline.py"
+ },
+ "app_controle/vues/series.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__series.py"
+ },
+ "app_controle/vues/this_week.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__this_week.py"
+ },
+ "app_controle/vues/workplan.py": {
+  "url": "/unctad-nowcast-inputs-public/fs/app_controle__vues__workplan.py"
+ },
+ "collecte_entrees/README.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__README.md"
+ },
+ "collecte_entrees/archive/journal.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__archive__journal.csv"
+ },
+ "collecte_entrees/audit_series_2026-11-10.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__audit_series_2026-11-10.csv"
+ },
+ "collecte_entrees/audit_series_2026-11-10.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__audit_series_2026-11-10.md"
+ },
+ "collecte_entrees/audit_series_2026-12-01.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__audit_series_2026-12-01.csv"
+ },
+ "collecte_entrees/audit_series_2026-12-08.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__audit_series_2026-12-08.csv"
+ },
+ "collecte_entrees/base_versions.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__base_versions.csv"
+ },
+ "collecte_entrees/calendrier_revisions_annuelles.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__calendrier_revisions_annuelles.csv"
+ },
+ "collecte_entrees/calendrier_series.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__calendrier_series.csv"
+ },
+ "collecte_entrees/catalogue_cnuced_2024_extrait.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__catalogue_cnuced_2024_extrait.csv"
+ },
+ "collecte_entrees/catalogue_series.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__catalogue_series.csv"
+ },
+ "collecte_entrees/catalogue_series_avant_sources_alternatives.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__catalogue_series_avant_sources_alternatives.csv"
+ },
+ "collecte_entrees/correspondance_series_cnuced.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__correspondance_series_cnuced.csv"
+ },
+ "collecte_entrees/data_dictionary.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__data_dictionary.csv"
+ },
+ "collecte_entrees/rapports/alertes_2026-11-03.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__alertes_2026-11-03.csv"
+ },
+ "collecte_entrees/rapports/alertes_2026-11-10.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__alertes_2026-11-10.csv"
+ },
+ "collecte_entrees/rapports/alertes_2026-11-11.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__alertes_2026-11-11.csv"
+ },
+ "collecte_entrees/rapports/alertes_2026-11-17.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__alertes_2026-11-17.csv"
+ },
+ "collecte_entrees/rapports/alertes_2026-11-19.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__alertes_2026-11-19.csv"
+ },
+ "collecte_entrees/rapports/alertes_2026-11-24.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__alertes_2026-11-24.csv"
+ },
+ "collecte_entrees/rapports/alertes_2026-12-01.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__alertes_2026-12-01.csv"
+ },
+ "collecte_entrees/rapports/alertes_2026-12-08.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__alertes_2026-12-08.csv"
+ },
+ "collecte_entrees/rapports/rapport_controle_2026-11-03.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__rapport_controle_2026-11-03.md"
+ },
+ "collecte_entrees/rapports/rapport_controle_2026-11-10.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__rapport_controle_2026-11-10.md"
+ },
+ "collecte_entrees/rapports/rapport_controle_2026-11-11.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__rapport_controle_2026-11-11.md"
+ },
+ "collecte_entrees/rapports/rapport_controle_2026-11-17.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__rapport_controle_2026-11-17.md"
+ },
+ "collecte_entrees/rapports/rapport_controle_2026-11-19.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__rapport_controle_2026-11-19.md"
+ },
+ "collecte_entrees/rapports/rapport_controle_2026-11-24.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__rapport_controle_2026-11-24.md"
+ },
+ "collecte_entrees/rapports/rapport_controle_2026-12-01.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__rapport_controle_2026-12-01.md"
+ },
+ "collecte_entrees/rapports/rapport_controle_2026-12-08.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__rapport_controle_2026-12-08.md"
+ },
+ "collecte_entrees/rapports/test3_fausses_alertes.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__test3_fausses_alertes.md"
+ },
+ "collecte_entrees/rapports/test3_revisions_alfred.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__test3_revisions_alfred.csv"
+ },
+ "collecte_entrees/rapports/test3_z_nouvelles_valeurs.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__test3_z_nouvelles_valeurs.csv"
+ },
+ "collecte_entrees/rapports/test5_series_muettes.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__test5_series_muettes.csv"
+ },
+ "collecte_entrees/rapports/test5_series_muettes.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/collecte_entrees__rapports__test5_series_muettes.md"
+ },
+ "controle_production/catalogue_controles.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__catalogue_controles.csv"
+ },
+ "controle_production/rapports/alerts_2026-11-03_public.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__alerts_2026-11-03_public.csv"
+ },
+ "controle_production/rapports/alerts_2026-11-10_public.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__alerts_2026-11-10_public.csv"
+ },
+ "controle_production/rapports/alerts_2026-11-17_public.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__alerts_2026-11-17_public.csv"
+ },
+ "controle_production/rapports/alerts_2026-11-24_public.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__alerts_2026-11-24_public.csv"
+ },
+ "controle_production/rapports/alerts_2026-12-01_public.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__alerts_2026-12-01_public.csv"
+ },
+ "controle_production/rapports/alerts_2026-12-08_public.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__alerts_2026-12-08_public.csv"
+ },
+ "controle_production/rapports/backup_alerts_2026-12-14.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__backup_alerts_2026-12-14.csv"
+ },
+ "controle_production/rapports/backup_check_2026-12-14.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__backup_check_2026-12-14.md"
+ },
+ "controle_production/rapports/check_2026-11-03_public.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__check_2026-11-03_public.md"
+ },
+ "controle_production/rapports/check_2026-11-10_public.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__check_2026-11-10_public.md"
+ },
+ "controle_production/rapports/check_2026-11-17_public.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__check_2026-11-17_public.md"
+ },
+ "controle_production/rapports/check_2026-11-24_public.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__check_2026-11-24_public.md"
+ },
+ "controle_production/rapports/check_2026-12-01_public.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__check_2026-12-01_public.md"
+ },
+ "controle_production/rapports/check_2026-12-08_public.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__check_2026-12-08_public.md"
+ },
+ "controle_production/rapports/checklist_2026-12-01_public.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__checklist_2026-12-01_public.csv"
+ },
+ "controle_production/rapports/checklist_2026-12-08_public.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__checklist_2026-12-08_public.csv"
+ },
+ "controle_production/rapports/outputs_alerts_2026-12-01_public.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__outputs_alerts_2026-12-01_public.csv"
+ },
+ "controle_production/rapports/outputs_alerts_2026-12-08_public.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__outputs_alerts_2026-12-08_public.csv"
+ },
+ "controle_production/rapports/outputs_check_2026-12-01_public.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__outputs_check_2026-12-01_public.md"
+ },
+ "controle_production/rapports/outputs_check_2026-12-08_public.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/controle_production__rapports__outputs_check_2026-12-08_public.md"
+ },
+ "nowcasts_unctad_archive/README.md": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__README.md"
+ },
+ "nowcasts_unctad_archive/derived/contributions_long.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__derived__contributions_long.csv"
+ },
+ "nowcasts_unctad_archive/derived/controles.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__derived__controles.csv"
+ },
+ "nowcasts_unctad_archive/manifest.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__manifest.csv"
+ },
+ "nowcasts_unctad_archive/metadata/2026-10-20_input_series.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__metadata__2026-10-20_input_series.csv"
+ },
+ "nowcasts_unctad_archive/metadata/2026-11-10_input_series.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__metadata__2026-11-10_input_series.csv"
+ },
+ "nowcasts_unctad_archive/metadata/2026-12-01_input_series.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__metadata__2026-12-01_input_series.csv"
+ },
+ "nowcasts_unctad_archive/metadata/captures/2026-10-20_metadata_1.png": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__metadata__captures__2026-10-20_metadata_1.png"
+ },
+ "nowcasts_unctad_archive/metadata/captures/2026-10-20_metadata_2.png": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__metadata__captures__2026-10-20_metadata_2.png"
+ },
+ "nowcasts_unctad_archive/metadata/captures/2026-10-20_metadata_3.png": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__metadata__captures__2026-10-20_metadata_3.png"
+ },
+ "nowcasts_unctad_archive/metadata/captures/2026-11-10_metadata_1.png": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__metadata__captures__2026-11-10_metadata_1.png"
+ },
+ "nowcasts_unctad_archive/metadata/captures/2026-11-10_metadata_2.png": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__metadata__captures__2026-11-10_metadata_2.png"
+ },
+ "nowcasts_unctad_archive/metadata/captures/2026-11-10_metadata_3.png": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__metadata__captures__2026-11-10_metadata_3.png"
+ },
+ "nowcasts_unctad_archive/non_publies.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__non_publies.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-09-22/2026-09-22_merch_val_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-09-22__2026-09-22_merch_val_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-09-22/2026-09-22_merch_vol_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-09-22__2026-09-22_merch_vol_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-09-22/2026-09-22_serv_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-09-22__2026-09-22_serv_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-13/2026-10-13_gdp_2026.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-13__2026-10-13_gdp_2026.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-13/2026-10-13_merch_val_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-13__2026-10-13_merch_val_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-13/2026-10-13_merch_val_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-13__2026-10-13_merch_val_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-13/2026-10-13_merch_vol_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-13__2026-10-13_merch_vol_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-13/2026-10-13_merch_vol_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-13__2026-10-13_merch_vol_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-13/2026-10-13_serv_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-13__2026-10-13_serv_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-13/2026-10-13_serv_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-13__2026-10-13_serv_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-20/2026-10-20_gdp_2026.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-20__2026-10-20_gdp_2026.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-20/2026-10-20_merch_val_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-20__2026-10-20_merch_val_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-20/2026-10-20_merch_val_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-20__2026-10-20_merch_val_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-20/2026-10-20_merch_vol_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-20__2026-10-20_merch_vol_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-20/2026-10-20_merch_vol_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-20__2026-10-20_merch_vol_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-20/2026-10-20_serv_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-20__2026-10-20_serv_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-20/2026-10-20_serv_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-20__2026-10-20_serv_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-27/2026-10-27_gdp_2026.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-27__2026-10-27_gdp_2026.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-27/2026-10-27_merch_val_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-27__2026-10-27_merch_val_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-27/2026-10-27_merch_val_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-27__2026-10-27_merch_val_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-27/2026-10-27_merch_vol_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-27__2026-10-27_merch_vol_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-27/2026-10-27_merch_vol_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-27__2026-10-27_merch_vol_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-27/2026-10-27_serv_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-27__2026-10-27_serv_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-10-27/2026-10-27_serv_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-10-27__2026-10-27_serv_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-03/2026-11-03_gdp_2026.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-03__2026-11-03_gdp_2026.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-03/2026-11-03_merch_val_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-03__2026-11-03_merch_val_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-03/2026-11-03_merch_val_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-03__2026-11-03_merch_val_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-03/2026-11-03_merch_vol_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-03__2026-11-03_merch_vol_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-03/2026-11-03_merch_vol_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-03__2026-11-03_merch_vol_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-03/2026-11-03_serv_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-03__2026-11-03_serv_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-03/2026-11-03_serv_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-03__2026-11-03_serv_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-10/2026-11-10_merch_val_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-10__2026-11-10_merch_val_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-10/2026-11-10_merch_val_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-10__2026-11-10_merch_val_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-10/2026-11-10_merch_vol_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-10__2026-11-10_merch_vol_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-10/2026-11-10_merch_vol_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-10__2026-11-10_merch_vol_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-10/2026-11-10_serv_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-10__2026-11-10_serv_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-10/2026-11-10_serv_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-10__2026-11-10_serv_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-17/2026-11-17_merch_val_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-17__2026-11-17_merch_val_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-17/2026-11-17_merch_val_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-17__2026-11-17_merch_val_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-17/2026-11-17_merch_vol_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-17__2026-11-17_merch_vol_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-17/2026-11-17_merch_vol_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-17__2026-11-17_merch_vol_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-17/2026-11-17_serv_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-17__2026-11-17_serv_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-17/2026-11-17_serv_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-17__2026-11-17_serv_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-24/2026-11-24_merch_val_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-24__2026-11-24_merch_val_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-24/2026-11-24_merch_val_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-24__2026-11-24_merch_val_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-24/2026-11-24_merch_vol_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-24__2026-11-24_merch_vol_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-24/2026-11-24_merch_vol_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-24__2026-11-24_merch_vol_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-24/2026-11-24_serv_2026Q3.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-24__2026-11-24_serv_2026Q3.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-11-24/2026-11-24_serv_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-11-24__2026-11-24_serv_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-12-01/2026-12-01_merch_val_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-12-01__2026-12-01_merch_val_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-12-01/2026-12-01_merch_vol_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-12-01__2026-12-01_merch_vol_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-12-01/2026-12-01_serv_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-12-01__2026-12-01_serv_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-12-08/2026-12-08_merch_val_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-12-08__2026-12-08_merch_val_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-12-08/2026-12-08_merch_vol_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-12-08__2026-12-08_merch_vol_2026Q4.csv"
+ },
+ "nowcasts_unctad_archive/raw/2026-12-08/2026-12-08_serv_2026Q4.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/nowcasts_unctad_archive__raw__2026-12-08__2026-12-08_serv_2026Q4.csv"
+ },
+ "tableau_de_bord/calendrier_officiel.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/tableau_de_bord__calendrier_officiel.csv"
+ },
+ "tableau_de_bord/calendrier_publications.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/tableau_de_bord__calendrier_publications.csv"
+ },
+ "tableau_de_bord/calendrier_publications.json": {
+  "url": "/unctad-nowcast-inputs-public/fs/tableau_de_bord__calendrier_publications.json"
+ },
+ "tableau_de_bord/calendrier_sources.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/tableau_de_bord__calendrier_sources.csv"
+ },
+ "tableau_de_bord/impact_series_depuis_juin.csv": {
+  "url": "/unctad-nowcast-inputs-public/fs/tableau_de_bord__impact_series_depuis_juin.csv"
+ },
+ "tableau_de_bord/impact_series_depuis_juin.json": {
+  "url": "/unctad-nowcast-inputs-public/fs/tableau_de_bord__impact_series_depuis_juin.json"
+ }
+},
+    }, document.getElementById("root"));
+  </script>
+</body>
+</html>

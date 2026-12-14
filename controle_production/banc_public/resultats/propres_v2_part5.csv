@@ -1,0 +1,8 @@
+date;check;series;name;source;models;detail;severity;month;value;base;part;ref;period;week
+2020-03-17;unusual new value;bci_cn;Business confidence index, China;OECD;merch_vol;2020-01: change -0.0168, robust z -6.7;2;2020-01;96.05961;sa;;97.70558;stress 2020;2020-03-17
+2020-03-17;unusual new value;cci_kr;Consumer confidence index, South Korea;OECD;gdp;2020-02: change -0.0103, robust z -5.4;2;2020-02;98.92117;sa;;99.9474;stress 2020;2020-03-17
+2020-03-17;unusual new value;rti_vol_jp;Retail trade index, volume, Japan;OECD;serv;2019-11: change +0.0573, robust z +5.8;2;2019-11;98.85336;sa;;93.49812;stress 2020;2020-03-17
+2020-09-08;unusual new value;manuf_shipments_us;Manufacturers' shipments, United States;FRED;merch_vol+merch_val+gdp;2020-07: change +0.0464, robust z +6.1;2;2020-07;479530;sa;;458275;stress 2020;2020-09-08
+2020-09-08;large revision;x_servs_us;Exports of services, United States;FRED;serv;6 of 342 past values revised, largest 2020-04: -0.0709 (13 typical changes);1;2020-04;51684.14826;sa;;;stress 2020;2020-09-08
+2022-05-17;large revision;manuf_orders_us_2;Manufacturers' new orders, United States;FRED;merch_val;2 of 362 past values revised, largest 2021-12: -0.0568 (3 typical changes);1;2021-12;494810;sa;;;test 2021-2025;2022-05-17
+2022-05-17;large revision;manuf_shipments_us;Manufacturers' shipments, United States;FRED;merch_vol+merch_val+gdp;21 of 363 past values revised, largest 2022-03: -0.0463 (5 typical changes);1;2022-03;530615;sa;;;test 2021-2025;2022-05-17

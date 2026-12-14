@@ -1,0 +1,66 @@
+id;serie;source;freq;methode;derniere_periode;retard_mois;semaines_avec_news;jours_du_mois;dernieres_news
+business_confidence_index_china;Business confidence index, China;OECD;Monthly;oecd;2026-08;1.7;2;7,8;07.07,08.09
+business_confidence_index_germany;Business confidence index, Germany;OECD;Monthly;oecd;2026-09;0.8;8;10,10,14,12,7,14,8,13;07.07,14.07,08.09,13.10
+business_confidence_index_united_kingdom;Business confidence index, United Kingdom;OECD;Monthly;oecd;2026-09;0.8;4;7,14,8,13;07.07,14.07,08.09,13.10
+consumer_confidence_index_china;Consumer confidence index, China;OECD;Monthly;oecd;2026-07;2.8;3;9,14,8;09.06,14.07,08.09
+consumer_confidence_index_south_korea;Consumer confidence index, South Korea;OECD;Monthly;oecd;2026-09;0.8;8;10,10,14,12,9,14,8,13;09.06,14.07,08.09,13.10
+service_confidence_indicator_france;Service confidence indicator, France;OECD;Monthly;oecd;2026-09;0.8;4;9,7,8,6;09.06,07.07,08.09,06.10
+export_volume_of_goods_and_services_incl_forecasts_germany;Export volume of goods and services incl. forecasts, Germany;OECD;Quarterly;oecd;2026-Q4;-2.3;3;3,2,1;03.03,02.06,01.09
+export_volume_of_goods_and_services_incl_forecasts_japan;Export volume of goods and services incl. forecasts, Japan;OECD;Quarterly;oecd;2026-Q4;-2.3;1;1;01.09
+export_volumes_africa_and_middle_east;Export volumes, Africa and Middle East;CPB;Monthly;cpb;2026-08;1.7;0;;
+export_volumes_eastern_europe_and_cis;Export volumes, Eastern Europe and CIS;CPB;Monthly;cpb;2026-08;1.7;0;;
+export_volumes_emerging_asia;Export volumes, emerging Asia;CPB;Monthly;cpb;2026-08;1.7;0;;
+export_volumes_japan;Export volumes, Japan;CPB;Monthly;cpb;2026-08;1.7;0;;
+export_volumes_world;Export volumes, World;CPB;Monthly;cpb;2026-08;1.7;0;;
+gdp_volume_incl_forecasts_united_kingdom;GDP volume incl. forecasts, United Kingdom;OECD;Quarterly;oecd;2026-Q4;-2.3;3;3,2,1;03.03,02.06,01.09
+industrial_production_index_brazil;Industrial production index, Brazil;IBGE;Monthly;ibge;2026-08;1.7;5;9,7,11,8,6;07.07,11.08,08.09,06.10
+industrial_production_index_germany;Industrial production index, Germany;OECD;Monthly;oecd;2026-07;2.8;4;7,28,1,29;07.07,28.07,01.09,29.09
+industrial_production_index_italy;Industrial production index, Italy;OECD;Monthly;oecd;2026-07;2.8;4;7,28,1,29;07.07,28.07,01.09,29.09
+industrial_production_index_japan;Industrial production index, Japan;OECD;Monthly;oecd;2026-07;2.8;7;10,14,12,9,28,1,6;09.06,28.07,01.09,06.10
+industrial_production_index_mexico;Industrial production index, Mexico;OECD;Monthly;oecd;2026-07;2.8;4;7,28,25,29;07.07,28.07,25.08,29.09
+industrial_production_index_south_korea;Industrial production index, South Korea;OECD;Monthly;oecd;2026-08;1.7;5;9,14,1,8,13;14.07,01.09,08.09,13.10
+manufacturers_new_orders_united_states;Manufacturers' new orders, United States;FRED;Monthly;fred;2026-08;1.7;5;9,7,11,8,6;07.07,11.08,08.09,06.10
+manufacturers_shipments_united_states;Manufacturers' shipments, United States;FRED;Monthly;fred;2026-08;1.7;8;24,14,5,9,7,11,8,6;07.07,11.08,08.09,06.10
+manufacturing_business_activity_confidence_indicator_germany;Manufacturing business activity confidence indicator, Germany;OECD;Monthly;oecd;2026-09;0.8;8;3,3,7,12,9,7,8,6;09.06,07.07,08.09,06.10
+manufacturing_business_activity_confidence_indicator_poland;Manufacturing business activity confidence indicator, Poland;OECD;Monthly;oecd;2026-09;0.8;4;9,7,8,6;09.06,07.07,08.09,06.10
+manufacturing_employment_future_tendency_germany;Manufacturing employment future tendency, Germany;OECD;Monthly;oecd;2026-09;0.8;4;9,7,8,6;09.06,07.07,08.09,06.10
+manufacturing_employment_future_tendency_italy;Manufacturing employment future tendency, Italy;OECD;Monthly;oecd;2026-09;0.8;4;9,7,8,6;09.06,07.07,08.09,06.10
+manufacturing_employment_future_tendency_netherlands;Manufacturing employment future tendency, Netherlands;OECD;Monthly;oecd;2026-09;0.8;4;9,7,8,6;09.06,07.07,08.09,06.10
+manufacturing_export_order_books_france;Manufacturing export order books, France;OECD;Monthly;oecd;2026-09;0.8;4;9,7,8,6;09.06,07.07,08.09,06.10
+manufacturing_export_order_books_germany;Manufacturing export order books, Germany;OECD;Monthly;oecd;2026-09;0.8;8;3,3,7,12,9,7,8,6;09.06,07.07,08.09,06.10
+manufacturing_export_order_books_italy;Manufacturing export order books, Italy;OECD;Monthly;oecd;2026-09;0.8;4;9,7,8,6;09.06,07.07,08.09,06.10
+manufacturing_export_order_books_netherlands;Manufacturing export order books, Netherlands;OECD;Monthly;oecd;2026-09;0.8;4;9,7,8,6;09.06,07.07,08.09,06.10
+manufacturing_order_books_germany;Manufacturing order books, Germany;OECD;Monthly;oecd;2026-09;0.8;8;3,3,7,12,9,7,8,6;09.06,07.07,08.09,06.10
+manufacturing_order_books_netherlands;Manufacturing order books, Netherlands;OECD;Monthly;oecd;2026-09;0.8;8;3,3,7,12,9,7,8,6;09.06,07.07,08.09,06.10
+manufacturing_order_books_united_states;Manufacturing order books, United States;OECD;Monthly;oecd;2026-09;0.8;5;9,7,1,8,6;07.07,01.09,08.09,06.10
+merchandise_exports_canada;Merchandise exports, Canada;OECD;Monthly;oecd;2026-08;1.7;8;17,7,12,16,14,11,8,13;14.07,11.08,08.09,13.10
+merchandise_exports_france;Merchandise exports, France;OECD;Monthly;oecd;2026-08;1.7;5;16,11,25,22,20;11.08,25.08,22.09,20.10
+merchandise_exports_germany;Merchandise exports, Germany;OECD;Monthly;oecd;2026-08;1.7;8;24,21,26,16,11,25,22,20;11.08,25.08,22.09,20.10
+merchandise_exports_india;Merchandise exports, India;OECD;Monthly;oecd;2026-08;1.7;5;9,7,11,1,13;07.07,11.08,01.09,13.10
+merchandise_exports_japan;Merchandise exports, Japan;OECD;Monthly;oecd;2026-09;0.8;4;7,28,25,22;07.07,28.07,25.08,22.09
+merchandise_exports_netherlands;Merchandise exports, Netherlands;OECD;Monthly;oecd;2026-08;1.7;5;16,11,25,22,20;11.08,25.08,22.09,20.10
+merchandise_exports_oecd;Merchandise exports, OECD;OECD;Monthly;oecd;2026-07;2.8;5;16,7,11,1,29;07.07,11.08,01.09,29.09
+merchandise_exports_singapore;Merchandise exports, Singapore;Singapore DOS;Monthly;singstat;2026-09;0.8;0;;
+merchandise_exports_south_korea;Merchandise exports, South Korea;OECD;Monthly;oecd;2026-09;0.8;4;7,28,25,22;07.07,28.07,25.08,22.09
+merchandise_exports_united_kingdom;Merchandise exports, United Kingdom;OECD;Monthly;oecd;2026-08;1.7;5;16,21,18,15,20;21.07,18.08,15.09,20.10
+merchandise_exports_united_states;Merchandise exports, United States;OECD;Monthly;oecd;2026-08;1.7;5;16,14,11,8,13;14.07,11.08,08.09,13.10
+merchandise_exports_world;Merchandise exports, World;WTO;Quarterly;wto;2025-Q4;9.7;2;7,13;07.07,13.10
+unit_value_of_exports_world;Unit value of exports, World;CPB;Monthly;cpb;2026-08;1.7;0;;
+container_throughput_hong_kong_port;Container throughput, Hong Kong port;Port of Hong Kong;Monthly;hk_port;2026-09;0.8;5;16,21,18,22,20;21.07,18.08,22.09,20.10
+total_air_freight_hong_kong_airport;Total air freight, Hong Kong airport;Hong Kong International Airport;Monthly;hk_airport;2026-09;0.8;5;16,14,25,22,20;14.07,25.08,22.09,20.10
+retail_trade_index_value_canada;Retail trade index, value, Canada;OECD;Monthly;manuel;;;0;;
+retail_trade_index_value_france;Retail trade index, value, France;OECD;Monthly;manuel;;;0;;
+retail_trade_index_value_italy;Retail trade index, value, Italy;OECD;Monthly;manuel;;;0;;
+retail_trade_index_value_spain;Retail trade index, value, Spain;OECD;Monthly;manuel;;;0;;
+retail_trade_index_value_united_states;Retail trade index, value, United States;OECD;Monthly;manuel;;;0;;
+retail_trade_index_volume_brazil;Retail trade index, volume, Brazil;OECD;Monthly;oecd;2026-07;2.8;6;31,19,7,28,1,29;07.07,28.07,01.09,29.09
+retail_trade_index_volume_canada;Retail trade index, volume, Canada;OECD;Monthly;oecd;2026-07;2.8;6;31,12,9,7,1,13;09.06,07.07,01.09,13.10
+retail_trade_index_volume_germany;Retail trade index, volume, Germany;OECD;Monthly;oecd;2026-06;3.8;3;9,14,1;09.06,14.07,01.09
+retail_trade_index_volume_japan;Retail trade index, volume, Japan;OECD;Monthly;oecd;2026-06;3.8;3;7,28,1;07.07,28.07,01.09
+retail_trade_index_volume_united_kingdom;Retail trade index, volume, United Kingdom;OECD;Monthly;oecd;2026-08;1.7;8;3,14,5,2,7,28,1,29;07.07,28.07,01.09,29.09
+services_production_index_brazil;Services production index, Brazil;IBGE;Monthly;ibge;2026-08;1.7;5;16,21,18,15,20;21.07,18.08,15.09,20.10
+services_production_index_united_kingdom;Services production index, United Kingdom;ONS;Monthly;ons;2026-08;1.7;5;16,21,18,15,20;21.07,18.08,15.09,20.10
+exports_of_services_euro_area_ez19;Exports of services, Euro Area (EZ19);ECB;Monthly;ecb;2025-12;9.7;0;;
+exports_of_services_france;Exports of services, France;Eurostat;Monthly;eurostat;2026-08;1.7;4;7,21,25,22;07.07,21.07,25.08,22.09
+exports_of_services_united_states;Exports of services, United States;FRED;Monthly;fred;2026-08;1.7;5;16,14,11,8,13;14.07,11.08,08.09,13.10
+international_tourist_arrivals_thailand;International tourist arrivals, Thailand;Eikon;Monthly;manuel;;;0;;

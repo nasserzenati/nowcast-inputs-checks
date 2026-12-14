@@ -1,0 +1,3 @@
+date;check;nowcast;period;series;detail;severity;target;month;value;base;part;ref;mode;first_seen;reopened;reopened_skip;closed_severity;status;closed
+2026-12-08;not published;GDP;;;"missing from the files of 2026-12-08; last published on 2026-11-03";3;GDP;;;;;;state;2026-12-01;;;;known issue;
+2026-12-08;one input dominates the period;Services;2026Q4;Export volumes - Export volumes, Africa and Middle East;"Export volumes - Export volumes, Africa and Middle East: -2.61 pt since 2026-09-08, 68% of the news of 13 runs; check this input";2;Services 2026Q4;;;;Export volumes - Export volumes, Africa and Middle East;;state;2026-12-01;;;;ongoing;

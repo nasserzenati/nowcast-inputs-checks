@@ -1,0 +1,66 @@
+code;name;country;frequency;publication_lag;units;start_date;source;cumulative;sa;transformation
+x_us;Merchandise exports, United States;us;m;2;US$ billions;2002-01-01;oecd;n;y;growthr
+x_de;Merchandise exports, Germany;de;m;2;US$ billions;2002-01-01;oecd;n;y;growthr
+x_jp;Merchandise exports, Japan;jp;m;1;US$ billions;2002-01-01;oecd;n;y;growthr
+x_nl;Merchandise exports, Netherlands;nl;m;2;US$ billions;2002-01-01;oecd;n;y;growthr
+x_kr;Merchandise exports, South Korea;kr;m;1;US$ billions;2002-01-01;oecd;n;y;growthr
+x_fr;Merchandise exports, France;fr;m;2;US$ billions;2002-01-01;oecd;n;y;growthr
+x_uk;Merchandise exports, United Kingdom;uk;m;2;US$ billions;2002-01-01;oecd;n;y;growthr
+x_ca;Merchandise exports, Canada;ca;m;2;US$ billions;2002-01-01;oecd;n;y;growthr
+x_in;Merchandise exports, India;in;m;1;US$ billions;2002-01-01;oecd;n;y;growthr
+x_oecd;Merchandise exports, OECD;oecd;m;2;US$ billions;2002-01-01;oecd;n;y;growthr
+ipi_jp;Industrial production index, Japan;jp;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+ipi_de;Industrial production index, Germany;de;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+ipi_kr;Industrial production index, South Korea;kr;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+ipi_it;Industrial production index, Italy;it;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+ipi_mx;Industrial production index, Mexico;mx;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+rti_val_us;Retail trade index, values, United States;us;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+rti_val_fr;Retail trade index, values, France;fr;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+rti_val_it;Retail trade index, values, Italy;it;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+rti_val_es;Retail trade index, values, Spain;es;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+rti_val_ca;Retail trade index, values, Canada;ca;m;3;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+rti_vol_jp;Retail trade index, volumes, Japan;jp;m;3;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+rti_vol_de;Retail trade index, volumes, Germany;de;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+rti_vol_uk;Retail trade index, volumes, United Kingdom;uk;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+rti_vol_br;Retail trade index, volumes, Brazil;br;m;2;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+rti_vol_ca;Retail trade index, volumes, Canada;ca;m;3;index 2015 = 100;2002-01-01;oecd;n;y;growthr
+cci_cn;Consumer confidence index, China;cn;m;3;index, normal = 100;2002-01-01;oecd;n;y;growthr
+cci_kr;Consumer confidence index, South Korea;kr;m;1;index, normal = 100;2002-01-01;oecd;n;y;growthr
+bci_cn;Business confidence index, China;cn;m;2;index, normal = 100;2002-01-01;oecd;n;y;growthr
+bci_de;Business confidence index, Germany;de;m;1;index, normal = 100;2002-01-01;oecd;n;y;growthr
+bci_uk;Business confidence index, United Kingdom;uk;m;1;index, normal = 100;2002-01-01;oecd;n;y;growthr
+export_orders_de;Manufacturing export order books, Germany;de;m;1;diffusion index,  base 0;2002-01-01;oecd;n;y;50_chg
+export_orders_it;Manufacturing export order books, Italy;it;m;1;diffusion index,  base 0;2002-01-01;oecd;n;y;50_chg
+export_orders_nl;Manufacturing export order books, Netherlands;nl;m;1;diffusion index,  base 0;2002-01-01;oecd;n;y;50_chg
+export_orders_fr;Manufacturing export order books, France;fr;m;1;diffusion index,  base 0;2002-01-01;oecd;n;y;50_chg
+manuf_orders_us;Manufacturing order books, United States;us;m;2;US$ millions;2002-01-01;oecd;n;y;50_chg
+manuf_orders_de;Manufacturing order books, Germany;de;m;2;US$ millions;2002-01-01;oecd;n;y;50_chg
+manuf_orders_nl;Manufacturing order books, Netherlands;nl;m;2;US$ millions;2002-01-01;oecd;n;y;50_chg
+x_servs_fr;Exports of services, France;fr;m;2;€ millions;2008-01-01;eurostat;n;n;growthr
+x_servs_us;Exports of services, United States;us;m;2;US$ millions;2002-01-01;fred;n;y;growthr
+manuf_shipments_us;Manufacturers' shipments, United States;us;m;2;US$ millions;2002-01-01;fred;n;y;growthr
+manuf_orders_us_2;Manufacturers' new orders, United States;us;m;2;US$ millions;2002-01-01;fred;n;y;growthr
+x_servs_ez;Exports of services, euro area (EZ19);ez;m;2;€ millions;2002-01-01;ecb;n;y;growthr
+x_world;Total merchandise exports;world;q;4;million US$;2005-01-01;wto;n;n;growthr
+x_vol_world;Export volumes, world;world;m;2;index;2002-01-01;cpb;n;y;growthr
+x_vol_jp;Export volumes, Japan;jp;m;2;index;2002-01-01;cpb;n;y;growthr
+x_vol_ema;Export volumes, emerging Asia;ema;m;2;index;2002-01-01;cpb;n;y;growthr
+x_vol_cis;Export volumes, Easter Europe and CIS;cis;m;2;index;2002-01-01;cpb;n;y;growthr
+x_vol_afr;Export volumes, Africa and Middle East;afr;m;2;index;2002-01-01;cpb;n;y;growthr
+x_uv_world;Unit value of exports;world;m;2;index;2002-01-01;cpb;n;y;growthr
+is_uk;Services production index, United Kingdom;uk;m;2;index;2002-01-01;ons;n;y;growthr
+is_br;Services production index, Brazil;br;m;2;index;2011-01-01;ibge;n;y;growthr
+ipi_br;Industrial production index, Brazil;br;m;2;index 2012 = 100;2002-01-01;ibge;n;y;growthr
+x_sg;Merchandise exports, Singapore;sg;m;1;US$ thousands;2002-01-01;nso_sg;n;n;growthr
+air_freight_hkg;Total air freight, Hong Kong airport;hk;m;1;metric tonnes;2002-01-01;hkg;n;n;growthr
+tourists_th;International tourist arrivals, Thailand;th;m;2;persons;2002-01-01;eikon;n;n;growthr
+container_hk;Container throughput, Hong Kong port;hk;m;1;1000 TEUs;2002-01-01;hk_ports;n;n;growthr
+manuf_ba_conf_pl;Manufacturing business activity confidence indicator, Poland;pl;m;1;diffusion index,  base 0;2002-01-01;oecd;n;y;50_chg
+manuf_ba_conf_de;Manufacturing business activity confidence indicator, Germany;de;m;1;diffusion index,  base 0;2002-01-01;oecd;n;y;50_chg
+manuf_emp_fut_de;Manufacturing employment future tendency, Germany;de;m;1;diffusion index,  base 0;2002-01-01;oecd;n;y;50_chg
+manuf_emp_fut_it;Manufacturing employment future tendency, Italy;it;m;1;diffusion index,  base 0;2002-01-01;oecd;n;y;50_chg
+manuf_emp_fut_nl;Manufacturing employment future tendency, Netherlands;nl;m;1;diffusion index,  base 0;2002-01-01;oecd;n;y;50_chg
+serv_conf_fr;Service confidence indicator, France;fr;m;1;diffusion index,  base 0;2002-01-01;oecd;n;y;50_chg
+fc_gdp_uk;GDP volume incl. forecasts, United Kingdom;uk;q;1;constant 2016 GBP;2002-01-01;oecd;n;y;growthr
+fc_x_de;Export volume of goods and services incl. forecasts, Germany;de;q;1;constant 2015 US$;2002-01-01;oecd;n;y;growthr
+fc_x_jp;Export volume of goods and services incl. forecasts, Japan;jp;q;1;constant 2015 US$;2002-01-01;oecd;n;y;growthr

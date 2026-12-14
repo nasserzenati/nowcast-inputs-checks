@@ -1,0 +1,27 @@
+"DateTime";"Nowcast";"Actual ";"Economic sentiment - Business confidence index, China";"Economic sentiment - Business confidence index, United Kingdom";"Economic sentiment - Consumer confidence index, China";"Export volumes - Export volumes, emerging Asia";"Export volumes - Export volumes, World";"Industrial production - Industrial production index, Germany";"Industrial production - Industrial production index, Italy";"Manufacturing - Manufacturers' shipments, United States";"Manufacturing - Manufacturing employment future tendency, Italy";"Manufacturing - Manufacturing employment future tendency, Netherlands";"Manufacturing - Manufacturing export order books, France";"Manufacturing - Manufacturing export order books, Italy";"Merchandise exports - Merchandise exports, India";"Merchandise exports - Merchandise exports, OECD";"Merchandise exports - Merchandise exports, World";"Merchandise exports - Unit value of exports, World";"Retail trade - Retail trade index, value, Canada";"Retail trade - Retail trade index, value, Spain";"Retail trade - Retail trade index, value, United States";"Services production - Services production index, United Kingdom";"Impact of revisions"
+"2026-06-09 00:00:00";1,6173176467419;;;;-0,0066007487476;;;;;-0,0118011746963;0,0072243150498;0,0043269483285;-0,0335980497766;-0,0075353527791;0,8192189969122;;;;;;;;-0,0122838522657
+"2026-06-16 00:00:00";1,6251383349299;;;;;;;;;;;;;;;-0,0001216307282;;;;;;0,0079423189163;
+"2026-06-23 00:00:00";1,6251383349299;;;;;;;;;;;;;;;;;;;;;;
+"2026-06-30 00:00:00";1,6251383349299;;;;;;;;;;;;;;;;;;;;;;
+"2026-07-07 00:00:00";1,5056606382132;;0,0022775591788;0,0058283592807;;;;-0,002397969547;0,0040108530811;0,0132187953568;-0,0556746730581;0,003906819984;-0,0001755905487;-0,0180830349564;0,04072500451;0,0012122913176;-0,1077593769878;;;;;;-0,0065667329181
+"2026-07-14 00:00:00";1,5517139807343;;;0,0361204874935;-0,0006610540822;;;;;;;;;;;;;;;;;;0,0105939092464
+"2026-07-21 00:00:00";1,5518046915531;;;;;;;;;;;;;;;;;;;;;-0,0003220513463;0,0004127621651
+"2026-07-28 00:00:00";1,5864454209805;;;;;;;0,034662798862;-0,0105069600977;;;;;;;;;;;;;;0,0104848892079
+"2026-08-04 00:00:00";1,5864454209805;;;;;;;;;;;;;;;;;;;;;;
+"2026-08-11 00:00:00";1,5837697312236;;;;;;;;;-0,0091322217486;;;;;0,0185644996236;-0,0115285001812;;;;;;;-0,0005794672234
+"2026-08-18 00:00:00";1,5869654715061;;;;;;;;;;;;;;;;;;;;;0,002221763134;0,0009739771485
+"2026-08-25 00:00:00";1,5858383849263;;;;;;;;;;;;;;;;;;;;;;-0,0011270865798
+"2026-09-01 00:00:00";1,3889541849494;;;;;;;-0,00670841182;-0,0411481712945;;;;;;-0,1331437029876;-0,0278244522633;;;;;;;0,011940542754
+"2026-09-08 00:00:00";1,6694374382496;;-0,0160781652085;-0,0116342351248;-0,0030680421332;;;;;0,0309555267449;0,0556008133572;0,162156613078;0,0967893574852;-0,0191154758795;;;;;;;;;-0,0151231273776
+"2026-09-15 00:00:00";1,6737442463636;;;;;;;;;;;;;;;;;;;;;0,0038370490074;0,0004697591066
+"2026-09-22 00:00:00";1,6739161685109;;;;;;;;;;;;;;;;;;;;;;0,0001719221473
+"2026-09-29 00:00:00";1,4424282126129;;;;;;;-0,2191222272813;0,0170401355717;;;;;;;-0,053793436382;;;;;;;0,0243875751039
+"2026-10-06 00:00:00";1,3596708886325;;;;;;;;;-0,0162000127602;-0,027035313542;0,0190998500329;0,0173149339389;0,059512257576;;;;;;;;;-0,1354490406811
+"2026-10-13 00:00:00";1,3956972397864;;;0,010533380555;;;;;;;;;;;-0,0068162917159;;0,0558671192266;;;;;;-0,0235578540014
+"2026-10-20 00:00:00";1,3905885629356;;;;;;;;;;;;;;;;;;;;;-0,0012752600014;-0,0038334168494
+"2026-10-27 00:00:00";1,3974896632135;;;;;;;0,033611615072;-0,0241419984377;;;;;;;;;;;;;;-0,0025685172659
+#,"Nowcasts: trade in merchandise (volumes)"
+#,"All values expressed in percentage"
+#,"Source: UNCTADstat"
+#,"Detailed information can be found on UNCTADstat at https://unctadstat.unctad.org/EN/Nowcasts.html."
+#,"Last updated: Oct 27, 2026"

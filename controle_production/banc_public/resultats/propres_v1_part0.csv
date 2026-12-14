@@ -1,0 +1,4 @@
+date;check;series;name;source;models;detail;severity;month;value;base;part;ref;period;week
+2015-04-07;repeated value;rti_val_es;Retail trade index, value, Spain;OECD;merch_vol;2015-02: same value as the previous month (88.4);2;2015-02;88.4;raw;;;calibration 2010-2019;2015-04-07
+2019-01-01;repeated value;export_orders_it;Manufacturing export order books, Italy;OECD;merch_vol;2018-12: same value as the previous month (-10.6);2;2018-12;-10.6;raw;;;calibration 2010-2019;2019-01-01
+2020-10-13;unusual new value;is_uk;Services production index, United Kingdom;ONS;merch_vol;2020-08: change +0.0349, robust z +9.9;2;2020-08;85.9;sa;;83;stress 2020;2020-10-13
