@@ -42,6 +42,10 @@ def nombre(n):
 def jeu_series():
     cat = d.lire_catalogue()
     ids = sorted(cat.index, key=lambda i: (cat.at[i, "nowcasts"] == "aucun", cat.at[i, "series"]))
+    try:  # short codes, searchable in the list (14.12.2026)
+        _codes = d.lire_dictionnaire()["unctad_code_2024"].to_dict()
+    except Exception:  # noqa: BLE001
+        _codes = {}
     demande = st.query_params.get("id")
     defaut = demande if demande in ids else st.session_state.get("serie_id")
 
@@ -49,7 +53,9 @@ def jeu_series():
     toutes = c2.checkbox("All series", key="data_toutes", help="One line per series instead of one series in detail.")
     sid = c1.selectbox(
         "Series", ids, index=ids.index(defaut) if defaut in ids else 0, disabled=toutes,
-        format_func=lambda i: cat.at[i, "series"] + ("  (no longer feeds any nowcast)" if cat.at[i, "nowcasts"] == "aucun" else ""))
+        format_func=lambda i: cat.at[i, "series"] + (f"  \u00b7  {_codes[i]}" if _codes.get(i) else "")
+        + ("  (no longer feeds any nowcast)" if cat.at[i, "nowcasts"] == "aucun" else ""),
+        help="Type a name or a short code (x_world, ipi_kr...) to search the list.")
     st.session_state["serie_id"] = sid
     if demande != sid:
         st.query_params["id"] = sid

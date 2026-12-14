@@ -18,12 +18,20 @@ demande = st.query_params.get("id")
 defaut = demande if demande in ids else st.session_state.get("serie_id")
 
 
+try:  # short code of each series (x_world, ipi_kr...), so that the list can be searched by code too (Daniel Hopp, 14.12.2026)
+    _codes = d.lire_dictionnaire()["unctad_code_2024"].to_dict()
+except Exception:  # noqa: BLE001
+    _codes = {}
+
+
 def libelle(i):
     suffixe = "  (no longer feeds any nowcast)" if cat.at[i, "nowcasts"] == "aucun" else ""
-    return cat.at[i, "series"] + suffixe
+    code = f"  \u00b7  {_codes[i]}" if _codes.get(i) else ""
+    return cat.at[i, "series"] + code + suffixe
 
 
-sid = st.selectbox("Series", ids, index=ids.index(defaut) if defaut in ids else 0, format_func=libelle)
+sid = st.selectbox("Series", ids, index=ids.index(defaut) if defaut in ids else 0, format_func=libelle,
+                   help="Type a name or a short code (x_world, ipi_kr...) to search the list.")
 st.session_state["serie_id"] = sid
 if demande != sid:
     st.query_params["id"] = sid

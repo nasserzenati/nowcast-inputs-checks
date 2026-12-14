@@ -174,6 +174,8 @@ style.tableau([("Limit", ""), ("What helps", "")], [
     ["Medium jumps (5 typical changes): found about half the time", "the weekly ranked list"],
     ["A series dated one month off looks normal on its own", "the comparison of two sources"],
     ["Thresholds are provisional", "tuning on public data 2010-2019 (thesis protocol, early 2027)"],
+    ["Most alerts come from the data (a series later than usual), not from the download code failing",
+     "when the collection pipeline is rebuilt, report each download error directly (Daniel Hopp's suggestion)"],
 ], compact=True)
 
 # ---------- 6 ----------
