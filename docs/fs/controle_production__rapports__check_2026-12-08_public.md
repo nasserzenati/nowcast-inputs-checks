@@ -15,6 +15,8 @@ Compared with the database of 2026-12-01. 65 input series used by the 5 models.
 - Unreadable dates: 0 series
 - Download failure: 0 series
 - Late data: 0 series
+- Probably discontinued: 0 series
+- Related series disagree: 0 series
 - Release later than usual: 1 series
 - Silent in the nowcasts: 0 series
 - Series empty: 0 series

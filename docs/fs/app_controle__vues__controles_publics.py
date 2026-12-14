@@ -48,6 +48,22 @@ style.note("The same checks and thresholds as on UNCTAD's production pipeline, r
            "65 input series downloaded from their sources' websites, and the nowcast files published on UNCTADstat. "
            "<b>Alerts are questions to check, not confirmed errors.</b>")
 
+# ---------- résumé des nowcasts de la semaine (14.12.2026, demande de Daniel Hopp ; règles fixes, sans IA) ----------
+import resume  # noqa: E402
+
+try:
+    semaine_nc, phrases = resume.resumes(d.lire_contributions(), jour)
+except Exception:  # noqa: BLE001  (no published files: the section says so)
+    semaine_nc, phrases = None, []
+style.section("The nowcasts this week", "What moved each published nowcast, from the contributions published on "
+              "UNCTADstat: the change, the three inputs that moved it most, the rest and the revisions of past data.")
+if phrases:
+    style.note("<br>".join(f"&bull; {escape(p)}" for _, _, p in phrases))
+    if semaine_nc != jour:
+        style.petit(f"Latest published nowcasts on or before this week: {d.fmt_date(semaine_nc)}.")
+else:
+    style.petit("No published nowcast on or before this week.")
+
 f_al = RAPPORTS / f"alerts_{jour}_public.csv"
 al = lire(str(f_al), mtime(f_al))
 al["severity"] = pd.to_numeric(al.severity, errors="coerce").fillna(1).astype(int)

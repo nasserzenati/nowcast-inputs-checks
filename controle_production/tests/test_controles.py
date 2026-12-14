@@ -3019,6 +3019,43 @@ class ValeurVolumePrix(unittest.TestCase):
         self.assertEqual([a[0] for a in al], ["related series disagree"], al)
 
 
+class Resume(unittest.TestCase):
+    """Topline summary of the week per nowcast, by fixed rules (app_controle/resume.py, 14.12.2026)."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ICI)), "app_controle"))
+        import resume
+        cls.r = resume
+
+    def table(self, semaine2):
+        lignes = [("2026-12-01", "merch_val", "2026Q4", "2026-12-01", "Exports - Exports, A", 0.10, 5.00)]
+        for s, v in semaine2.items():
+            lignes.append(("2026-12-08", "merch_val", "2026Q4", "2026-12-08", s, v, 5.00 + sum(semaine2.values())))
+        return pd.DataFrame(lignes, columns=["vintage", "nowcast", "target", "week", "series", "contribution_pp", "nowcast_pct"])
+
+    def test_phrase_avec_trois_moteurs_et_le_reste(self):
+        c = self.table({"G - A": 0.30, "G - B": -0.20, "G - C": 0.10, "G - D": 0.02, "G - E": 0.01, "Impact of revisions": -0.03})
+        w, p = self.r.resumes(c, "2026-12-08")
+        self.assertEqual(w, "2026-12-08")
+        txt = p[0][2]
+        self.assertIn("Merchandise trade, values, Q4 2026: revised up by 0.20 points, from 5.00% to 5.20%", txt)
+        self.assertIn("driven by A (+0.30), B (\u22120.20)", txt)
+        self.assertIn("and C (+0.10); 2 other series together +0.03", txt)
+        self.assertIn("revisions of past data \u22120.03", txt)
+
+    def test_inchange_et_premiere_semaine(self):
+        c = self.table({"G - A": 0.001})
+        txt = self.r.resumes(c, "2026-12-08")[1][0][2]
+        self.assertIn("unchanged at 5.00%", txt)
+        self.assertIn("first published nowcast, 5.00%", self.r.resumes(c, "2026-12-01")[1][0][2])
+
+    def test_semaine_sans_publication(self):
+        c = self.table({"G - A": 0.1})
+        self.assertEqual(self.r.resumes(c, "2026-11-01"), (None, []))
+        self.assertEqual(self.r.resumes(c, "2026-12-05")[0], "2026-12-01")  # latest on or before
+
+
 class Secours(unittest.TestCase):
     """IN-26: input series against their validated backup source (comparer_secours.py), 14.12.2026."""
 
