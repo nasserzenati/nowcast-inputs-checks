@@ -3038,7 +3038,7 @@ class Resume(unittest.TestCase):
         c = self.table({"G - A": 0.30, "G - B": -0.20, "G - C": 0.10, "G - D": 0.02, "G - E": 0.01, "Impact of revisions": -0.03})
         w, p = self.r.resumes(c, "2026-12-08")
         self.assertEqual(w, "2026-12-08")
-        txt = p[0][2]
+        txt = p[0][2]["phrase"]
         self.assertIn("Merchandise trade, values, Q4 2026: revised up by 0.20 points, from 5.00% to 5.20%", txt)
         self.assertIn("driven by A (+0.30), B (\u22120.20)", txt)
         self.assertIn("and C (+0.10); 2 other series together +0.03", txt)
@@ -3046,9 +3046,9 @@ class Resume(unittest.TestCase):
 
     def test_inchange_et_premiere_semaine(self):
         c = self.table({"G - A": 0.001})
-        txt = self.r.resumes(c, "2026-12-08")[1][0][2]
+        txt = self.r.resumes(c, "2026-12-08")[1][0][2]["phrase"]
         self.assertIn("unchanged at 5.00%", txt)
-        self.assertIn("first published nowcast, 5.00%", self.r.resumes(c, "2026-12-01")[1][0][2])
+        self.assertIn("first published nowcast, 5.00%", self.r.resumes(c, "2026-12-01")[1][0][2]["phrase"])
 
     def test_semaine_sans_publication(self):
         c = self.table({"G - A": 0.1})

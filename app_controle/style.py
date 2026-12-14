@@ -78,6 +78,27 @@ CSS = """
 .ac-carte-valeur { font-size: 1.5rem; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; }
 .ac-carte-variation { font-size: .86rem; color: var(--ac-discret); text-align: right; }
 
+/* Résumé de la semaine : une carte par nowcast (14.12.2026) */
+.ac-res-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: .9rem; }
+.ac-res { border: 1px solid var(--ac-trait); border-radius: 12px; padding: 1rem 1.15rem .9rem; background: var(--ac-fond); }
+.ac-res-nom { font-size: .72rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--ac-discret); }
+.ac-res-tete { display: flex; align-items: baseline; gap: .7rem; margin: .35rem 0 .15rem; flex-wrap: wrap; }
+.ac-res-niveau { font-size: 1.9rem; font-weight: 650; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.ac-res-ecart { font-size: .9rem; font-weight: 600; padding: .12rem .5rem; border-radius: 999px; white-space: nowrap; }
+.ac-res-haut { color: #0F7A55; background: rgba(25,158,112,.12); }
+.ac-res-bas { color: #B02E2E; background: rgba(208,59,59,.11); }
+.ac-res-plat { color: var(--ac-discret); background: rgba(138,143,152,.14); }
+.ac-res-avant { font-size: .82rem; color: var(--ac-discret); }
+.ac-res-titre { font-size: .72rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ac-discret);
+                margin: .7rem 0 .3rem; }
+.ac-res-ligne { display: grid; grid-template-columns: 1fr 3.6rem 4.2rem; align-items: center; gap: .5rem; padding: .22rem 0;
+                border-top: 1px solid var(--ac-trait); font-size: .88rem; }
+.ac-res-ligne:first-of-type { border-top: none; }
+.ac-res-serie { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ac-res-pp { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.ac-res-barre { height: 6px; border-radius: 3px; }
+.ac-res-pied { font-size: .8rem; color: var(--ac-discret); margin-top: .55rem; }
+
 /* Puce de légende */
 .ac-puce { width: 11px; height: 11px; border-radius: 3px; display: inline-block; margin-right: .6rem; vertical-align: -1px; }
 
@@ -228,6 +249,45 @@ def cartes_nowcast(cartes):
             code += (f'<div class="ac-carte-ligne"><span class="ac-carte-cible">{escape(cible)}</span>'
                      f'<span class="ac-carte-valeur">{escape(valeur)}</span>'
                      f'<span class="ac-carte-variation">{escape(variation)}</span></div>')
+        code += "</div>"
+    _html(code + "</div>")
+
+
+def cartes_resume(details):
+    """Résumé de la semaine : details = liste de resume.detail() (niveau, écart, 3 moteurs, reste, révisions)."""
+    signe = lambda x: f"{x:+.2f}".replace("-", "\u2212")
+    pct = lambda x: f"{x:.2f}\u00a0%".replace("-", "\u2212")
+    code = '<div class="ac-res-grille">'
+    for r in details:
+        e = r["ecart"]
+        if e is None:
+            puce = '<span class="ac-res-ecart ac-res-plat">first week</span>'
+            avant = ""
+        else:
+            cls, fl = ("ac-res-haut", "\u25B2") if e >= 0.005 else ("ac-res-bas", "\u25BC") if e <= -0.005 else ("ac-res-plat", "\u25CF")
+            puce = f'<span class="ac-res-ecart {cls}">{fl} {signe(e)} pt</span>'
+            avant = f'<span class="ac-res-avant">from {pct(r["avant"])}</span>'
+        code += (f'<div class="ac-res"><div class="ac-res-nom">{escape(r["nom"])} \u00b7 {escape(r["periode"])}</div>'
+                 f'<div class="ac-res-tete"><span class="ac-res-niveau">{pct(r["apres"])}</span>{puce}{avant}</div>')
+        if r["moteurs"]:
+            m = max(abs(v) for _, v in r["moteurs"]) or 1
+            code += '<div class="ac-res-titre">Driven by</div>'
+            for s, v in r["moteurs"]:
+                couleur = COULEUR_TON["ok"] if v >= 0 else COULEUR_TON["critique"]
+                code += (f'<div class="ac-res-ligne"><span class="ac-res-serie" title="{escape(s)}">{escape(s)}</span>'
+                         f'<span class="ac-res-pp">{signe(v)}</span><span><div class="ac-res-barre" '
+                         f'style="width:{max(8, int(100 * abs(v) / m))}%;background:{couleur}"></div></span></div>')
+        pied = []
+        n, tot = r["reste"]
+        if n:
+            pied.append(f"{n} other series {signe(tot)}" if abs(tot) >= 0.005 else f"{n} other series: almost no effect")
+        if abs(r["revisions"]) >= 0.005:
+            pied.append(f"revisions of past data {signe(r['revisions'])}")
+        if not r["moteurs"] and r["ecart"] is not None:
+            pied.append("no new data this week")
+        if pied:
+            sep = " \u00b7 "
+            code += f'<div class="ac-res-pied">{escape(sep.join(pied))}</div>'
         code += "</div>"
     _html(code + "</div>")
 

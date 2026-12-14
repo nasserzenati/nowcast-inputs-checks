@@ -58,7 +58,9 @@ except Exception:  # noqa: BLE001  (no published files: the section says so)
 style.section("The nowcasts this week", "What moved each published nowcast, from the contributions published on "
               "UNCTADstat: the change, the three inputs that moved it most, the rest and the revisions of past data.")
 if phrases:
-    style.note("<br>".join(f"&bull; {escape(p)}" for _, _, p in phrases))
+    style.cartes_resume([x for _, _, x in phrases])
+    with st.expander("The same in words"):
+        st.markdown("\n".join(f"- {x['phrase']}" for _, _, x in phrases))
     if semaine_nc != jour:
         style.petit(f"Latest published nowcasts on or before this week: {d.fmt_date(semaine_nc)}.")
 else:

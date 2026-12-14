@@ -62,10 +62,22 @@ def phrase(nowcast, cible, avant, apres, contributions, top=TOP):
     return texte + "."
 
 
+def detail(nowcast, cible, avant, apres, contributions, top=TOP):
+    """The same content as phrase(), as data for a card: level, change, top drivers, rest and revisions."""
+    news = {s: v for s, v in contributions.items() if s != REVISIONS and abs(v) > 1e-12}
+    tri = sorted(news, key=lambda s: -abs(news[s]))
+    reste = tri[top:]
+    return {"nowcast": nowcast, "nom": NOMS.get(nowcast, nowcast), "periode": periode(cible), "avant": avant,
+            "apres": apres, "ecart": None if avant is None else apres - avant,
+            "moteurs": [(court(s), news[s]) for s in tri[:top]],
+            "reste": (len(reste), sum(news[s] for s in reste)), "revisions": contributions.get(REVISIONS, 0.0),
+            "phrase": phrase(nowcast, cible, avant, apres, contributions, top)}
+
+
 def resumes(c, semaine):
     """Sentences for every nowcast and target published in the week `semaine` (YYYY-MM-DD), latest published week on
     or before it; each compared with the previous week of the same target. Returns (week used, [(nowcast, target,
-    sentence)]) ordered as NOMS, then by target."""
+    detail)]) ordered as NOMS, then by target; detail["phrase"] is the sentence."""
     c = c.copy()
     c["week"] = c["week"].astype(str)
     c["target"] = c["target"].astype(str)
@@ -82,5 +94,5 @@ def resumes(c, semaine):
             avant = niveaux[niveaux.index < w]
             ici = x[x.week == w]
             contrib = ici.groupby("series").contribution_pp.sum().to_dict()
-            out.append((n, t, phrase(n, t, float(avant.iloc[-1]) if len(avant) else None, float(niveaux[w]), contrib)))
+            out.append((n, t, detail(n, t, float(avant.iloc[-1]) if len(avant) else None, float(niveaux[w]), contrib)))
     return w, out
