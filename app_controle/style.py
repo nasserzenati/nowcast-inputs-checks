@@ -260,7 +260,7 @@ def cartes_nowcast(cartes):
     _html(code + "</div>")
 
 
-def cartes_resume(details):
+def cartes_resume(details, liens=None):
     """Résumé de la semaine : details = liste de resume.detail() (niveau, écart, 3 moteurs, reste, révisions)."""
     signe = lambda x: f"{x:+.2f}".replace("-", "\u2212")
     pct = lambda x: f"{x:.2f}\u00a0%".replace("-", "\u2212")
@@ -281,7 +281,9 @@ def cartes_resume(details):
             code += '<div class="ac-res-titre">Driven by</div>'
             for s, v in r["moteurs"]:
                 couleur = COULEUR_TON["ok"] if v >= 0 else COULEUR_TON["critique"]
-                code += (f'<div class="ac-res-ligne"><span class="ac-res-serie" title="{escape(s)}">{escape(s)}</span>'
+                nom_s = (f'<a href="series?id={escape(liens[s], quote=True)}" target="_self">{escape(s)}</a>'
+                         if liens and s in liens else escape(s))
+                code += (f'<div class="ac-res-ligne"><span class="ac-res-serie" title="{escape(s)}">{nom_s}</span>'
                          f'<span class="ac-res-pp">{signe(v)}</span><span><div class="ac-res-barre" '
                          f'style="width:{max(8, int(100 * abs(v) / m))}%;background:{couleur}"></div></span></div>')
         pied = []

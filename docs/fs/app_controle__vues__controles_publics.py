@@ -58,7 +58,9 @@ except Exception:  # noqa: BLE001  (no published files: the section says so)
 style.section("The nowcasts this week", "What moved each published nowcast, from the contributions published on "
               "UNCTADstat: the change, the three inputs that moved it most, the rest and the revisions of past data.")
 if phrases:
-    style.cartes_resume([x for _, _, x in phrases])
+    _cat = d.lire_catalogue()
+    style.cartes_resume([x for _, _, x in phrases], liens=dict(zip(_cat["series"], _cat.index)))  # each driver opens its page
+    style.lien_page("Each nowcast week by week, with every contribution \u2192", "nowcasts")
     with st.expander("The same in words"):
         st.markdown("\n".join(f"- {x['phrase']}" for _, _, x in phrases))
     if semaine_nc != jour:

@@ -3050,6 +3050,18 @@ class Resume(unittest.TestCase):
         self.assertIn("unchanged at 5.00%", txt)
         self.assertIn("first published nowcast, 5.00%", self.r.resumes(c, "2026-12-01")[1][0][2]["phrase"])
 
+    def test_somme_sur_les_fichiers_publies(self):
+        """Every summary of the archive adds up: change = drivers + rest + revisions (skipped without the archive)."""
+        chemin = os.path.join(os.path.dirname(os.path.dirname(ICI)), "nowcasts_unctad_archive", "derived", "contributions_long.csv")
+        if not os.path.exists(chemin):
+            self.skipTest("no published files")
+        c = pd.read_csv(chemin, dtype={"target": str})
+        for w in sorted(c.week.astype(str).unique()):
+            for _, _, x in self.r.resumes(c, w)[1]:
+                if x["ecart"] is not None:
+                    total = sum(v for _, v in x["moteurs"]) + x["reste"][1] + x["revisions"]
+                    self.assertAlmostEqual(x["ecart"], total, places=5, msg=x["phrase"])
+
     def test_semaine_sans_publication(self):
         c = self.table({"G - A": 0.1})
         self.assertEqual(self.r.resumes(c, "2026-11-01"), (None, []))
