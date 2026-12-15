@@ -57,13 +57,19 @@ CSS = """
 .ac-section-aide { font-size: .86rem; color: var(--ac-discret); margin-top: .2rem; }
 
 /* Indicateurs */
-.ac-indicateurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .9rem; }
+.ac-indicateurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .9rem; align-items: start; }
 .ac-indicateur { border: 1px solid var(--ac-trait); border-radius: 12px; padding: 1rem 1.15rem 1.05rem;
                  background: var(--ac-fond); }
 .ac-indicateur-nom { font-size: .72rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase;
                      color: var(--ac-discret); display: flex; align-items: center; gap: .45rem; }
 .ac-indicateur-valeur { font-size: 2.1rem; font-weight: 650; line-height: 1.15; margin-top: .45rem;
                         font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.ac-ind-ouvrable > summary { list-style: none; cursor: pointer; }
+.ac-ind-ouvrable > summary::-webkit-details-marker { display: none; }
+.ac-ind-ouvrable:hover { border-color: var(--ac-accent-texte); }
+.ac-ind-voir { font-size: .78rem; font-weight: 600; color: var(--ac-accent-texte); margin-top: .45rem; }
+.ac-ind-ouvrable[open] .ac-sem-chevron { transform: rotate(90deg); }
+.ac-ind-liste { margin-top: .5rem; border-top: 1px solid var(--ac-trait); padding-top: .3rem; font-size: .86rem; }
 .ac-indicateur-detail { font-size: .85rem; color: var(--ac-discret); margin-top: .2rem; }
 
 /* Cartes des nowcasts : une carte par nowcast, une ligne par cible */
@@ -242,13 +248,22 @@ def section(titre, aide=None):
 
 
 def indicateurs(cartes):
-    """cartes : liste de dictionnaires {nom, valeur, detail, ton (facultatif)}."""
+    """cartes : liste de dictionnaires {nom, valeur, detail, ton (facultatif), items (facultatif)}.
+
+    A card with items opens on a click to list them (Selma, 15.12.2026: see the series behind a figure)."""
     code = '<div class="ac-indicateurs">'
     for c in cartes:
         point = pastille(c["ton"]) if c.get("ton") else ""
-        code += (f'<div class="ac-indicateur"><div class="ac-indicateur-nom">{point}{escape(c["nom"])}</div>'
-                 f'<div class="ac-indicateur-valeur">{escape(str(c["valeur"]))}</div>'
-                 f'<div class="ac-indicateur-detail">{escape(c.get("detail") or "")}</div></div>')
+        tete = (f'<div class="ac-indicateur-nom">{point}{escape(c["nom"])}</div>'
+                f'<div class="ac-indicateur-valeur">{escape(str(c["valeur"]))}</div>'
+                f'<div class="ac-indicateur-detail">{escape(c.get("detail") or "")}</div>')
+        if c.get("items"):
+            liste = "".join(f'<div class="ac-sem-item">{i}</div>' for i in c["items"])
+            code += (f'<details class="ac-indicateur ac-ind-ouvrable"><summary>{tete}'
+                     f'<div class="ac-ind-voir">Show the series <span class="ac-sem-chevron">\u25B8</span></div></summary>'
+                     f'<div class="ac-ind-liste">{liste}</div></details>')
+        else:
+            code += f'<div class="ac-indicateur">{tete}</div>'
     _html(code + "</div>")
 
 

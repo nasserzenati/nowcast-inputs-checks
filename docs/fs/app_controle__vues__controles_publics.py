@@ -81,22 +81,6 @@ par_serie = (al.groupby("series").agg(severity=("severity", "max"), name=("name"
                                      detail=("detail", lambda x: "; ".join(dict.fromkeys(x))))
              .reset_index().sort_values(["ordre", "severity", "series"], ascending=[True, False, True])) if len(al) else al
 
-# ---------- indicateurs ----------
-en_retard = set(al.loc[al.check.isin(["late data", "release later than usual"]), "series"])
-muettes = set(al.loc[al.check == "silent in the nowcasts", "series"])
-valeurs = set(al.loc[al.check.isin(["unusual new value", "possible scale error", "impossible value", "repeated value"]), "series"])
-style.indicateurs([
-    {"nom": "Series with an alert", "valeur": par_serie.series.nunique() if len(al) else 0, "ton": "normal",
-     "detail": f"{int((par_serie.ordre <= 1).sum()) if len(al) else 0} new this week"},
-    {"nom": "Late or behind", "valeur": len(en_retard), "ton": "eleve" if en_retard else "ok",
-     "detail": "later than usual, or months behind"},
-    {"nom": "Silent in the nowcasts", "valeur": len(muettes), "ton": "eleve" if muettes else "ok",
-     "detail": "no news in the published nowcasts for 10 weeks or more"},
-    {"nom": "Unusual values", "valeur": len(valeurs), "ton": "critique" if valeurs else "ok",
-     "detail": "unusual change, scale, impossible or repeated value"},
-])
-
-# ---------- charge de la semaine (OPS-16) ----------
 # production code (x_kr) -> id of the series page (merchandise_exports_south_korea), from the data dictionary
 try:
     _dico = d.lire_dictionnaire()
@@ -111,6 +95,42 @@ except Exception:  # noqa: BLE001
     NOMS = {}
 
 
+def _serie(code, nom=""):
+    """Series name as a link to its page when it has one."""
+    if not nom and VERS_PAGE.get(code) in NOMS:
+        nom = NOMS[VERS_PAGE[code]]
+    texte = escape(nom or code)
+    if code in VERS_PAGE:
+        texte = f'<a href="series?id={escape(VERS_PAGE[code], quote=True)}" target="_self">{texte}</a>'
+    return texte + (f' <span class="ac-petit">{escape(code)}</span>' if nom else "")
+
+
+# ---------- indicateurs ----------
+en_retard = set(al.loc[al.check.isin(["late data", "release later than usual"]), "series"])
+muettes = set(al.loc[al.check == "silent in the nowcasts", "series"])
+valeurs = set(al.loc[al.check.isin(["unusual new value", "possible scale error", "impossible value", "repeated value"]), "series"])
+
+
+def _liste(series):
+    """The series behind a card, each a link to its page, with what was seen."""
+    x = al[al.series.isin(series)]
+    return [f"{_serie(s, g['name'].iloc[0])}<br><span class='ac-petit'>{escape(', '.join(dict.fromkeys(g.check)))}</span>"
+            for s, g in x.groupby("series", sort=True)]
+
+
+style.indicateurs([
+    {"nom": "Series with an alert", "valeur": par_serie.series.nunique() if len(al) else 0, "ton": "normal",
+     "detail": f"{int((par_serie.ordre <= 1).sum()) if len(al) else 0} new this week",
+     "items": _liste(set(al.series)) if len(al) else []},
+    {"nom": "Late or behind", "valeur": len(en_retard), "ton": "eleve" if en_retard else "ok",
+     "detail": "later than usual, or months behind", "items": _liste(en_retard)},
+    {"nom": "Silent in the nowcasts", "valeur": len(muettes), "ton": "eleve" if muettes else "ok",
+     "detail": "no news in the published nowcasts for 10 weeks or more", "items": _liste(muettes)},
+    {"nom": "Unusual values", "valeur": len(valeurs), "ton": "critique" if valeurs else "ok",
+     "detail": "unusual change, scale, impossible or repeated value", "items": _liste(valeurs)},
+])
+
+# ---------- charge de la semaine (OPS-16) ----------
 def _nouvelles(a):
     return a[a.status.replace("", "new") == "new"] if "status" in a else a
 
@@ -124,16 +144,6 @@ def charge(j):
     f_l = RAPPORTS / f"checklist_{j}_public.csv"
     a_l = lire(str(f_l), mtime(f_l)).head(5) if f_l.exists() else pd.DataFrame()
     return a_in, a_out, a_l
-
-
-def _serie(code, nom=""):
-    """Series name as a link to its page when it has one."""
-    if not nom and VERS_PAGE.get(code) in NOMS:
-        nom = NOMS[VERS_PAGE[code]]
-    texte = escape(nom or code)
-    if code in VERS_PAGE:
-        texte = f'<a href="series?id={escape(VERS_PAGE[code], quote=True)}" target="_self">{texte}</a>'
-    return texte + (f' <span class="ac-petit">{escape(code)}</span>' if nom else "")
 
 
 def _items(a_in, a_out, a_l):
