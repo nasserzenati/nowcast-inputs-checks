@@ -67,7 +67,7 @@ def detail(nowcast, cible, avant, apres, contributions, top=TOP):
     news = {s: v for s, v in contributions.items() if s != REVISIONS and abs(v) > 1e-12}
     tri = sorted(news, key=lambda s: -abs(news[s]))
     reste = tri[top:]
-    return {"nowcast": nowcast, "nom": NOMS.get(nowcast, nowcast), "periode": periode(cible), "avant": avant,
+    return {"nowcast": nowcast, "cible": str(cible), "nom": NOMS.get(nowcast, nowcast), "periode": periode(cible), "avant": avant,
             "apres": apres, "ecart": None if avant is None else apres - avant,
             "moteurs": [(court(s), news[s]) for s in tri[:top]],
             "reste": (len(reste), sum(news[s] for s in reste)), "revisions": contributions.get(REVISIONS, 0.0),

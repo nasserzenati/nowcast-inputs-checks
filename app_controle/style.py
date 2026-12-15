@@ -95,6 +95,8 @@ CSS = """
 .ac-res-bas { color: #B02E2E; background: rgba(208,59,59,.11); }
 .ac-res-plat { color: var(--ac-discret); background: rgba(138,143,152,.14); }
 .ac-res-avant { font-size: .82rem; color: var(--ac-discret); }
+.ac-res-nom a.ac-res-lien { color: inherit; text-decoration: none; }
+.ac-res-nom a.ac-res-lien:hover { color: var(--ac-accent-texte); text-decoration: underline; text-underline-offset: 3px; }
 .ac-res-titre { font-size: .72rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ac-discret);
                 margin: .7rem 0 .3rem; }
 .ac-res-ligne { display: grid; grid-template-columns: 1fr 3.6rem 4.2rem; align-items: center; gap: .5rem; padding: .22rem 0;
@@ -330,7 +332,12 @@ def cartes_resume(details, liens=None):
             cls, fl = ("ac-res-haut", "\u25B2") if e >= 0.005 else ("ac-res-bas", "\u25BC") if e <= -0.005 else ("ac-res-plat", "\u25CF")
             puce = f'<span class="ac-res-ecart {cls}">{fl} {signe(e)} pt</span>'
             avant = f'<span class="ac-res-avant">from {pct(r["avant"])}</span>'
-        code += (f'<div class="ac-res"><div class="ac-res-nom">{escape(r["nom"])} \u00b7 {escape(r["periode"])}</div>'
+        titre = f'{escape(r["nom"])} \u00b7 {escape(r["periode"])}'
+        if r.get("nowcast") and r.get("cible"):  # the title opens this nowcast on the Nowcasts page (Selma, 15.12.2026)
+            from urllib.parse import urlencode
+            titre = (f'<a class="ac-res-lien" href="nowcasts?{escape(urlencode({"n": r["nowcast"], "c": r["cible"]}), quote=True)}" '
+                     f'target="_self">{titre} \u2192</a>')
+        code += (f'<div class="ac-res"><div class="ac-res-nom">{titre}</div>'
                  f'<div class="ac-res-tete"><span class="ac-res-niveau">{pct(r["apres"])}</span>{puce}{avant}</div>')
         if r["moteurs"]:
             m = max(abs(v) for _, v in r["moteurs"]) or 1

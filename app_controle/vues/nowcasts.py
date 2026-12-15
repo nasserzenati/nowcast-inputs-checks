@@ -92,9 +92,14 @@ style.section("Contributions by series",
               f"What moved the nowcast each week, in percentage points. The {NB_SERIES} series with the largest total "
               "contribution are shown one by one, the others are grouped, and the impact of revisions is kept apart.")
 c1, c2 = st.columns([3, 2])
-choix_n = c1.segmented_control("Nowcast", nowcasts, format_func=nom, default=nowcasts[0]) or nowcasts[0]
+# opened from a card of Weekly checks (nowcasts?n=…&c=…): start on that nowcast and period
+_n, _c = st.query_params.get("n"), st.query_params.get("c")
+choix_n = c1.segmented_control("Nowcast", nowcasts, format_func=nom,
+                               default=_n if _n in nowcasts else nowcasts[0]) or nowcasts[0]
 cibles = [c for n, c in couples if n == choix_n]
-choix_c = c2.segmented_control("Target period", cibles, format_func=d.nom_cible, default=cibles[-1]) or cibles[-1]
+_c = next((c for c in cibles if str(c) == _c), None)
+choix_c = c2.segmented_control("Target period", cibles, format_func=d.nom_cible,
+                               default=_c if _c is not None else cibles[-1]) or cibles[-1]
 
 brut = bruts.get((choix_n, choix_c))
 contrib = d.contributions_version(version, choix_n, choix_c)
