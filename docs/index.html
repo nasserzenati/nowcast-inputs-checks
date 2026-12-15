@@ -494,7 +494,9 @@
       if (a.target && a.target !== "_self") return;
       const href = a.getAttribute("href");
       if (!href || /^(https?:|mailto:|#)/.test(href) || href.includes("fs/")) return;
-      const url = new URL(href, location.href);
+      // relative to the app's root, not to the address shown: Streamlit writes the home page without its final "/"
+      // (…/nowcast-inputs-checks), against which "series?id=…" would leave the site (found 15.12.2026)
+      const url = new URL(href, location.origin + "/nowcast-inputs-checks/");
       if (url.origin !== location.origin || !url.pathname.startsWith("/nowcast-inputs-checks/")) return;
       e.preventDefault();
       history.pushState({}, "", url.pathname + url.search);
