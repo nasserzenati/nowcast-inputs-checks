@@ -103,6 +103,27 @@ CSS = """
 .ac-rangee-tete { display: grid; grid-template-columns: 1.35fr 2.3fr 4.6fr; gap: 1rem; font-size: .72rem; font-weight: 650;
                   letter-spacing: .06em; text-transform: uppercase; color: var(--ac-discret); padding: .2rem 0 .3rem;
                   border-bottom: 1px solid var(--ac-trait); }
+.ac-sem-cadre { border: 1px solid var(--ac-trait); border-radius: 12px; overflow: hidden; font-size: .9rem; }
+.ac-sem-ligne { display: grid; grid-template-columns: 1.1rem 1.6fr 1fr 1fr 1fr 1.1fr; gap: .8rem; align-items: center;
+  padding: .55rem .75rem; border-bottom: 1px solid var(--ac-trait); list-style: none; }
+.ac-sem-ligne::-webkit-details-marker { display: none; }
+.ac-sem-tete { font-size: .71rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ac-discret);
+  background: var(--ac-fond); }
+.ac-sem-ligne > span:not(:first-child):not(:nth-child(2)) { text-align: right; font-variant-numeric: tabular-nums; }
+.ac-sem-cadre details:last-child > summary, .ac-sem-cadre > .ac-sem-ligne:last-child { border-bottom: none; }
+.ac-sem-cadre details > summary { cursor: pointer; }
+.ac-sem-cadre details > summary:hover { background: var(--ac-fond); }
+.ac-sem-chevron { color: var(--ac-discret); transition: transform .15s; display: inline-block; }
+.ac-sem-cadre details[open] .ac-sem-chevron { transform: rotate(90deg); }
+.ac-sem-cadre details[open] > summary { background: var(--ac-fond); }
+.ac-sem-corps { padding: .4rem 1rem .8rem 2.65rem; border-bottom: 1px solid var(--ac-trait); }
+.ac-sem-cadre details:last-child .ac-sem-corps { border-bottom: none; border-top: 1px solid var(--ac-trait); }
+.ac-sem-groupe { font-size: .71rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ac-discret);
+  margin: .6rem 0 .25rem; }
+.ac-sem-item { padding: .3rem 0; border-bottom: 1px dashed var(--ac-trait); line-height: 1.4; }
+.ac-sem-item:last-child { border-bottom: none; }
+.ac-sem-item a { color: var(--ac-accent-texte); font-weight: 600; text-decoration: none; }
+.ac-sem-item a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .ac-rangee-trait { border-bottom: 1px solid var(--ac-trait); margin: -.4rem 0 .2rem; }
 .ac-rangee-nom { font-weight: 600; }
 
@@ -245,6 +266,26 @@ def tableau(colonnes, lignes, lignes_en_evidence=(), lignes_attenuees=(), compac
         code += (f'<tr class="{classe}">' if classe else "<tr>") + "".join(f'<td class="{classe}">{cellule}</td>'
                                  for cellule, (_, classe) in zip(ligne, colonnes)) + "</tr>"
     _html(code + "</tbody></table></div>")
+
+
+def semaines_depliables(colonnes, semaines):
+    """Weeks as rows that open on a click to show their items (Selma, 15.12.2026: see the alerts of a week in place).
+
+    colonnes: column titles after the chevron. semaines: list of {cellules: [HTML], groupes: [(title, [item HTML])]};
+    a week with no item is a plain row that does not open."""
+    code = '<div class="ac-sem-cadre"><div class="ac-sem-ligne ac-sem-tete"><span></span>'
+    code += "".join(f"<span>{escape(c)}</span>" for c in colonnes) + "</div>"
+    for s in semaines:
+        cellules = "".join(f"<span>{c}</span>" for c in s["cellules"])
+        groupes = [(g, items) for g, items in s["groupes"] if items]
+        if not groupes:
+            code += f'<div class="ac-sem-ligne"><span></span>{cellules}</div>'
+            continue
+        corps = "".join(f'<div class="ac-sem-groupe">{escape(g)}</div>' + "".join(f'<div class="ac-sem-item">{i}</div>' for i in items)
+                        for g, items in groupes)
+        code += (f'<details><summary class="ac-sem-ligne"><span class="ac-sem-chevron">\u25B8</span>{cellules}</summary>'
+                 f'<div class="ac-sem-corps">{corps}</div></details>')
+    _html(code + "</div>")
 
 
 def cartes_nowcast(cartes):

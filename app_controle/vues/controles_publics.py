@@ -97,17 +97,55 @@ style.indicateurs([
 ])
 
 # ---------- charge de la semaine (OPS-16) ----------
+# production code (x_kr) -> id of the series page (merchandise_exports_south_korea), from the data dictionary
+try:
+    _dico = d.lire_dictionnaire()
+    VERS_PAGE = {c: i for i, c in _dico["unctad_code_2024"].items() if c}
+except Exception:  # noqa: BLE001
+    VERS_PAGE = {}
+
+
+try:
+    NOMS = d.lire_catalogue()["series"].to_dict()  # series page id -> name
+except Exception:  # noqa: BLE001
+    NOMS = {}
+
+
+def _nouvelles(a):
+    return a[a.status.replace("", "new") == "new"] if "status" in a else a
+
+
 def charge(j):
-    """New alerts of the week (inputs and published outputs) and the checking list: items to look at."""
+    """New alerts of the week (inputs and published outputs) and the checking list: the items themselves."""
     f_in = RAPPORTS / f"alerts_{j}_public.csv"
-    a_in = lire(str(f_in), mtime(f_in))
-    n_in = int((a_in.status.replace("", "new") == "new").sum()) if "status" in a_in else len(a_in)
+    a_in = _nouvelles(lire(str(f_in), mtime(f_in)))
     f_out = RAPPORTS / f"outputs_alerts_{j}_public.csv"
-    a_out = lire(str(f_out), mtime(f_out)) if f_out.exists() else pd.DataFrame()
-    n_out = int((a_out.status.replace("", "new") == "new").sum()) if "status" in a_out else len(a_out)
+    a_out = _nouvelles(lire(str(f_out), mtime(f_out))) if f_out.exists() else pd.DataFrame()
     f_l = RAPPORTS / f"checklist_{j}_public.csv"
-    n_l = min(5, len(lire(str(f_l), mtime(f_l)))) if f_l.exists() else 0
-    return n_in, n_out, n_l
+    a_l = lire(str(f_l), mtime(f_l)).head(5) if f_l.exists() else pd.DataFrame()
+    return a_in, a_out, a_l
+
+
+def _serie(code, nom=""):
+    """Series name as a link to its page when it has one."""
+    if not nom and VERS_PAGE.get(code) in NOMS:
+        nom = NOMS[VERS_PAGE[code]]
+    texte = escape(nom or code)
+    if code in VERS_PAGE:
+        texte = f'<a href="series?id={escape(VERS_PAGE[code], quote=True)}" target="_self">{texte}</a>'
+    return texte + (f' <span class="ac-petit">{escape(code)}</span>' if nom else "")
+
+
+def _items(a_in, a_out, a_l):
+    """The items of a week, grouped like the columns."""
+    entrees = [f"{_serie(r.series, r.get('name', ''))} \u00b7 <b>{escape(r.check)}</b><br>"
+               f"<span class='ac-petit'>{escape(str(r.detail))}</span>" for _, r in a_in.iterrows()]
+    sorties = [f'<a href="nowcasts" target="_self">{escape({"ALL": "All nowcasts"}.get(str(r.nowcast), MODELES.get(str(r.nowcast).lower(), str(r.nowcast))))}</a>'
+               f"{(' ' + escape(str(r.period))) if str(r.get('period', '')) else ''} \u00b7 <b>{escape(r.check)}</b><br>"
+               f"<span class='ac-petit'>{escape(str(r.detail))}</span>" for _, r in a_out.iterrows()]
+    liste = [f"{_serie(r.series)} \u00b7 <b>{escape(str(r["item"]))}</b><br><span class='ac-petit'>{escape(str(r.detail))}</span>"
+             for _, r in a_l.iterrows()]
+    return [("New input alerts", entrees), ("New nowcast alerts", sorties), ("Checking list", liste)]
 
 
 try:
@@ -115,28 +153,23 @@ try:
     BUDGET = json.load(open(PROD / "config_controles.json"))["inputs"].get("alert_budget_week", 10)
 except Exception:  # noqa: BLE001
     BUDGET = 10
-n_in, n_out, n_l = charge(jour)
-total = n_in + n_out + n_l
 style.section("Workload of the week", f"Items to look at: the new alerts (inputs and published nowcasts) and the "
-              f"checking list, against a budget of about {BUDGET} a week. Alerts already seen stay open with nothing to do.")
-historique = [(j, *charge(j)) for j in jours[-8:]]
-style.tableau([("Week", ""), ("New input alerts", "ac-nombre"), ("New nowcast alerts", "ac-nombre"),
-               ("Checking list", "ac-nombre"), ("Items to look at", "ac-nombre")],
-              [[d.fmt_date(j), str(a), str(b), str(c),
-                style.etiquette(f"{a + b + c} / {BUDGET}", "ok" if a + b + c <= BUDGET else "eleve")]
-               for j, a, b, c in historique[::-1]], compact=True)
+              f"checking list, against a budget of about {BUDGET} a week. Alerts already seen stay open with nothing to do. "
+              f"Click a week to see its items.")
+semaines = []
+for j in jours[-8:][::-1]:
+    a_in, a_out, a_l = charge(j)
+    a, b, c = len(a_in), len(a_out), len(a_l)
+    semaines.append({"cellules": [d.fmt_date(j), str(a), str(b), str(c),
+                                  style.etiquette(f"{a + b + c} / {BUDGET}", "ok" if a + b + c <= BUDGET else "eleve")],
+                     "groupes": _items(a_in, a_out, a_l)})
+style.semaines_depliables(["Week", "New input alerts", "New nowcast alerts", "Checking list", "Items to look at"], semaines)
 
 # ---------- alertes (14.12.2026, retour de Daniel Hopp : les séries arrêtées d'abord, de plus en plus visibles avec le
 # retard ; ce qui ne demande rien, comme le mois de révision annuelle habituel, à part et replié) ----------
 from alertes import TEMPS, echecs_collecte, niveau_retard, retard  # noqa: E402
 
 
-# production code (x_kr) -> id of the series page (merchandise_exports_south_korea), from the data dictionary
-try:
-    _dico = d.lire_dictionnaire()
-    VERS_PAGE = {c: i for i, c in _dico["unctad_code_2024"].items() if c}
-except Exception:  # noqa: BLE001
-    VERS_PAGE = {}
 
 
 def rangees(x, colonne_niveau):
