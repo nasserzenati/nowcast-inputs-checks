@@ -20,6 +20,7 @@ raw/2026-11-17/2026-11-17_merch_val_2026Q4.csv,11,2026-11-17,4.4119,True,2026-11
 raw/2026-11-24/2026-11-24_merch_val_2026Q4.csv,12,2026-11-24,4.3409,True,2026-11-10_input_series.csv,True,True
 raw/2026-12-01/2026-12-01_merch_val_2026Q4.csv,13,2026-12-01,5.4222,True,2026-12-01_input_series.csv,True,True
 raw/2026-12-08/2026-12-08_merch_val_2026Q4.csv,14,2026-12-08,5.3618,True,2026-12-01_input_series.csv,True,True
+raw/2026-12-15/2026-12-15_merch_val_2026Q4.csv,15,2026-12-15,5.5019,True,2026-12-01_input_series.csv,True,True
 raw/2026-09-22/2026-09-22_merch_vol_2026Q3.csv,16,2026-09-22,1.6739,True,2026-10-20_input_series.csv,True,
 raw/2026-10-13/2026-10-13_merch_vol_2026Q3.csv,19,2026-10-13,1.3957,True,2026-10-20_input_series.csv,True,True
 raw/2026-10-20/2026-10-20_merch_vol_2026Q3.csv,20,2026-10-20,1.3906,True,2026-10-20_input_series.csv,True,True
@@ -37,6 +38,7 @@ raw/2026-11-17/2026-11-17_merch_vol_2026Q4.csv,11,2026-11-17,1.0377,True,2026-11
 raw/2026-11-24/2026-11-24_merch_vol_2026Q4.csv,12,2026-11-24,1.0376,True,2026-11-10_input_series.csv,True,True
 raw/2026-12-01/2026-12-01_merch_vol_2026Q4.csv,13,2026-12-01,0.6146,True,2026-12-01_input_series.csv,True,True
 raw/2026-12-08/2026-12-08_merch_vol_2026Q4.csv,14,2026-12-08,0.656,True,2026-12-01_input_series.csv,True,True
+raw/2026-12-15/2026-12-15_merch_vol_2026Q4.csv,15,2026-12-15,0.6525,True,2026-12-01_input_series.csv,True,True
 raw/2026-09-22/2026-09-22_serv_2026Q3.csv,16,2026-09-22,1.7547,True,2026-10-20_input_series.csv,True,
 raw/2026-10-13/2026-10-13_serv_2026Q3.csv,19,2026-10-13,1.6478,True,2026-10-20_input_series.csv,True,True
 raw/2026-10-20/2026-10-20_serv_2026Q3.csv,20,2026-10-20,1.6546,True,2026-10-20_input_series.csv,True,True
@@ -54,3 +56,4 @@ raw/2026-11-17/2026-11-17_serv_2026Q4.csv,11,2026-11-17,-0.4888,False,2026-11-10
 raw/2026-11-24/2026-11-24_serv_2026Q4.csv,12,2026-11-24,-0.4888,False,2026-11-10_input_series.csv,True,True
 raw/2026-12-01/2026-12-01_serv_2026Q4.csv,13,2026-12-01,-0.5139,True,2026-12-01_input_series.csv,True,True
 raw/2026-12-08/2026-12-08_serv_2026Q4.csv,14,2026-12-08,-0.6061,True,2026-12-01_input_series.csv,True,True
+raw/2026-12-15/2026-12-15_serv_2026Q4.csv,15,2026-12-15,-0.7148,True,2026-12-01_input_series.csv,True,True

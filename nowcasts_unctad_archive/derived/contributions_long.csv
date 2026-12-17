@@ -1936,6 +1936,94 @@ vintage,nowcast,target,week,series,contribution_pp,nowcast_pct
 2026-12-08,merch_val,2026Q4,2026-12-08,"Manufacturing - Manufacturers' new orders, United States",0.0256539846305,5.3618092089891
 2026-12-08,merch_val,2026Q4,2026-12-08,"Manufacturing - Manufacturers' shipments, United States",0.0445911515271,5.3618092089891
 2026-12-08,merch_val,2026Q4,2026-12-08,Impact of revisions,-0.0089453329565,5.3618092089891
+2026-12-15,merch_val,2026Q4,2026-09-08,"Industrial production - Industrial production index, Brazil",0.1243324484676,2.2966999560595
+2026-12-15,merch_val,2026Q4,2026-09-08,"Industrial production - Industrial production index, South Korea",0.0003503436346,2.2966999560595
+2026-12-15,merch_val,2026Q4,2026-09-08,"Manufacturing - Manufacturers' new orders, United States",0.005011212852,2.2966999560595
+2026-12-15,merch_val,2026Q4,2026-09-08,"Manufacturing - Manufacturers' shipments, United States",0.0066987457103,2.2966999560595
+2026-12-15,merch_val,2026Q4,2026-09-08,"Manufacturing - Manufacturing business activity confidence indicator, Germany",0.0073310453445,2.2966999560595
+2026-12-15,merch_val,2026Q4,2026-09-08,"Manufacturing - Manufacturing employment future tendency, Italy",-0.0227604919928,2.2966999560595
+2026-12-15,merch_val,2026Q4,2026-09-08,"Manufacturing - Manufacturing export order books, Netherlands",-0.0045961111027,2.2966999560595
+2026-12-15,merch_val,2026Q4,2026-09-08,"Merchandise exports - Merchandise exports, Canada",-0.0599171675276,2.2966999560595
+2026-12-15,merch_val,2026Q4,2026-09-08,"Merchandise exports - Merchandise exports, United States",-0.0208213765291,2.2966999560595
+2026-12-15,merch_val,2026Q4,2026-09-08,Impact of revisions,-0.000342511521,2.2966999560595
+2026-12-15,merch_val,2026Q4,2026-09-15,"Merchandise exports - Merchandise exports, United Kingdom",0.0814314931631,2.3781213909388
+2026-12-15,merch_val,2026Q4,2026-09-15,Impact of revisions,-1.00582838e-05,2.3781213909388
+2026-12-15,merch_val,2026Q4,2026-09-22,"Merchandise exports - Merchandise exports, Japan",-0.0043378397095,2.4784965440631
+2026-12-15,merch_val,2026Q4,2026-09-22,"Merchandise exports - Merchandise exports, Netherlands",0.001911770778,2.4784965440631
+2026-12-15,merch_val,2026Q4,2026-09-22,"Merchandise exports - Merchandise exports, South Korea",-0.0030015977245,2.4784965440631
+2026-12-15,merch_val,2026Q4,2026-09-22,"Port traffic - Total air freight, Hong Kong airport",0.0045426259021,2.4784965440631
+2026-12-15,merch_val,2026Q4,2026-09-22,"Services trade - Exports of services, France",0.1009919331409,2.4784965440631
+2026-12-15,merch_val,2026Q4,2026-09-22,Impact of revisions,0.0002682564855,2.4784965440631
+2026-12-15,merch_val,2026Q4,2026-09-29,"Industrial production - Industrial production index, Italy",0.0038970767491,2.4750394746661
+2026-12-15,merch_val,2026Q4,2026-09-29,"Merchandise exports - Merchandise exports, OECD",-0.0080201032688,2.4750394746661
+2026-12-15,merch_val,2026Q4,2026-09-29,Impact of revisions,0.0006659573501,2.4750394746661
+2026-12-15,merch_val,2026Q4,2026-10-06,"Industrial production - Industrial production index, Brazil",-0.0101828765764,2.4978930130601
+2026-12-15,merch_val,2026Q4,2026-10-06,"Manufacturing - Manufacturers' new orders, United States",-0.0037087862438,2.4978930130601
+2026-12-15,merch_val,2026Q4,2026-10-06,"Manufacturing - Manufacturers' shipments, United States",-0.0059866208176,2.4978930130601
+2026-12-15,merch_val,2026Q4,2026-10-06,"Manufacturing - Manufacturing business activity confidence indicator, Germany",0.0287841365207,2.4978930130601
+2026-12-15,merch_val,2026Q4,2026-10-06,"Manufacturing - Manufacturing employment future tendency, Italy",0.0073414463259,2.4978930130601
+2026-12-15,merch_val,2026Q4,2026-10-06,"Manufacturing - Manufacturing export order books, Netherlands",0.0067171728006,2.4978930130601
+2026-12-15,merch_val,2026Q4,2026-10-06,Impact of revisions,-0.0001109322852,2.4978930130601
+2026-12-15,merch_val,2026Q4,2026-10-13,"Industrial production - Industrial production index, South Korea",0.1204786472954,2.8208691626787
+2026-12-15,merch_val,2026Q4,2026-10-13,"Merchandise exports - Merchandise exports, Canada",0.1139265485108,2.8208691626787
+2026-12-15,merch_val,2026Q4,2026-10-13,"Merchandise exports - Merchandise exports, India",0.0689109263476,2.8208691626787
+2026-12-15,merch_val,2026Q4,2026-10-13,"Merchandise exports - Merchandise exports, United States",0.0140589603689,2.8208691626787
+2026-12-15,merch_val,2026Q4,2026-10-13,Impact of revisions,0.0056010754633,2.8208691626787
+2026-12-15,merch_val,2026Q4,2026-10-20,"Merchandise exports - Merchandise exports, Netherlands",-0.0029989574614,2.8004858642817
+2026-12-15,merch_val,2026Q4,2026-10-20,"Merchandise exports - Merchandise exports, United Kingdom",-0.013091119763,2.8004858642817
+2026-12-15,merch_val,2026Q4,2026-10-20,"Port traffic - Total air freight, Hong Kong airport",-0.0002179772764,2.8004858642817
+2026-12-15,merch_val,2026Q4,2026-10-20,Impact of revisions,-0.004075243487,2.8004858642817
+2026-12-15,merch_val,2026Q4,2026-10-27,"Industrial production - Industrial production index, Italy",-0.0152485692524,3.313085436821
+2026-12-15,merch_val,2026Q4,2026-10-27,"Merchandise exports - Merchandise exports, Japan",0.0007902586731,3.313085436821
+2026-12-15,merch_val,2026Q4,2026-10-27,"Merchandise exports - Merchandise exports, South Korea",0.4889325238764,3.313085436821
+2026-12-15,merch_val,2026Q4,2026-10-27,"Services trade - Exports of services, France",-0.0477168883663,3.313085436821
+2026-12-15,merch_val,2026Q4,2026-10-27,Impact of revisions,0.0858422135934,3.313085436821
+2026-12-15,merch_val,2026Q4,2026-11-03,"Export volumes - Export volumes, Eastern Europe and CIS",-0.3113592742011,3.2010167837143
+2026-12-15,merch_val,2026Q4,2026-11-03,"Export volumes - Export volumes, emerging Asia",0.0270290474873,3.2010167837143
+2026-12-15,merch_val,2026Q4,2026-11-03,"Export volumes - Export volumes, Japan",0.0373434479116,3.2010167837143
+2026-12-15,merch_val,2026Q4,2026-11-03,"Export volumes - Export volumes, World",-0.0182694158866,3.2010167837143
+2026-12-15,merch_val,2026Q4,2026-11-03,"Manufacturing - Manufacturing business activity confidence indicator, Germany",0.0201023125555,3.2010167837143
+2026-12-15,merch_val,2026Q4,2026-11-03,"Manufacturing - Manufacturing employment future tendency, Italy",-0.0006270625818,3.2010167837143
+2026-12-15,merch_val,2026Q4,2026-11-03,"Manufacturing - Manufacturing export order books, Netherlands",0.0054169930081,3.2010167837143
+2026-12-15,merch_val,2026Q4,2026-11-03,"Merchandise exports - Merchandise exports, OECD",0.0152855136548,3.2010167837143
+2026-12-15,merch_val,2026Q4,2026-11-03,"Merchandise exports - Merchandise exports, Singapore",0.1265854923986,3.2010167837143
+2026-12-15,merch_val,2026Q4,2026-11-03,"Merchandise exports - Unit value of exports, World",-0.0136490503792,3.2010167837143
+2026-12-15,merch_val,2026Q4,2026-11-03,Impact of revisions,7.33448985e-05,3.2010167837143
+2026-12-15,merch_val,2026Q4,2026-11-10,"Industrial production - Industrial production index, Brazil",-0.0448986131232,2.7544649317861
+2026-12-15,merch_val,2026Q4,2026-11-10,"Industrial production - Industrial production index, South Korea",-0.1166166272014,2.7544649317861
+2026-12-15,merch_val,2026Q4,2026-11-10,"Manufacturing - Manufacturers' new orders, United States",0.0555379432626,2.7544649317861
+2026-12-15,merch_val,2026Q4,2026-11-10,"Manufacturing - Manufacturers' shipments, United States",0.0409772677813,2.7544649317861
+2026-12-15,merch_val,2026Q4,2026-11-10,"Merchandise exports - Merchandise exports, Canada",-0.1667415373959,2.7544649317861
+2026-12-15,merch_val,2026Q4,2026-11-10,"Merchandise exports - Merchandise exports, India",-0.2950676251203,2.7544649317861
+2026-12-15,merch_val,2026Q4,2026-11-10,"Merchandise exports - Merchandise exports, United States",0.0585280009545,2.7544649317861
+2026-12-15,merch_val,2026Q4,2026-11-10,Impact of revisions,0.0217293563765,2.7544649317861
+2026-12-15,merch_val,2026Q4,2026-11-17,"Industrial production - Industrial production index, Italy",0.0202126888325,4.4118866324425
+2026-12-15,merch_val,2026Q4,2026-11-17,"Merchandise exports - Merchandise exports, Netherlands",0.0687081424985,4.4118866324425
+2026-12-15,merch_val,2026Q4,2026-11-17,"Merchandise exports - Merchandise exports, Singapore",1.3475838117301,4.4118866324425
+2026-12-15,merch_val,2026Q4,2026-11-17,"Merchandise exports - Merchandise exports, United Kingdom",0.168776139617,4.4118866324425
+2026-12-15,merch_val,2026Q4,2026-11-17,"Port traffic - Total air freight, Hong Kong airport",0.0215069609112,4.4118866324425
+2026-12-15,merch_val,2026Q4,2026-11-17,Impact of revisions,0.0306339788949,4.4118866324425
+2026-12-15,merch_val,2026Q4,2026-11-24,"Merchandise exports - Merchandise exports, Japan",0.0997703056782,4.3409217149019
+2026-12-15,merch_val,2026Q4,2026-11-24,"Merchandise exports - Merchandise exports, South Korea",-0.1314798253588,4.3409217149019
+2026-12-15,merch_val,2026Q4,2026-11-24,"Services trade - Exports of services, France",-0.0479003821965,4.3409217149019
+2026-12-15,merch_val,2026Q4,2026-11-24,Impact of revisions,0.008644987247,4.3409217149019
+2026-12-15,merch_val,2026Q4,2026-12-01,"Export volumes - Export volume of goods and services incl. forecasts, Japan",0.0054238793382,5.4221898317337
+2026-12-15,merch_val,2026Q4,2026-12-01,"Manufacturing - Manufacturing business activity confidence indicator, Germany",-0.0251133053098,5.4221898317337
+2026-12-15,merch_val,2026Q4,2026-12-01,"Manufacturing - Manufacturing employment future tendency, Italy",0.0016928388504,5.4221898317337
+2026-12-15,merch_val,2026Q4,2026-12-01,"Manufacturing - Manufacturing export order books, Netherlands",-0.0011044148778,5.4221898317337
+2026-12-15,merch_val,2026Q4,2026-12-01,"Merchandise exports - Merchandise exports, India",1.0223401710391,5.4221898317337
+2026-12-15,merch_val,2026Q4,2026-12-01,"Merchandise exports - Merchandise exports, OECD",0.07745801704,5.4221898317337
+2026-12-15,merch_val,2026Q4,2026-12-01,Impact of revisions,0.0005708757271,5.4221898317337
+2026-12-15,merch_val,2026Q4,2026-12-08,"Industrial production - Industrial production index, Brazil",0.0005427957149,5.3618092089891
+2026-12-15,merch_val,2026Q4,2026-12-08,"Industrial production - Industrial production index, South Korea",-0.1222232240252,5.3618092089891
+2026-12-15,merch_val,2026Q4,2026-12-08,"Manufacturing - Manufacturers' new orders, United States",0.0256539846305,5.3618092089891
+2026-12-15,merch_val,2026Q4,2026-12-08,"Manufacturing - Manufacturers' shipments, United States",0.0445911515271,5.3618092089891
+2026-12-15,merch_val,2026Q4,2026-12-08,Impact of revisions,-0.0089453329565,5.3618092089891
+2026-12-15,merch_val,2026Q4,2026-12-15,"Merchandise exports - Merchandise exports, Canada",0.0167160236742,5.501864105463
+2026-12-15,merch_val,2026Q4,2026-12-15,"Merchandise exports - Merchandise exports, United Kingdom",-0.1033538486809,5.501864105463
+2026-12-15,merch_val,2026Q4,2026-12-15,"Merchandise exports - Merchandise exports, United States",0.217731599696,5.501864105463
+2026-12-15,merch_val,2026Q4,2026-12-15,"Port traffic - Total air freight, Hong Kong airport",0.0217839100515,5.501864105463
+2026-12-15,merch_val,2026Q4,2026-12-15,Impact of revisions,-0.0128228086396,5.501864105463
 2026-09-22,merch_vol,2026Q3,2026-06-09,"Economic sentiment - Consumer confidence index, China",-0.0066007487476,1.6173176467419
 2026-09-22,merch_vol,2026Q3,2026-06-09,"Manufacturing - Manufacturers' shipments, United States",-0.0118011746963,1.6173176467419
 2026-09-22,merch_vol,2026Q3,2026-06-09,"Manufacturing - Manufacturing employment future tendency, Italy",0.0072243150498,1.6173176467419
@@ -2944,6 +3032,69 @@ vintage,nowcast,target,week,series,contribution_pp,nowcast_pct
 2026-12-08,merch_vol,2026Q4,2026-12-08,"Economic sentiment - Business confidence index, United Kingdom",-0.0187926212675,0.6560379173607
 2026-12-08,merch_vol,2026Q4,2026-12-08,"Manufacturing - Manufacturers' shipments, United States",0.0560927495826,0.6560379173607
 2026-12-08,merch_vol,2026Q4,2026-12-08,Impact of revisions,0.004168732994,0.6560379173607
+2026-12-15,merch_vol,2026Q4,2026-09-08,"Economic sentiment - Business confidence index, China",-0.0267613329925,0.6522909272462
+2026-12-15,merch_vol,2026Q4,2026-09-08,"Economic sentiment - Business confidence index, United Kingdom",-0.0096763003967,0.6522909272462
+2026-12-15,merch_vol,2026Q4,2026-09-08,"Economic sentiment - Consumer confidence index, China",-0.0039899827243,0.6522909272462
+2026-12-15,merch_vol,2026Q4,2026-09-08,"Manufacturing - Manufacturers' shipments, United States",-0.0092221809609,0.6522909272462
+2026-12-15,merch_vol,2026Q4,2026-09-08,"Manufacturing - Manufacturing employment future tendency, Italy",-0.2426769351587,0.6522909272462
+2026-12-15,merch_vol,2026Q4,2026-09-08,"Manufacturing - Manufacturing employment future tendency, Netherlands",-0.2186793833971,0.6522909272462
+2026-12-15,merch_vol,2026Q4,2026-09-08,"Manufacturing - Manufacturing export order books, France",-0.031508304528,0.6522909272462
+2026-12-15,merch_vol,2026Q4,2026-09-08,"Manufacturing - Manufacturing export order books, Italy",-0.0274926162092,0.6522909272462
+2026-12-15,merch_vol,2026Q4,2026-09-08,Impact of revisions,-0.0037950074329,0.6522909272462
+2026-12-15,merch_vol,2026Q4,2026-09-15,"Services production - Services production index, United Kingdom",-0.005534524098,0.6468744948506
+2026-12-15,merch_vol,2026Q4,2026-09-15,Impact of revisions,0.0001180917025,0.6468744948506
+2026-12-15,merch_vol,2026Q4,2026-09-22,Impact of revisions,-0.0002641696483,0.6466103252023
+2026-12-15,merch_vol,2026Q4,2026-09-29,"Industrial production - Industrial production index, Germany",-0.0584398105275,0.5878263618797
+2026-12-15,merch_vol,2026Q4,2026-09-29,"Industrial production - Industrial production index, Italy",0.0042131112423,0.5878263618797
+2026-12-15,merch_vol,2026Q4,2026-09-29,"Merchandise exports - Merchandise exports, OECD",0.0003161241693,0.5878263618797
+2026-12-15,merch_vol,2026Q4,2026-09-29,Impact of revisions,-0.0048733869335,0.5878263618797
+2026-12-15,merch_vol,2026Q4,2026-10-06,"Manufacturing - Manufacturers' shipments, United States",-0.002487961865,0.7040163967758
+2026-12-15,merch_vol,2026Q4,2026-10-06,"Manufacturing - Manufacturing employment future tendency, Italy",0.0368875596905,0.7040163967758
+2026-12-15,merch_vol,2026Q4,2026-10-06,"Manufacturing - Manufacturing employment future tendency, Netherlands",0.0058259251091,0.7040163967758
+2026-12-15,merch_vol,2026Q4,2026-10-06,"Manufacturing - Manufacturing export order books, France",0.0168170663528,0.7040163967758
+2026-12-15,merch_vol,2026Q4,2026-10-06,"Manufacturing - Manufacturing export order books, Italy",0.0142563963891,0.7040163967758
+2026-12-15,merch_vol,2026Q4,2026-10-06,Impact of revisions,0.0448910490377,0.7040163967758
+2026-12-15,merch_vol,2026Q4,2026-10-13,"Economic sentiment - Business confidence index, United Kingdom",-0.0761819886975,0.4848678596318
+2026-12-15,merch_vol,2026Q4,2026-10-13,"Merchandise exports - Merchandise exports, India",0.0078445176769,0.4848678596318
+2026-12-15,merch_vol,2026Q4,2026-10-13,"Merchandise exports - Merchandise exports, World",-0.147188291885,0.4848678596318
+2026-12-15,merch_vol,2026Q4,2026-10-13,Impact of revisions,-0.0036227633245,0.4848678596318
+2026-12-15,merch_vol,2026Q4,2026-10-20,"Services production - Services production index, United Kingdom",0.0003151595592,0.4805796779692
+2026-12-15,merch_vol,2026Q4,2026-10-20,Impact of revisions,-0.0046033412218,0.4805796779692
+2026-12-15,merch_vol,2026Q4,2026-10-27,"Industrial production - Industrial production index, Germany",0.0188536258065,0.4801431670785
+2026-12-15,merch_vol,2026Q4,2026-10-27,"Industrial production - Industrial production index, Italy",-0.017624591419,0.4801431670785
+2026-12-15,merch_vol,2026Q4,2026-10-27,Impact of revisions,-0.001665545642,0.4801431670785
+2026-12-15,merch_vol,2026Q4,2026-11-03,"Export volumes - Export volumes, emerging Asia",-0.2431528177112,0.683456659317
+2026-12-15,merch_vol,2026Q4,2026-11-03,"Export volumes - Export volumes, World",0.1594509347342,0.683456659317
+2026-12-15,merch_vol,2026Q4,2026-11-03,"Manufacturing - Manufacturing employment future tendency, Italy",-0.0045709817641,0.683456659317
+2026-12-15,merch_vol,2026Q4,2026-11-03,"Manufacturing - Manufacturing employment future tendency, Netherlands",-0.0158859591465,0.683456659317
+2026-12-15,merch_vol,2026Q4,2026-11-03,"Manufacturing - Manufacturing export order books, France",0.2644285326824,0.683456659317
+2026-12-15,merch_vol,2026Q4,2026-11-03,"Manufacturing - Manufacturing export order books, Italy",-0.0034331245843,0.683456659317
+2026-12-15,merch_vol,2026Q4,2026-11-03,"Merchandise exports - Merchandise exports, OECD",0.0153897257405,0.683456659317
+2026-12-15,merch_vol,2026Q4,2026-11-03,"Merchandise exports - Unit value of exports, World",-0.0023986667657,0.683456659317
+2026-12-15,merch_vol,2026Q4,2026-11-03,Impact of revisions,0.0334858486895,0.683456659317
+2026-12-15,merch_vol,2026Q4,2026-11-10,"Economic sentiment - Business confidence index, China",-0.0093931907031,0.8235074579716
+2026-12-15,merch_vol,2026Q4,2026-11-10,"Economic sentiment - Business confidence index, United Kingdom",-0.0340172206052,0.8235074579716
+2026-12-15,merch_vol,2026Q4,2026-11-10,"Economic sentiment - Consumer confidence index, China",-0.0011787569747,0.8235074579716
+2026-12-15,merch_vol,2026Q4,2026-11-10,"Manufacturing - Manufacturers' shipments, United States",0.0321626954246,0.8235074579716
+2026-12-15,merch_vol,2026Q4,2026-11-10,"Merchandise exports - Merchandise exports, India",0.0892710115295,0.8235074579716
+2026-12-15,merch_vol,2026Q4,2026-11-10,Impact of revisions,0.0632062554359,0.8235074579716
+2026-12-15,merch_vol,2026Q4,2026-11-17,"Industrial production - Industrial production index, Germany",0.1508178305812,1.0376652702689
+2026-12-15,merch_vol,2026Q4,2026-11-17,"Industrial production - Industrial production index, Italy",0.0315169570968,1.0376652702689
+2026-12-15,merch_vol,2026Q4,2026-11-17,"Services production - Services production index, United Kingdom",0.0002193554565,1.0376652702689
+2026-12-15,merch_vol,2026Q4,2026-11-17,Impact of revisions,0.03160367487,1.0376652702689
+2026-12-15,merch_vol,2026Q4,2026-11-24,Impact of revisions,-7.15255737e-05,1.0375937446952
+2026-12-15,merch_vol,2026Q4,2026-12-01,"Manufacturing - Manufacturing employment future tendency, Italy",-0.004517072739,0.6145690567791
+2026-12-15,merch_vol,2026Q4,2026-12-01,"Manufacturing - Manufacturing employment future tendency, Netherlands",-0.1600002753548,0.6145690567791
+2026-12-15,merch_vol,2026Q4,2026-12-01,"Manufacturing - Manufacturing export order books, France",-0.0666564388666,0.6145690567791
+2026-12-15,merch_vol,2026Q4,2026-12-01,"Manufacturing - Manufacturing export order books, Italy",0.0070008798502,0.6145690567791
+2026-12-15,merch_vol,2026Q4,2026-12-01,"Merchandise exports - Merchandise exports, India",-0.3114561317489,0.6145690567791
+2026-12-15,merch_vol,2026Q4,2026-12-01,"Merchandise exports - Merchandise exports, OECD",0.1027783378959,0.6145690567791
+2026-12-15,merch_vol,2026Q4,2026-12-01,Impact of revisions,0.0098260192317,0.6145690567791
+2026-12-15,merch_vol,2026Q4,2026-12-08,"Economic sentiment - Business confidence index, United Kingdom",-0.0187926212675,0.6560379173607
+2026-12-15,merch_vol,2026Q4,2026-12-08,"Manufacturing - Manufacturers' shipments, United States",0.0560927495826,0.6560379173607
+2026-12-15,merch_vol,2026Q4,2026-12-08,Impact of revisions,0.004168732994,0.6560379173607
+2026-12-15,merch_vol,2026Q4,2026-12-15,"Services production - Services production index, United Kingdom",-0.0034709926695,0.6525290664285
+2026-12-15,merch_vol,2026Q4,2026-12-15,Impact of revisions,-3.78582627e-05,0.6525290664285
 2026-09-22,serv,2026Q3,2026-06-09,"Economic sentiment - Service confidence indicator, France",-0.0174793065526,1.7631797119975
 2026-09-22,serv,2026Q3,2026-06-09,"Manufacturing - Manufacturing business activity confidence indicator, Poland",-0.038457865594,1.7631797119975
 2026-09-22,serv,2026Q3,2026-06-09,"Manufacturing - Manufacturing employment future tendency, Germany",0.0042115105316,1.7631797119975
@@ -4077,3 +4228,75 @@ vintage,nowcast,target,week,series,contribution_pp,nowcast_pct
 2026-12-08,serv,2026Q4,2026-12-08,"Retail trade - Retail trade index, volume, Germany",-0.0651887734421,-0.6061038468033
 2026-12-08,serv,2026Q4,2026-12-08,"Retail trade - Retail trade index, volume, Japan",0.0348364119418,-0.6061038468033
 2026-12-08,serv,2026Q4,2026-12-08,Impact of revisions,-0.0395400013076,-0.6061038468033
+2026-12-15,serv,2026Q4,2026-09-08,"Economic sentiment - Service confidence indicator, France",-0.0142134827911,1.7523553222418
+2026-12-15,serv,2026Q4,2026-09-08,"Manufacturing - Manufacturing business activity confidence indicator, Poland",-0.0114352500532,1.7523553222418
+2026-12-15,serv,2026Q4,2026-09-08,"Manufacturing - Manufacturing employment future tendency, Germany",-0.0092754416983,1.7523553222418
+2026-12-15,serv,2026Q4,2026-09-08,"Manufacturing - Manufacturing export order books, Germany",-0.0174660293851,1.7523553222418
+2026-12-15,serv,2026Q4,2026-09-08,"Manufacturing - Manufacturing export order books, Netherlands",0.0030444498407,1.7523553222418
+2026-12-15,serv,2026Q4,2026-09-08,"Manufacturing - Manufacturing order books, Germany",0.0180820701644,1.7523553222418
+2026-12-15,serv,2026Q4,2026-09-08,"Manufacturing - Manufacturing order books, Netherlands",0.015803820861,1.7523553222418
+2026-12-15,serv,2026Q4,2026-09-08,"Manufacturing - Manufacturing order books, United States",0.0439717201516,1.7523553222418
+2026-12-15,serv,2026Q4,2026-09-08,"Services trade - Exports of services, United States",-0.0738031114452,1.7523553222418
+2026-12-15,serv,2026Q4,2026-09-08,Impact of revisions,0.0560074229725,1.7523553222418
+2026-12-15,serv,2026Q4,2026-09-15,"Merchandise exports - Merchandise exports, United Kingdom",0.1177120953798,1.8895940855145
+2026-12-15,serv,2026Q4,2026-09-15,"Services production - Services production index, Brazil",0.0180376897333,1.8895940855145
+2026-12-15,serv,2026Q4,2026-09-15,Impact of revisions,0.0014889729755,1.8895940855145
+2026-12-15,serv,2026Q4,2026-09-22,"Merchandise exports - Merchandise exports, France",-0.0411459594034,1.6736125573516
+2026-12-15,serv,2026Q4,2026-09-22,"Port traffic - Container throughput, Hong Kong port",-0.1775928772986,1.6736125573516
+2026-12-15,serv,2026Q4,2026-09-22,Impact of revisions,0.0027573063562,1.6736125573516
+2026-12-15,serv,2026Q4,2026-09-29,"Industrial production - Industrial production index, Mexico",-0.003657117486,1.6689956188202
+2026-12-15,serv,2026Q4,2026-09-29,Impact of revisions,-0.0009598210454,1.6689956188202
+2026-12-15,serv,2026Q4,2026-10-06,"Economic sentiment - Service confidence indicator, France",0.0484097050503,1.7024202272296
+2026-12-15,serv,2026Q4,2026-10-06,"Manufacturing - Manufacturing business activity confidence indicator, Poland",-0.0191627637832,1.7024202272296
+2026-12-15,serv,2026Q4,2026-10-06,"Manufacturing - Manufacturing employment future tendency, Germany",7.36791378e-05,1.7024202272296
+2026-12-15,serv,2026Q4,2026-10-06,"Manufacturing - Manufacturing export order books, Germany",-0.0167299978784,1.7024202272296
+2026-12-15,serv,2026Q4,2026-10-06,"Manufacturing - Manufacturing export order books, Netherlands",0.0115858027129,1.7024202272296
+2026-12-15,serv,2026Q4,2026-10-06,"Manufacturing - Manufacturing order books, Germany",0.0134997200803,1.7024202272296
+2026-12-15,serv,2026Q4,2026-10-06,"Manufacturing - Manufacturing order books, Netherlands",0.0076885437011,1.7024202272296
+2026-12-15,serv,2026Q4,2026-10-06,"Manufacturing - Manufacturing order books, United States",0.0054694672144,1.7024202272296
+2026-12-15,serv,2026Q4,2026-10-06,Impact of revisions,-0.0174095490365,1.7024202272296
+2026-12-15,serv,2026Q4,2026-10-13,"Services trade - Exports of services, United States",-0.076049938798,1.6108812764287
+2026-12-15,serv,2026Q4,2026-10-13,Impact of revisions,-0.0154890120029,1.6108812764287
+2026-12-15,serv,2026Q4,2026-10-20,"Merchandise exports - Merchandise exports, France",0.0419498508563,1.6225773841143
+2026-12-15,serv,2026Q4,2026-10-20,"Merchandise exports - Merchandise exports, United Kingdom",-0.0254154350841,1.6225773841143
+2026-12-15,serv,2026Q4,2026-10-20,"Port traffic - Container throughput, Hong Kong port",0.0373199989554,1.6225773841143
+2026-12-15,serv,2026Q4,2026-10-20,"Services production - Services production index, Brazil",-0.0474780419609,1.6225773841143
+2026-12-15,serv,2026Q4,2026-10-20,Impact of revisions,0.0053197349189,1.6225773841143
+2026-12-15,serv,2026Q4,2026-10-27,"Industrial production - Industrial production index, Mexico",-0.0168262049556,1.6025561839342
+2026-12-15,serv,2026Q4,2026-10-27,Impact of revisions,-0.0031949952245,1.6025561839342
+2026-12-15,serv,2026Q4,2026-11-03,"Economic sentiment - Service confidence indicator, France",-0.0160257681273,-1.0819098912179
+2026-12-15,serv,2026Q4,2026-11-03,"Export volumes - Export volumes, Africa and Middle East",-2.6141028851271,-1.0819098912179
+2026-12-15,serv,2026Q4,2026-11-03,"Manufacturing - Manufacturing business activity confidence indicator, Poland",-0.0017732856577,-1.0819098912179
+2026-12-15,serv,2026Q4,2026-11-03,"Manufacturing - Manufacturing employment future tendency, Germany",-0.0042846178985,-1.0819098912179
+2026-12-15,serv,2026Q4,2026-11-03,"Manufacturing - Manufacturing export order books, Germany",-0.0554822559934,-1.0819098912179
+2026-12-15,serv,2026Q4,2026-11-03,"Manufacturing - Manufacturing export order books, Netherlands",0.0057911565818,-1.0819098912179
+2026-12-15,serv,2026Q4,2026-11-03,"Manufacturing - Manufacturing order books, Germany",0.0085687701358,-1.0819098912179
+2026-12-15,serv,2026Q4,2026-11-03,"Manufacturing - Manufacturing order books, Netherlands",-0.0022818274374,-1.0819098912179
+2026-12-15,serv,2026Q4,2026-11-03,Impact of revisions,-0.0048753714509,-1.0819098912179
+2026-12-15,serv,2026Q4,2026-11-10,"Manufacturing - Manufacturing order books, United States",-0.0261974520981,-0.8428926579654
+2026-12-15,serv,2026Q4,2026-11-10,"Retail trade - Retail trade index, volume, Germany",0.2322143176571,-0.8428926579654
+2026-12-15,serv,2026Q4,2026-11-10,"Services trade - Exports of services, United States",0.0284176901914,-0.8428926579654
+2026-12-15,serv,2026Q4,2026-11-10,Impact of revisions,0.0045826665882,-0.8428926579654
+2026-12-15,serv,2026Q4,2026-11-17,"Industrial production - Industrial production index, Mexico",0.0445156707428,-0.4888058174402
+2026-12-15,serv,2026Q4,2026-11-17,"Merchandise exports - Merchandise exports, France",-0.0746436999179,-0.4888058174402
+2026-12-15,serv,2026Q4,2026-11-17,"Merchandise exports - Merchandise exports, United Kingdom",0.3402339294553,-0.4888058174402
+2026-12-15,serv,2026Q4,2026-11-17,"Port traffic - Container throughput, Hong Kong port",-0.01213726282,-0.4888058174402
+2026-12-15,serv,2026Q4,2026-11-17,"Retail trade - Retail trade index, volume, Japan",0.0042250569095,-0.4888058174402
+2026-12-15,serv,2026Q4,2026-11-17,"Services production - Services production index, Brazil",0.0262119836407,-0.4888058174402
+2026-12-15,serv,2026Q4,2026-11-17,Impact of revisions,0.0256811559666,-0.4888058174402
+2026-12-15,serv,2026Q4,2026-12-01,"Economic sentiment - Service confidence indicator, France",-0.0524498522282,-0.5139405839145
+2026-12-15,serv,2026Q4,2026-12-01,"Manufacturing - Manufacturing business activity confidence indicator, Poland",0.0161145726452,-0.5139405839145
+2026-12-15,serv,2026Q4,2026-12-01,"Manufacturing - Manufacturing employment future tendency, Germany",0.0047549830924,-0.5139405839145
+2026-12-15,serv,2026Q4,2026-12-01,"Manufacturing - Manufacturing export order books, Germany",-0.0051584080211,-0.5139405839145
+2026-12-15,serv,2026Q4,2026-12-01,"Manufacturing - Manufacturing export order books, Netherlands",-0.0011270152754,-0.5139405839145
+2026-12-15,serv,2026Q4,2026-12-01,"Manufacturing - Manufacturing order books, Germany",-0.0015507048374,-0.5139405839145
+2026-12-15,serv,2026Q4,2026-12-01,"Manufacturing - Manufacturing order books, Netherlands",-0.0038759662857,-0.5139405839145
+2026-12-15,serv,2026Q4,2026-12-01,Impact of revisions,0.0181576237082,-0.5139405839145
+2026-12-15,serv,2026Q4,2026-12-08,"Manufacturing - Manufacturing order books, United States",-0.0222709000809,-0.6061038468033
+2026-12-15,serv,2026Q4,2026-12-08,"Retail trade - Retail trade index, volume, Germany",-0.0651887734421,-0.6061038468033
+2026-12-15,serv,2026Q4,2026-12-08,"Retail trade - Retail trade index, volume, Japan",0.0348364119418,-0.6061038468033
+2026-12-15,serv,2026Q4,2026-12-08,Impact of revisions,-0.0395400013076,-0.6061038468033
+2026-12-15,serv,2026Q4,2026-12-15,"Merchandise exports - Merchandise exports, United Kingdom",-0.1325028366409,-0.7148148026317
+2026-12-15,serv,2026Q4,2026-12-15,"Services production - Services production index, Brazil",-0.0212737286347,-0.7148148026317
+2026-12-15,serv,2026Q4,2026-12-15,"Services trade - Exports of services, United States",-0.0057824181567,-0.7148148026317
+2026-12-15,serv,2026Q4,2026-12-15,Impact of revisions,0.0508480297867,-0.7148148026317

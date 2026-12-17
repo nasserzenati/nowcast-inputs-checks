@@ -29,15 +29,15 @@ serie,groupe,source,nowcast,cible,impact_pp,semaines,plus_forte_pp,semaine_plus_
 "Exports of services, France",Services trade,Eurostat,"Marchandises, valeur",T3 2026,0.1662,6,0.0695,2026-07-07
 "Exports of services, France",Services trade,Eurostat,"Marchandises, valeur",T4 2026,0.1966,3,0.101,2026-09-22
 "Exports of services, United States",Services trade,FRED,Services,T3 2026,0.5765,6,0.2318,2026-09-08
-"Exports of services, United States",Services trade,FRED,Services,T4 2026,0.1783,3,0.076,2026-10-13
+"Exports of services, United States",Services trade,FRED,Services,T4 2026,0.1841,4,0.076,2026-10-13
 "GDP volume incl. forecasts, United Kingdom",GDP,OECD,PIB mondial,Année 2026,0.0041,2,0.003,2026-09-01
 Impact des révisions (toutes séries),Révisions,—,"Marchandises, valeur",T3 2026,0.4774,22,0.0773,2026-11-10
-Impact des révisions (toutes séries),Révisions,—,"Marchandises, valeur",T4 2026,0.1675,14,0.0858,2026-10-27
+Impact des révisions (toutes séries),Révisions,—,"Marchandises, valeur",T4 2026,0.1803,15,0.0858,2026-10-27
 Impact des révisions (toutes séries),Révisions,—,"Marchandises, volume",T3 2026,0.4059,21,0.1354,2026-10-06
-Impact des révisions (toutes séries),Révisions,—,"Marchandises, volume",T4 2026,0.2062,14,0.0632,2026-11-10
+Impact des révisions (toutes séries),Révisions,—,"Marchandises, volume",T4 2026,0.2062,15,0.0632,2026-11-10
 Impact des révisions (toutes séries),Révisions,—,PIB mondial,Année 2026,0.1402,17,0.0737,2026-06-09
 Impact des révisions (toutes séries),Révisions,—,Services,T3 2026,0.6001,21,0.2041,2026-09-08
-Impact des révisions (toutes séries),Révisions,—,Services,T4 2026,0.1955,13,0.056,2026-09-08
+Impact des révisions (toutes séries),Révisions,—,Services,T4 2026,0.2463,14,0.056,2026-09-08
 "Industrial production index, Brazil",Industrial production,IBGE,"Marchandises, valeur",T3 2026,0.2078,6,0.0897,2026-07-07
 "Industrial production index, Brazil",Industrial production,IBGE,"Marchandises, valeur",T4 2026,0.18,4,0.1243,2026-09-08
 "Industrial production index, Germany",Industrial production,OECD,"Marchandises, volume",T3 2026,0.3967,6,0.2191,2026-09-29
@@ -91,7 +91,7 @@ Impact des révisions (toutes séries),Révisions,—,Services,T4 2026,0.1955,13
 "Manufacturing order books, United States",Manufacturing,OECD,Services,T3 2026,0.188,5,0.074,2026-10-06
 "Manufacturing order books, United States",Manufacturing,OECD,Services,T4 2026,0.0979,4,0.044,2026-09-08
 "Merchandise exports, Canada",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,0.3937,6,0.1629,2026-09-08
-"Merchandise exports, Canada",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.3406,3,0.1667,2026-11-10
+"Merchandise exports, Canada",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.3573,4,0.1667,2026-11-10
 "Merchandise exports, Canada",Merchandise exports,OECD,PIB mondial,Année 2026,0.0774,5,0.0492,2026-09-08
 "Merchandise exports, France",Merchandise exports,OECD,Services,T3 2026,1.1452,6,0.5835,2026-08-11
 "Merchandise exports, France",Merchandise exports,OECD,Services,T4 2026,0.1577,3,0.0746,2026-11-17
@@ -113,11 +113,11 @@ Impact des révisions (toutes séries),Révisions,—,Services,T4 2026,0.1955,13
 "Merchandise exports, South Korea",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,1.4625,5,0.7729,2026-10-27
 "Merchandise exports, South Korea",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.6234,3,0.4889,2026-10-27
 "Merchandise exports, United Kingdom",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,1.0976,6,0.4057,2026-08-18
-"Merchandise exports, United Kingdom",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.2633,3,0.1688,2026-11-17
+"Merchandise exports, United Kingdom",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.3667,4,0.1688,2026-11-17
 "Merchandise exports, United Kingdom",Merchandise exports,OECD,Services,T3 2026,2.1301,6,0.9396,2026-08-18
-"Merchandise exports, United Kingdom",Merchandise exports,OECD,Services,T4 2026,0.4834,3,0.3402,2026-11-17
+"Merchandise exports, United Kingdom",Merchandise exports,OECD,Services,T4 2026,0.6159,4,0.3402,2026-11-17
 "Merchandise exports, United States",Merchandise exports,OECD,"Marchandises, valeur",T3 2026,0.5159,6,0.1934,2026-09-08
-"Merchandise exports, United States",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.0934,3,0.0585,2026-11-10
+"Merchandise exports, United States",Merchandise exports,OECD,"Marchandises, valeur",T4 2026,0.3111,4,0.2177,2026-12-15
 "Merchandise exports, World",Merchandise exports,WTO,"Marchandises, volume",T3 2026,0.1636,2,0.1078,2026-07-07
 "Merchandise exports, World",Merchandise exports,WTO,"Marchandises, volume",T4 2026,0.1472,1,0.1472,2026-10-13
 "Retail trade index, volume, Brazil",Retail trade,OECD,PIB mondial,Année 2026,0.0231,5,0.0149,2026-07-07
@@ -130,11 +130,11 @@ Impact des révisions (toutes séries),Révisions,—,Services,T4 2026,0.1955,13
 "Service confidence indicator, France",Economic sentiment,OECD,Services,T3 2026,0.0705,4,0.0293,2026-09-08
 "Service confidence indicator, France",Economic sentiment,OECD,Services,T4 2026,0.1311,4,0.0524,2026-12-01
 "Services production index, Brazil",Services production,IBGE,Services,T3 2026,0.1451,6,0.0344,2026-10-20
-"Services production index, Brazil",Services production,IBGE,Services,T4 2026,0.0917,3,0.0475,2026-10-20
+"Services production index, Brazil",Services production,IBGE,Services,T4 2026,0.113,4,0.0475,2026-10-20
 "Services production index, United Kingdom",Services production,ONS,"Marchandises, volume",T3 2026,0.0156,6,0.0079,2026-06-16
-"Services production index, United Kingdom",Services production,ONS,"Marchandises, volume",T4 2026,0.0061,3,0.0055,2026-09-15
+"Services production index, United Kingdom",Services production,ONS,"Marchandises, volume",T4 2026,0.0095,4,0.0055,2026-09-15
 "Total air freight, Hong Kong airport",Port traffic,Hong Kong International Airport,"Marchandises, valeur",T3 2026,0.0336,5,0.0198,2026-08-25
-"Total air freight, Hong Kong airport",Port traffic,Hong Kong International Airport,"Marchandises, valeur",T4 2026,0.0263,3,0.0215,2026-11-17
+"Total air freight, Hong Kong airport",Port traffic,Hong Kong International Airport,"Marchandises, valeur",T4 2026,0.0481,4,0.0218,2026-12-15
 "Unit value of exports, World",Merchandise exports,CPB,"Marchandises, valeur",T3 2026,0.0245,1,0.0245,2026-11-03
 "Unit value of exports, World",Merchandise exports,CPB,"Marchandises, valeur",T4 2026,0.0136,1,0.0136,2026-11-03
 "Unit value of exports, World",Merchandise exports,CPB,"Marchandises, volume",T3 2026,0.1102,1,0.1102,2026-11-03

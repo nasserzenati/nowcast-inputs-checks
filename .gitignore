@@ -54,3 +54,13 @@ controle_production/tests_aveugles/_manche*/
 controle_production/banc_public/NOTE_SQ1_CONSOLIDEE.md
 modele/**/sorties/
 controle_production/tests_aveugles/**/*.csv
+
+# 16.12.2026, frozen reference of the current model: production files stay out of the history;
+# only the note, the manifest, the scripts and the replay environment list are committed
+modele/reference/20*/*
+!modele/reference/20*/MANIFESTE.csv
+modele/reference/.venv_rejeu/
+modele/reference/rejeu/
+modele/reference/*.log
+# 16.12.2026, watch-only pass on Daniel's deliveries: the weekly summary counts production alerts
+controle_production/observation/*.csv
