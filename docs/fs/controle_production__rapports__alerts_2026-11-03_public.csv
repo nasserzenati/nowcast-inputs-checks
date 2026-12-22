@@ -1,0 +1,10 @@
+date;check;series;name;source;models;detail;severity;month;value;base;part;ref;mode;first_seen;status
+2026-11-03;late data;rti_val_ca;Retail trade index, value, Canada;OECD;merch_vol;series missing from the database;3;;;;;;state;2026-11-03;new
+2026-11-03;late data;rti_val_es;Retail trade index, value, Spain;OECD;merch_vol;series missing from the database;3;;;;;;state;2026-11-03;new
+2026-11-03;late data;rti_val_fr;Retail trade index, value, France;OECD;not_in_published_nowcasts;series missing from the database;3;;;;;;state;2026-11-03;new
+2026-11-03;late data;rti_val_it;Retail trade index, value, Italy;OECD;merch_val;series missing from the database;3;;;;;;state;2026-11-03;new
+2026-11-03;late data;rti_val_us;Retail trade index, value, United States;OECD;merch_vol;series missing from the database;3;;;;;;state;2026-11-03;new
+2026-11-03;late data;tourists_th;International tourist arrivals, Thailand;Eikon;serv;series missing from the database;3;;;;;;state;2026-11-03;new
+2026-11-03;late data;x_servs_ez;Exports of services, Euro Area (EZ19);ECB;not_in_published_nowcasts;"latest month 2025-12, 8 months behind its usual lag; late since 2026-10-27";3;;;;;;state;2026-11-03;new
+2026-11-03;late data;x_world;Merchandise exports, World;WTO;merch_vol;"latest month 2025-12, 6 months behind its usual lag; late since 2026-10-27";3;;;;;;state;2026-11-03;new
+2026-11-03;late data;rti_vol_de;Retail trade index, volume, Germany;OECD;serv;"latest month 2026-06, 2 months behind its usual lag; late since 2026-11-03";2;;;;;;state;2026-11-03;new

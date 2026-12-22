@@ -1,0 +1,11 @@
+{
+ "id": "BOPSEXP",
+ "title": "Exports of Services, Balance of Payments Basis",
+ "frequency": "Monthly",
+ "units": "Millions of Dollars",
+ "seasonal_adjustment": "Seasonally Adjusted",
+ "observation_start": "1992-01-01",
+ "observation_end": "2026-09-01",
+ "last_updated": "2026-11-04 07:55:19-06",
+ "notes": "Further information related to the international trade data can be found at https://www.census.gov/foreign-trade/data/index.html \nMethodology details can be found at https://www.census.gov/foreign-trade/Press-Release/current_press_release/explain.pdf"
+}

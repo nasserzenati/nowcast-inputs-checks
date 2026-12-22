@@ -1,0 +1,2 @@
+# Alerte de collecte : état du jour, recalculé à chaque passage (voir alerte_pannes.py)
+ALERTE_*.md

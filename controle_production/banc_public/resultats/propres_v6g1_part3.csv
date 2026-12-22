@@ -1,0 +1,2 @@
+date;check;series;name;source;models;detail;severity;month;value;base;part;ref;weight;proposal;proposal_method;proposal_confidence;other_proposals;proposal_base;proposal_note;proposal_gap_typical_changes;source_value;corrected_copy;cascade;period;week
+2017-04-11;repeated value;x_us;Merchandise exports, United States;OECD;merch_val;2017-02: same value as the previous month (126.721);2;2017-02;126.721;raw;;;2.2;115.96713620024059;trend;rough estimate (for the nowcast, no better than leaving the value empty);;raw;;0.7;;;;calibration 2010-2019;2017-04-11

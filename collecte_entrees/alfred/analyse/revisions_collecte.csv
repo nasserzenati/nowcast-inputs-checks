@@ -1,0 +1,39 @@
+id;serie;transformation;methode;date;periodes_revisees;periodes_revisees_24_mois;plus_ancienne;pas_publie;part_revisions_arrondi_pct;ecart_niveau_moy_abs;unite_ecart;revision_transformee_moy_abs;revision_transformee_max_abs;max_en_variations_typiques;part_passee_dans_la_transformation;fiabilite_date
+manufacturing_export_order_books_france;Manufacturing export order books, France;50_chg;oecd;2026-11-03;177;18;2000-04;0.1;77.4011;0.1333;points;0.1422;1.6;0.4151;1.0665;borne haute : cache OCDE
+manufacturing_employment_future_tendency_germany;Manufacturing employment future tendency, Germany;50_chg;oecd;2026-11-10;129;17;2000-02;0.1;89.1473;0.114;points;0.119;0.4;0.1927;1.0444;borne haute : cache OCDE
+service_confidence_indicator_france;Service confidence indicator, France;50_chg;oecd;2026-11-10;30;10;2011-10;0.1;100.0;0.1;points;0.1026;0.2;0.1226;1.0263;borne haute : cache OCDE
+manufacturing_order_books_netherlands;Manufacturing order books, Netherlands;50_chg;oecd;2026-11-10;53;7;2000-07;0.1;100.0;0.1;points;0.1052;0.2;0.1124;1.0519;borne haute : cache OCDE
+manufacturing_business_activity_confidence_indicator_germany;Manufacturing business activity confidence indicator, Germany;50_chg;oecd;2026-11-10;24;7;2002-01;0.1;100.0;0.1;points;0.1024;0.2;0.1038;1.0238;borne haute : cache OCDE
+manufacturing_employment_future_tendency_netherlands;Manufacturing employment future tendency, Netherlands;50_chg;oecd;2026-11-10;45;15;2004-09;0.1;97.7778;0.1022;points;0.1123;0.2;0.1038;1.0984;borne haute : cache OCDE
+manufacturing_business_activity_confidence_indicator_poland;Manufacturing business activity confidence indicator, Poland;50_chg;oecd;2026-11-10;3;1;2017-09;0.1;100.0;0.1;points;0.1;0.1;0.0964;1.0;borne haute : cache OCDE
+manufacturing_export_order_books_germany;Manufacturing export order books, Germany;50_chg;oecd;2026-11-03;58;13;2001-07;0.1;98.2759;0.1017;points;0.1012;0.2;0.0794;0.9949;borne haute : cache OCDE
+manufacturing_order_books_germany;Manufacturing order books, Germany;50_chg;oecd;2026-11-10;59;10;2001-09;0.1;100.0;0.1;points;0.1023;0.2;0.071;1.023;borne haute : cache OCDE
+manufacturing_employment_future_tendency_italy;Manufacturing employment future tendency, Italy;50_chg;oecd;2026-11-10;4;1;2020-09;0.1;100.0;0.1;points;0.1;0.1;0.0674;1.0;borne haute : cache OCDE
+manufacturing_export_order_books_italy;Manufacturing export order books, Italy;50_chg;oecd;2026-11-03;36;8;2003-11;0.1;100.0;0.1;points;0.1036;0.2;0.0658;1.0364;borne haute : cache OCDE
+manufacturing_export_order_books_netherlands;Manufacturing export order books, Netherlands;50_chg;oecd;2026-11-03;18;5;2005-09;0.1;100.0;0.1;points;0.1;0.1;0.0613;1.0;borne haute : cache OCDE
+business_confidence_index_united_kingdom;Business confidence index, United Kingdom;growthr;oecd;2026-11-10;317;23;2000-01;0.0;0.0;0.0047;%;0.0026;0.5218;1.5849;0.5542;borne haute : cache OCDE
+retail_trade_index_volume_germany;Retail trade index, volume, Germany;growthr;oecd;2026-11-10;11;11;2025-01;0.0001;0.0;0.821;%;0.3055;0.7761;0.6622;0.3721;borne haute : cache OCDE
+industrial_production_index_mexico;Industrial production index, Mexico;growthr;oecd;2026-10-28;319;22;2000-01;0.0001;0.627;0.0163;%;0.0169;0.614;0.6199;1.0413;borne haute : cache OCDE + API OCDE injoignable 26-27.10
+merchandise_exports_india;Merchandise exports, India;growthr;oecd;2026-11-10;5;5;2026-04;0.0;0.0;1.0092;%;1.3086;3.469;0.5532;1.2967;borne haute : cache OCDE
+industrial_production_index_italy;Industrial production index, Italy;growthr;oecd;2026-10-28;38;11;2001-08;0.0001;0.0;0.1106;%;0.0882;0.4582;0.3556;0.7973;borne haute : cache OCDE + API OCDE injoignable 26-27.10
+retail_trade_index_volume_united_kingdom;Retail trade index, volume, United Kingdom;growthr;oecd;2026-10-28;37;14;2000-05;0.0001;0.0;0.1479;%;0.113;0.2989;0.3151;0.7644;borne haute : cache OCDE + API OCDE injoignable 26-27.10
+merchandise_exports_canada;Merchandise exports, Canada;growthr;oecd;2026-11-10;20;20;2025-01;0.0;0.0;0.2037;%;0.2707;1.0276;0.3071;1.3295;borne haute : cache OCDE
+exports_of_services_united_states;Exports of services, United States;growthr;fred;2026-11-05;1;1;2026-08;1.0;0.0;0.2684;%;0.2685;0.2685;0.2449;1.0004;fiable (±1 jour)
+industrial_production_index_germany;Industrial production index, Germany;growthr;oecd;2026-11-11;34;21;2021-08;0.1;73.5294;0.1381;%;0.0921;0.3342;0.2183;0.667;fiable (±1 jour)
+services_production_index_united_kingdom;Services production index, United Kingdom;growthr;ons;2026-11-12;1;1;2026-08;0.1;100.0;0.0964;%;0.0964;0.0964;0.2144;1.0;fiable (±1 jour)
+business_confidence_index_china;Business confidence index, China;growthr;oecd;2026-11-10;319;22;2000-02;0.0;0.0;0.0102;%;0.0009;0.066;0.2053;0.0861;borne haute : cache OCDE
+consumer_confidence_index_south_korea;Consumer confidence index, South Korea;growthr;oecd;2026-11-10;319;23;2000-01;0.0001;1.8809;0.0022;%;0.0004;0.0388;0.1736;0.1873;borne haute : cache OCDE
+manufacturers_new_orders_united_states;Manufacturers' new orders, United States;growthr;fred;2026-11-04;1;1;2026-08;1.0;0.0;0.2884;%;0.2888;0.2888;0.1696;1.0014;fiable (±1 jour)
+consumer_confidence_index_china;Consumer confidence index, China;growthr;oecd;2026-11-10;319;21;2000-01;0.0;0.0;0.0256;%;0.0016;0.0225;0.1489;0.0624;borne haute : cache OCDE
+manufacturers_shipments_united_states;Manufacturers' shipments, United States;growthr;fred;2026-11-04;1;1;2026-08;1.0;0.0;0.1532;%;0.1532;0.1532;0.1445;1.0;fiable (±1 jour)
+business_confidence_index_germany;Business confidence index, Germany;growthr;oecd;2026-11-10;312;23;2000-01;0.0;0.0;0.0014;%;0.0007;0.0224;0.1372;0.4673;borne haute : cache OCDE
+retail_trade_index_volume_brazil;Retail trade index, volume, Brazil;growthr;oecd;2026-10-28;317;22;2000-01;0.0001;5.3628;0.0058;%;0.0071;0.1263;0.1207;1.2205;borne haute : cache OCDE + API OCDE injoignable 26-27.10
+industrial_production_index_south_korea;Industrial production index, South Korea;growthr;oecd;2026-11-10;2;2;2026-07;0.0001;0.0;0.3359;%;0.2096;0.2447;0.1074;0.6241;borne haute : cache OCDE
+retail_trade_index_volume_canada;Retail trade index, volume, Canada;growthr;oecd;2026-11-10;4;4;2026-04;0.0001;0.0;0.0312;%;0.0443;0.0753;0.0843;1.4201;borne haute : cache OCDE
+merchandise_exports_oecd;Merchandise exports, OECD;growthr;oecd;2026-10-28;7;7;2026-01;0.001;0.0;0.022;%;0.0192;0.1175;0.0658;0.8756;borne haute : cache OCDE + API OCDE injoignable 26-27.10
+industrial_production_index_germany;Industrial production index, Germany;growthr;oecd;2026-10-28;1;0;2022-02;0.1;100.0;0.0992;%;0.0965;0.0991;0.0648;0.9732;borne haute : cache OCDE + API OCDE injoignable 26-27.10
+services_production_index_brazil;Services production index, Brazil;growthr;ibge;2026-11-12;12;12;2025-09;0.0;0.0;0.0395;%;0.0298;0.1066;0.0297;0.7553;fiable (±1 jour)
+merchandise_exports_world;Merchandise exports, World;growthr;wto;2026-11-10;77;8;2005-Q1;1.0;5.1948;0.0133;%;0.0065;0.1284;0.0272;0.4922;borne haute : changement de source
+merchandise_exports_united_states;Merchandise exports, United States;growthr;oecd;2026-11-10;1;1;2026-08;0.001;0.0;0.0613;%;0.0626;0.0626;0.0269;1.0208;borne haute : cache OCDE
+merchandise_exports_oecd;Merchandise exports, OECD;growthr;oecd;2026-11-10;317;21;2000-01;0.001;27.4448;0.0016;%;0.0021;0.0332;0.0186;1.3082;borne haute : cache OCDE
+industrial_production_index_brazil;Industrial production index, Brazil;growthr;ibge;2026-11-06;8;8;2026-01;0.0;0.0;0.0191;%;0.0154;0.0628;0.0102;0.8103;fiable (±1 jour)

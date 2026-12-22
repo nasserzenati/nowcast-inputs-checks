@@ -1,0 +1,11 @@
+{
+ "id": "AMXDNO",
+ "title": "Manufacturers' New Orders: Manufacturing Excluding Defense",
+ "frequency": "Monthly",
+ "units": "Millions of Dollars",
+ "seasonal_adjustment": "Seasonally Adjusted",
+ "observation_start": "1992-02-01",
+ "observation_end": "2026-09-01",
+ "last_updated": "2026-11-03 09:37:06-06",
+ "notes": "Data on New Orders for the Semiconductor Industry are not available."
+}

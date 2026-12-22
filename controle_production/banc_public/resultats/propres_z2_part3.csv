@@ -1,0 +1,31 @@
+date;check;series;name;source;models;detail;severity;month;value;base;part;ref;period;week
+2011-03-22;unusual new value;x_fr;Merchandise exports, France;OECD;serv;2011-01: change +0.08, robust z +2.2;2;2011-01;47.64424;sa;;44.11584;calibration 2010-2019;2011-03-22
+2011-03-22;unusual new value;x_kr;Merchandise exports, South Korea;OECD;merch_val;2011-02: change -0.0932, robust z -2.1;2;2011-02;42.95319;sa;;47.36689;calibration 2010-2019;2011-03-22
+2013-11-26;unusual new value;x_vol_cis;Export volumes, Eastern Europe and CIS;CPB;merch_val;2013-09: change -0.0449, robust z -2.8;2;2013-09;85.01160569;sa;;89.01162248;calibration 2010-2019;2013-11-26
+2019-10-29;unusual new value;export_orders_fr;Manufacturing export order books, France;OECD;merch_vol;2019-10: change -7.7, robust z -2.5;2;2019-10;-18.2;sa;;-10.5;calibration 2010-2019;2019-10-29
+2020-07-21;unusual new value;bci_cn;Business confidence index, China;OECD;merch_vol;2020-05: change +0.00836, robust z +3.5;2;2020-05;99.2804;sa;;98.45757;stress 2020;2020-07-21
+2020-07-21;unusual new value;bci_de;Business confidence index, Germany;OECD;gdp;2020-06: change +0.00547, robust z +3.7;2;2020-06;98.23665;sa;;97.70197;stress 2020;2020-07-21
+2020-07-21;unusual new value;bci_uk;Business confidence index, United Kingdom;OECD;merch_vol;2020-06: change +0.0106, robust z +3.9;2;2020-06;95.06792;sa;;94.06834;stress 2020;2020-07-21
+2020-07-21;unusual new value;cci_cn;Consumer confidence index, China;OECD;merch_vol;2020-04: change -0.00598, robust z -2.6;2;2020-04;102.1418;sa;;102.7564;stress 2020;2020-07-21
+2020-07-21;unusual new value;cci_kr;Consumer confidence index, South Korea;OECD;gdp;2020-06: change +0.00456, robust z +2.5;2;2020-06;97.10201;sa;;96.66113;stress 2020;2020-07-21
+2020-07-21;unusual new value;ipi_jp;Industrial production index, Japan;OECD;gdp;2020-05: change -0.094, robust z -7.5;2;2020-05;78.68498;sa;;86.85297;stress 2020;2020-07-21
+2020-07-21;unusual new value;manuf_orders_de;Manufacturing order books, Germany;OECD;serv+gdp;2020-05: change -10.1, robust z -4.4;2;2020-05;-46.2;sa;;-36.1;stress 2020;2020-07-21
+2020-07-21;unusual new value;manuf_orders_nl;Manufacturing order books, Netherlands;OECD;serv+gdp;2020-05: change -10.7, robust z -5.7;2;2020-05;-35.2;sa;;-24.5;stress 2020;2020-07-21
+2020-07-21;unusual new value;rti_val_ca;Retail trade index, value, Canada;OECD;merch_vol;2020-05: change +0.222, robust z +33.3;2;2020-05;45898194;sa;;37562059;stress 2020;2020-07-21
+2020-07-21;unusual new value;rti_val_us;Retail trade index, value, United States;OECD;merch_vol;2020-06: change +0.064, robust z +9.6;2;2020-06;476881;sa;;448201;stress 2020;2020-07-21
+2020-07-21;unusual new value;rti_vol_de;Retail trade index, volume, Germany;OECD;serv;2020-05: change +0.115, robust z +10.3;2;2020-05;118.2065;sa;;105.9783;stress 2020;2020-07-21
+2020-07-21;unusual new value;rti_vol_jp;Retail trade index, volume, Japan;OECD;serv;2020-03: change -0.0532, robust z -5.4;2;2020-03;95.55659;sa;;100.9304;stress 2020;2020-07-21
+2020-07-21;unusual new value;x_de;Merchandise exports, Germany;OECD;gdp;2020-05: change +0.103, robust z +3.5;2;2020-05;90.32209;sa;;81.90428;stress 2020;2020-07-21
+2020-07-21;unusual new value;x_fr;Merchandise exports, France;OECD;serv;2020-05: change +0.155, robust z +4.8;2;2020-05;30.81299;sa;;26.677;stress 2020;2020-07-21
+2020-07-21;unusual new value;x_us;Merchandise exports, United States;OECD;merch_val;2020-05: change -0.0453, robust z -2.7;2;2020-05;90.269;sa;;94.548;stress 2020;2020-07-21
+2021-04-20;unusual new value;bci_de;Business confidence index, Germany;OECD;gdp;2021-03: change +0.00508, robust z +3.3;2;2021-03;102.1667;sa;;101.6501;test 2021-2025;2021-04-20
+2021-04-20;unusual new value;bci_uk;Business confidence index, United Kingdom;OECD;merch_vol;2021-03: change +0.0182, robust z +6.1;2;2021-03;101.4277;sa;;99.61652;test 2021-2025;2021-04-20
+2021-04-20;unusual new value;rti_val_us;Retail trade index, value, United States;OECD;merch_vol;2021-03: change +0.0944, robust z +14.0;2;2021-03;556935;sa;;508904;test 2021-2025;2021-04-20
+2021-04-20;unusual new value;rti_vol_de;Retail trade index, volume, Germany;OECD;serv;2021-02: change +0.0443, robust z +3.4;2;2021-02;109.8214;sa;;105.163;test 2021-2025;2021-04-20
+2022-03-22;unusual new value;x_fr;Merchandise exports, France;OECD;serv;2022-01: change +0.115, robust z +3.9;2;2022-01;55.38413;sa;;49.68549;test 2021-2025;2022-03-22
+2023-02-28;repeated value;export_orders_it;Manufacturing export order books, Italy;OECD;merch_vol;2023-02: same value as the previous month (-12);2;2023-02;-12;raw;;;test 2021-2025;2023-02-28
+2023-02-28;unusual new value;x_vol_jp;Export volumes, Japan;CPB;merch_val;2022-12: change -0.0598, robust z -2.4;2;2022-12;98.94183337;sa;;105.2302714;test 2021-2025;2023-02-28
+2024-06-18;unusual new value;ipi_mx;Industrial production index, Mexico;OECD;serv;2024-04: change -0.019, robust z -2.3;2;2024-04;110.3108;sa;;112.4456;test 2021-2025;2024-06-18
+2024-06-18;unusual new value;manuf_orders_de;Manufacturing order books, Germany;OECD;serv+gdp;2024-04: change -6.3, robust z -2.1;2;2024-04;-32.9;sa;;-26.6;test 2021-2025;2024-06-18
+2024-06-18;unusual new value;x_servs_ez;Exports of services, Euro Area (EZ19);ECB;not_in_published_nowcasts;2024-04: change +0.0783, robust z +3.8;2;2024-04;132206.0597;sa;;122604.0215;test 2021-2025;2024-06-18
+2024-12-10;large revision;x_servs_us;Exports of services, United States;FRED;serv;1 of 393 past values revised, largest 2024-09: +0.0231 (3 typical changes);1;2024-09;94044;sa;;;test 2021-2025;2024-12-10

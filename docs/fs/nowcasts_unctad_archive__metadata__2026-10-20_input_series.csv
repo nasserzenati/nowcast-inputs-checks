@@ -1,0 +1,66 @@
+grouping;series;frequency;source;volumes;values;services;gdp
+Economic sentiment;Business confidence index, China;Monthly;OECD;1;0;0;0
+Economic sentiment;Business confidence index, Germany;Monthly;OECD;0;0;0;1
+Economic sentiment;Business confidence index, United Kingdom;Monthly;OECD;1;0;0;0
+Economic sentiment;Consumer confidence index, China;Monthly;OECD;1;0;0;0
+Economic sentiment;Consumer confidence index, South Korea;Monthly;OECD;0;0;0;1
+Economic sentiment;Service confidence indicator, France;Monthly;OECD;0;0;1;0
+Export volumes;Export volume of goods and services incl. forecasts, Germany;Quarterly;OECD;0;0;0;1
+Export volumes;Export volume of goods and services incl. forecasts, Japan;Quarterly;OECD;0;1;0;0
+Export volumes;Export volumes, Africa and Middle East;Monthly;CPB;0;0;1;0
+Export volumes;Export volumes, Eastern Europe and CIS;Monthly;CPB;0;1;0;0
+Export volumes;Export volumes, emerging Asia;Monthly;CPB;1;1;0;0
+Export volumes;Export volumes, Japan;Monthly;CPB;0;1;0;0
+Export volumes;Export volumes, World;Monthly;CPB;1;1;0;0
+GDP;GDP volume incl. forecasts, United Kingdom;Quarterly;OECD;0;0;0;1
+Industrial production;Industrial production index, Brazil;Monthly;IBGE;0;1;0;0
+Industrial production;Industrial production index, Germany;Monthly;OECD;1;0;0;0
+Industrial production;Industrial production index, Italy;Monthly;OECD;1;1;0;0
+Industrial production;Industrial production index, Japan;Monthly;OECD;0;0;0;1
+Industrial production;Industrial production index, Mexico;Monthly;OECD;0;0;1;0
+Industrial production;Industrial production index, South Korea;Monthly;OECD;0;1;0;0
+Manufacturing;Manufacturers' new orders, United States;Monthly;FRED;0;1;0;0
+Manufacturing;Manufacturers' shipments, United States;Monthly;FRED;1;1;0;1
+Manufacturing;Manufacturing business activity confidence indicator, Germany;Monthly;OECD;0;1;0;1
+Manufacturing;Manufacturing business activity confidence indicator, Poland;Monthly;OECD;0;0;1;0
+Manufacturing;Manufacturing employment future tendency, Germany;Monthly;OECD;0;0;1;0
+Manufacturing;Manufacturing employment future tendency, Italy;Monthly;OECD;1;1;0;0
+Manufacturing;Manufacturing employment future tendency, Netherlands;Monthly;OECD;1;0;0;0
+Manufacturing;Manufacturing export order books, France;Monthly;OECD;1;0;0;0
+Manufacturing;Manufacturing export order books, Germany;Monthly;OECD;0;0;1;1
+Manufacturing;Manufacturing export order books, Italy;Monthly;OECD;1;0;0;0
+Manufacturing;Manufacturing export order books, Netherlands;Monthly;OECD;0;1;1;0
+Manufacturing;Manufacturing order books, Germany;Monthly;OECD;0;0;1;1
+Manufacturing;Manufacturing order books, Netherlands;Monthly;OECD;0;0;1;1
+Manufacturing;Manufacturing order books, United States;Monthly;OECD;0;0;1;0
+Merchandise exports;Merchandise exports, Canada;Monthly;OECD;0;1;0;1
+Merchandise exports;Merchandise exports, France;Monthly;OECD;0;0;1;0
+Merchandise exports;Merchandise exports, Germany;Monthly;OECD;0;0;0;1
+Merchandise exports;Merchandise exports, India;Monthly;OECD;1;1;0;0
+Merchandise exports;Merchandise exports, Japan;Monthly;OECD;0;1;0;0
+Merchandise exports;Merchandise exports, Netherlands;Monthly;OECD;0;1;0;0
+Merchandise exports;Merchandise exports, OECD;Monthly;OECD;1;1;0;0
+Merchandise exports;Merchandise exports, Singapore;Monthly;Singapore DOS;0;1;0;0
+Merchandise exports;Merchandise exports, South Korea;Monthly;OECD;0;1;0;0
+Merchandise exports;Merchandise exports, United Kingdom;Monthly;OECD;0;1;1;0
+Merchandise exports;Merchandise exports, United States;Monthly;OECD;0;1;0;0
+Merchandise exports;Merchandise exports, World;Quarterly;WTO;1;0;0;0
+Merchandise exports;Unit value of exports, World;Monthly;CPB;1;1;0;1
+Port traffic;Container throughput, Hong Kong port;Monthly;Port of Hong Kong;0;0;1;0
+Port traffic;Total air freight, Hong Kong airport;Monthly;Hong Kong International Airport;0;1;0;0
+Retail trade;Retail trade index, value, Canada;Monthly;OECD;1;0;0;0
+Retail trade;Retail trade index, value, France;Monthly;OECD;0;0;0;1
+Retail trade;Retail trade index, value, Italy;Monthly;OECD;0;1;0;1
+Retail trade;Retail trade index, value, Spain;Monthly;OECD;1;0;0;0
+Retail trade;Retail trade index, value, United States;Monthly;OECD;1;0;0;0
+Retail trade;Retail trade index, volume, Brazil;Monthly;OECD;0;0;0;1
+Retail trade;Retail trade index, volume, Canada;Monthly;OECD;0;0;0;1
+Retail trade;Retail trade index, volume, Germany;Monthly;OECD;0;0;1;0
+Retail trade;Retail trade index, volume, Japan;Monthly;OECD;0;0;1;0
+Retail trade;Retail trade index, volume, United Kingdom;Monthly;OECD;0;0;0;1
+Services production;Services production index, Brazil;Monthly;IBGE;0;0;1;0
+Services production;Services production index, United Kingdom;Monthly;ONS;1;0;0;0
+Services trade;Exports of services, Euro Area (EZ19);Monthly;ECB;0;0;0;1
+Services trade;Exports of services, France;Monthly;Eurostat;0;1;0;0
+Services trade;Exports of services, United States;Monthly;FRED;0;0;1;0
+Services trade;International tourist arrivals, Thailand;Monthly;Eikon;0;0;1;0

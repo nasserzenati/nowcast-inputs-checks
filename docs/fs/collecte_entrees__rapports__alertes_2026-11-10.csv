@@ -1,0 +1,14 @@
+id;series;period;check;detail;weight_pct
+industrial_production_index_south_korea;Industrial production index, South Korea;2026-09;unusual change;change 9.89 %, +4.2 robust SD;3.1348
+retail_trade_index_volume_japan;Retail trade index, volume, Japan;;silent in the nowcasts;no contribution in serv for 10 weeks (last: 01.09.2026);0.9562
+retail_trade_index_volume_united_kingdom;Retail trade index, volume, United Kingdom;;silent in the nowcasts;no contribution in serv for 22 weeks (last: none since 09.06.2026 (start of the archived files));0.1588
+retail_trade_index_value_canada;Retail trade index, value, Canada;;silent in the nowcasts;no contribution in merch_vol for 22 weeks (last: none since 09.06.2026 (start of the archived files));0.0
+retail_trade_index_value_spain;Retail trade index, value, Spain;;silent in the nowcasts;no contribution in merch_vol for 22 weeks (last: none since 09.06.2026 (start of the archived files));0.0
+retail_trade_index_value_united_states;Retail trade index, value, United States;;silent in the nowcasts;no contribution in merch_vol for 22 weeks (last: none since 09.06.2026 (start of the archived files));0.0
+retail_trade_index_value_italy;Retail trade index, value, Italy;;silent in the nowcasts;no contribution in merch_val for 22 weeks (last: none since 09.06.2026 (start of the archived files));0.0
+international_tourist_arrivals_thailand;International tourist arrivals, Thailand;;silent in the nowcasts;no contribution in serv for 22 weeks (last: none since 09.06.2026 (start of the archived files));0.0
+merchandise_exports_south_korea;Merchandise exports, South Korea;2026-10;expected but not collected;announced for 2026-11-01;6.7281
+merchandise_exports_france;Merchandise exports, France;2026-09;expected but not collected;announced for 2026-11-06;4.1239
+industrial_production_index_germany;Industrial production index, Germany;2026-09;expected but not collected;announced for 2026-11-06;1.2868
+retail_trade_index_volume_japan;Retail trade index, volume, Japan;2026-07;behind usual lag;latest collected 2026-06, 2026-07 expected with a 3-month lag;0.9562
+business_confidence_index_united_kingdom;Business confidence index, United Kingdom;2026-09;large revision;1.6 x a typical monthly/quarterly change;0.6334

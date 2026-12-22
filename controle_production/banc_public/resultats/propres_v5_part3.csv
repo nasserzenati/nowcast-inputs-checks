@@ -1,0 +1,15 @@
+date;check;series;name;source;models;detail;severity;month;value;base;part;ref;weight;period;week
+2020-07-21;unusual new value;ipi_jp;Industrial production index, Japan;OECD;gdp;2020-05: change -0.094, robust z -7.5;2;2020-05;78.68498;sa;;86.85297;30.7;stress 2020;2020-07-21
+2020-07-21;unusual new value;manuf_orders_nl;Manufacturing order books, Netherlands;OECD;serv+gdp;2020-05: change -10.7, robust z -5.7;2;2020-05;-35.2;sa;;-24.5;1.9;stress 2020;2020-07-21
+2020-07-21;unusual new value;rti_val_ca;Retail trade index, value, Canada;OECD;merch_vol;2020-05: change +0.222, robust z +33.3;2;2020-05;45898194;sa;;37562059;0.0;stress 2020;2020-07-21
+2020-07-21;unusual new value;rti_val_us;Retail trade index, value, United States;OECD;merch_vol;2020-06: change +0.064, robust z +9.6;2;2020-06;476881;sa;;448201;0.0;stress 2020;2020-07-21
+2020-07-21;unusual new value;rti_vol_de;Retail trade index, volume, Germany;OECD;serv;2020-05: change +0.115, robust z +10.3;2;2020-05;118.2065;sa;;105.9783;10.4;stress 2020;2020-07-21
+2020-07-21;unusual new value;rti_vol_jp;Retail trade index, volume, Japan;OECD;serv;2020-03: change -0.0532, robust z -5.4;2;2020-03;95.55659;sa;;100.9304;0.5;stress 2020;2020-07-21
+2020-07-21;unusual new value;x_servs_fr;Exports of services, France;Eurostat;merch_val;2020-05: change over 12 months -0.284, robust z -6.2;2;2020-05;14957;raw;;15336;1.4;stress 2020;2020-07-21
+2021-04-20;unusual new value;bci_uk;Business confidence index, United Kingdom;OECD;merch_vol;2021-03: change +0.0182, robust z +6.1;2;2021-03;101.4277;sa;;99.61652;4.1;test 2021-2025;2021-04-20
+2021-04-20;unusual new value;rti_val_us;Retail trade index, value, United States;OECD;merch_vol;2021-03: change +0.0944, robust z +14.0;2;2021-03;556935;sa;;508904;0.0;test 2021-2025;2021-04-20
+2023-02-28;repeated value;export_orders_it;Manufacturing export order books, Italy;OECD;merch_vol;2023-02: same value as the previous month (-12);2;2023-02;-12;raw;;;0.7;test 2021-2025;2023-02-28
+2024-12-10;large revision;x_servs_us;Exports of services, United States;FRED;serv;1 of 393 past values revised, largest 2024-09: +0.0231 (3 typical changes);1;2024-09;94044;sa;;;3.2;test 2021-2025;2024-12-10
+2025-11-04;release later than usual;manuf_orders_us_2;Manufacturers' new orders, United States;FRED;merch_val;"2025-08 not in the database: it usually arrives 37 days after the end of the period (expected by 28.10.2025); 28 days later than usual";1;2025-08;;;;;0.9;test 2021-2025;2025-11-04
+2025-11-04;release later than usual;manuf_shipments_us;Manufacturers' shipments, United States;FRED;merch_vol+merch_val+gdp;"2025-08 not in the database: it usually arrives 37 days after the end of the period (expected by 28.10.2025); 28 days later than usual";1;2025-08;;;;;2.8;test 2021-2025;2025-11-04
+2025-11-04;release later than usual;x_servs_us;Exports of services, United States;FRED;serv;"2025-08 not in the database: it usually arrives 40 days after the end of the period (expected by 30.10.2025); 25 days later than usual";1;2025-08;;;;;3.2;test 2021-2025;2025-11-04

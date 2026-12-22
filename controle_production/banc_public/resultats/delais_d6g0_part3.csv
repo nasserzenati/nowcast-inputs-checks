@@ -1,0 +1,3 @@
+period;start;series;frequency;due;found;first_alert;weeks_after_due;releases_missed;checks
+calibration 2010-2019;2018-07-03;x_vol_world;m;2018-07-26;True;2018-08-21;3.7142857142857144;0.8548413611704752;release later than usual
+calibration 2010-2019;2018-04-10;x_world;q;2018-04-15;True;2018-05-15;4.285714285714286;0.3287851389117212;release later than usual

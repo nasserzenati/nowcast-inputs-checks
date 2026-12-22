@@ -1,0 +1,11 @@
+code;id;periode;type;vue_par_la_collecte;publiee_selon_alfred;ecart_jours;fiabilite_collecte
+AMTMVS;manufacturers_shipments_united_states;2026-08;révisée;2026-11-04;2026-11-03;1.0;fiable (±1 jour)
+AMTMVS;manufacturers_shipments_united_states;2026-09;nouvelle;2026-11-04;2026-11-03;1.0;fiable (±1 jour)
+AMTMVS;manufacturers_shipments_united_states;(toutes);valeurs en vigueur;417 périodes communes;0 différentes;;
+AMXDNO;manufacturers_new_orders_united_states;2026-08;révisée;2026-11-04;2026-11-03;1.0;fiable (±1 jour)
+AMXDNO;manufacturers_new_orders_united_states;2026-09;nouvelle;2026-11-04;2026-11-03;1.0;fiable (±1 jour)
+AMXDNO;manufacturers_new_orders_united_states;(toutes);valeurs en vigueur;416 périodes communes;0 différentes;;
+BOPSEXP;exports_of_services_united_states;2026-08;révisée;2026-11-05;2026-11-04;1.0;fiable (±1 jour)
+BOPSEXP;exports_of_services_united_states;2026-09;nouvelle;2026-11-05;2026-11-04;1.0;fiable (±1 jour)
+BOPSEXP;exports_of_services_united_states;(toutes);valeurs en vigueur;417 périodes communes;0 différentes;;
+RSXFS;retail_trade_index_value_united_states;(toutes);valeurs en vigueur;417 périodes communes;0 différentes;;

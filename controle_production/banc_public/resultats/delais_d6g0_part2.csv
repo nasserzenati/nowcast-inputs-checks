@@ -1,0 +1,2 @@
+period;start;series;frequency;due;found;first_alert;weeks_after_due;releases_missed;checks
+calibration 2010-2019;2015-04-28;x_ca;m;2015-05-11;True;2015-06-09;4.142857142857143;0.9534769028439916;release later than usual

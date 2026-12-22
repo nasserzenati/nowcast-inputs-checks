@@ -1,0 +1,200 @@
+period;week;error;series;month;expected;found;found_any;checks;z;rank_impact;rank_z;adjusted;rule_applies
+calibration 2010-2019;2010-10-26;unit_x1000;x_vol_cis;2010-08;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2010-10-26;comma_x10;x_vol_world;2010-08;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2010-10-26;comma_div10;x_jp;2010-09;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2010-10-26;sign;x_kr;2010-09;unusual new value;True;True;impossible value, unusual new value;42.4;1.0;1.0;True;True
+calibration 2010-2019;2010-10-26;zero;x_vol_jp;2010-08;unusual new value;True;True;impossible value, unusual new value;49.0;1.0;1.0;True;True
+calibration 2010-2019;2010-10-26;spike_k3;x_oecd;2010-08;unusual new value;False;False;;;1.0;1.0;True;True
+calibration 2010-2019;2010-10-26;spike_k5;x_uv_world;2010-08;unusual new value;False;False;;;1.0;1.0;True;True
+calibration 2010-2019;2010-10-26;spike_k7;x_vol_afr;2010-08;unusual new value;True;True;unusual new value;6.1;1.0;1.0;True;True
+calibration 2010-2019;2010-10-26;repeat;x_vol_ema;2010-08;repeated value;True;True;repeated value;;1.0;1.0;True;True
+calibration 2010-2019;2010-10-26;stale_3m;serv_conf_fr;2010-09;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2010-10-26;missing;ipi_de;2010-08;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2010-10-26;revision_old_k10;rti_val_fr;2010-08;large revision;True;True;large revision;;;;True;True
+calibration 2010-2019;2010-10-26;revision_recent_k5;x_vol_world;2010-08;large revision;True;True;large revision;;5.0;6.0;True;True
+calibration 2010-2019;2010-10-26;rescaled_x1_5;x_uv_world;2010-08;history rescaled;True;True;history rescaled;;5.0;6.0;True;True
+calibration 2010-2019;2010-10-26;drift_6m;manuf_ba_conf_de;2010-09;(none yet: IN-22);False;False;;;;;True;True
+calibration 2010-2019;2012-06-12;unit_x1000;air_freight_hkg;2012-05;possible scale error;True;True;possible scale error;;1.0;1.0;False;True
+calibration 2010-2019;2012-06-12;comma_x10;ipi_de;2012-04;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2012-06-12;comma_div10;is_uk;2012-04;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2012-06-12;sign;x_servs_us;2012-04;unusual new value;True;True;impossible value, unusual new value;160.2;1.0;1.0;True;True
+calibration 2010-2019;2012-06-12;stale_3m;x_vol_ema;2012-03;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2012-06-12;missing;x_vol_jp;2012-03;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2012-06-12;revision_old_k10;bci_uk;2012-04;large revision;True;True;large revision;;;;True;True
+calibration 2010-2019;2012-06-12;revision_recent_k5;export_orders_de;2012-05;large revision;True;True;large revision;;;;True;True
+calibration 2010-2019;2012-06-12;rescaled_x1_5;x_uv_world;2012-03;history rescaled;True;True;history rescaled;;;;True;True
+calibration 2010-2019;2012-06-12;drift_6m;air_freight_hkg;2012-05;(none yet: IN-22);False;True;unusual new value;5.6;2.0;1.0;False;True
+calibration 2010-2019;2013-10-22;unit_x1000;x_fr;2013-08;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2013-10-22;comma_x10;x_sg;2013-09;possible scale error;True;True;possible scale error;;1.0;1.0;False;True
+calibration 2010-2019;2013-10-22;comma_div10;x_kr;2013-09;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2013-10-22;sign;rti_vol_jp;2013-06;unusual new value;True;True;impossible value, unusual new value;216.6;1.0;1.0;True;True
+calibration 2010-2019;2013-10-22;zero;x_jp;2013-09;unusual new value;True;True;impossible value, unusual new value;32.9;1.0;1.0;True;True
+calibration 2010-2019;2013-10-22;spike_k3;x_de;2013-08;unusual new value;False;False;;;1.0;1.0;True;True
+calibration 2010-2019;2013-10-22;spike_k5;x_nl;2013-08;unusual new value;True;True;unusual new value;5.2;1.0;1.0;True;True
+calibration 2010-2019;2013-10-22;spike_k7;x_servs_fr;2013-08;unusual new value;True;True;unusual new value;7.2;1.0;1.0;False;True
+calibration 2010-2019;2013-10-22;stale_3m;serv_conf_fr;2013-09;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2013-10-22;missing;export_orders_nl;2013-09;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2013-10-22;revision_old_k10;bci_cn;2013-08;large revision;True;True;large revision;;;;True;True
+calibration 2010-2019;2013-10-22;revision_recent_k5;manuf_ba_conf_pl;2013-09;large revision;True;True;large revision;;;;True;True
+calibration 2010-2019;2013-10-22;rescaled_x1_5;rti_val_es;2013-08;history rescaled;True;True;history rescaled;;;;True;True
+calibration 2010-2019;2013-10-22;drift_6m;ipi_de;2013-08;(none yet: IN-22);False;False;;;;;True;True
+calibration 2010-2019;2014-06-24;unit_x1000;x_kr;2014-05;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2014-06-24;comma_x10;x_servs_fr;2014-04;possible scale error;True;True;possible scale error;;1.0;1.0;False;True
+calibration 2010-2019;2014-06-24;comma_div10;x_jp;2014-05;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2014-06-24;stale_3m;x_jp;2014-05;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2014-06-24;missing;rti_val_us;2014-05;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2014-06-24;revision_old_k10;rti_val_es;2014-04;large revision;True;True;large revision;;;;True;True
+calibration 2010-2019;2014-06-24;revision_recent_k5;x_in;2014-04;large revision;True;True;large revision;;;;True;True
+calibration 2010-2019;2014-06-24;rescaled_x1_5;x_fr;2014-04;history rescaled;True;True;history rescaled;;;;True;True
+calibration 2010-2019;2014-06-24;drift_6m;x_vol_jp;2014-03;(none yet: IN-22);False;False;;;;;True;True
+calibration 2010-2019;2017-01-10;unit_x1000;rti_val_fr;2016-11;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2017-01-10;comma_x10;ipi_br;2016-11;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2017-01-10;comma_div10;manuf_orders_us_2;2016-11;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2017-01-10;sign;x_servs_us;2016-11;unusual new value;True;True;impossible value, unusual new value;208.3;1.0;1.0;True;True
+calibration 2010-2019;2017-01-10;zero;rti_val_it;2016-11;unusual new value;True;True;impossible value, unusual new value;158.4;1.0;1.0;True;True
+calibration 2010-2019;2017-01-10;spike_k3;manuf_shipments_us;2016-11;unusual new value;False;False;;;1.0;1.0;True;True
+calibration 2010-2019;2017-01-10;stale_3m;manuf_emp_fut_it;2016-12;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2017-01-10;missing;rti_vol_de;2016-10;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2017-01-10;revision_old_k10;export_orders_it;2016-12;large revision;True;True;large revision;;;;True;True
+calibration 2010-2019;2017-01-10;revision_recent_k5;rti_val_es;2016-11;large revision;True;True;large revision;;;;True;True
+calibration 2010-2019;2017-01-10;rescaled_x1_5;x_oecd;2016-10;history rescaled;True;True;history rescaled;;;;True;True
+calibration 2010-2019;2017-01-10;drift_6m;manuf_orders_de;2016-10;(none yet: IN-22);False;False;;;;;True;True
+calibration 2010-2019;2018-03-20;unit_x1000;x_jp;2018-02;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2018-03-20;comma_x10;x_de;2018-01;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2018-03-20;comma_div10;rti_vol_de;2018-01;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2018-03-20;sign;bci_de;2018-02;unusual new value;True;True;impossible value, unusual new value;1293.4;1.0;1.0;True;True
+calibration 2010-2019;2018-03-20;zero;ipi_jp;2018-01;unusual new value;True;True;impossible value, unusual new value;63.7;1.0;1.0;True;True
+calibration 2010-2019;2018-03-20;spike_k3;x_kr;2018-02;unusual new value;False;False;;;1.0;2.0;True;True
+calibration 2010-2019;2018-03-20;spike_k5;cci_kr;2018-02;unusual new value;True;True;unusual new value;5.6;3.0;1.0;True;True
+calibration 2010-2019;2018-03-20;spike_k7;x_servs_ez;2018-01;unusual new value;True;True;unusual new value;10.9;3.0;1.0;True;True
+calibration 2010-2019;2018-03-20;repeat;x_fr;2018-01;repeated value;True;True;repeated value;;10.0;13.0;True;True
+calibration 2010-2019;2018-03-20;stale_3m;rti_val_it;2018-01;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2018-03-20;missing;x_vol_afr;2017-12;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2018-03-20;revision_old_k10;x_nl;2018-01;large revision;True;True;large revision;;8.0;7.0;True;True
+calibration 2010-2019;2018-03-20;revision_recent_k5;bci_de;2018-02;large revision;True;True;large revision;;13.0;8.0;True;True
+calibration 2010-2019;2018-03-20;rescaled_x1_5;x_jp;2018-02;history rescaled;True;True;history rescaled;;11.0;8.0;True;True
+calibration 2010-2019;2018-03-20;drift_6m;is_br;2018-01;(none yet: IN-22);False;False;;;;;True;True
+calibration 2010-2019;2019-10-08;unit_x1000;rti_val_fr;2019-08;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2019-10-08;comma_x10;x_servs_us;2019-08;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2019-10-08;comma_div10;rti_val_it;2019-08;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+calibration 2010-2019;2019-10-08;sign;rti_val_es;2019-08;unusual new value;True;True;impossible value, unusual new value;282.7;1.0;1.0;True;True
+calibration 2010-2019;2019-10-08;zero;manuf_shipments_us;2019-08;unusual new value;True;True;impossible value, unusual new value;115.9;1.0;1.0;True;True
+calibration 2010-2019;2019-10-08;spike_k3;ipi_br;2019-08;unusual new value;False;False;;;1.0;1.0;True;True
+calibration 2010-2019;2019-10-08;spike_k5;ipi_kr;2019-08;unusual new value;False;False;;;1.0;1.0;True;True
+calibration 2010-2019;2019-10-08;spike_k7;manuf_orders_us_2;2019-08;unusual new value;True;True;unusual new value;7.4;1.0;1.0;True;True
+calibration 2010-2019;2019-10-08;stale_3m;bci_de;2019-08;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2019-10-08;missing;x_kr;2019-08;late data;True;True;late data;;;;True;True
+calibration 2010-2019;2019-10-08;revision_old_k10;x_vol_ema;2019-07;large revision;True;True;large revision;;;;True;True
+calibration 2010-2019;2019-10-08;revision_recent_k5;x_world;2019-03;large revision;False;False;;;;;False;True
+calibration 2010-2019;2019-10-08;rescaled_x1_5;ipi_de;2019-07;history rescaled;True;True;history rescaled;;;;True;True
+calibration 2010-2019;2019-10-08;drift_6m;rti_vol_ca;2019-07;(none yet: IN-22);False;False;;;;;True;True
+stress 2020;2020-05-26;unit_x1000;x_servs_fr;2020-03;possible scale error;True;True;possible scale error;;2.0;1.0;False;True
+stress 2020;2020-05-26;comma_x10;x_vol_cis;2020-03;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+stress 2020;2020-05-26;comma_div10;x_jp;2020-04;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+stress 2020;2020-05-26;sign;x_vol_ema;2020-03;unusual new value;True;True;impossible value, unusual new value;59.4;1.0;1.0;True;True
+stress 2020;2020-05-26;zero;x_oecd;2020-03;unusual new value;True;True;impossible value, unusual new value;66.8;1.0;1.0;True;True
+stress 2020;2020-05-26;spike_k3;x_vol_world;2020-03;unusual new value;True;True;unusual new value;6.0;1.0;2.0;True;True
+stress 2020;2020-05-26;spike_k5;x_vol_jp;2020-03;unusual new value;False;False;;;2.0;2.0;True;True
+stress 2020;2020-05-26;spike_k7;x_kr;2020-04;unusual new value;False;False;;;2.0;2.0;True;True
+stress 2020;2020-05-26;repeat;x_uv_world;2020-03;repeated value;True;True;repeated value;;3.0;3.0;True;True
+stress 2020;2020-05-26;stale_3m;ipi_de;2020-03;late data;True;True;late data;;;;True;True
+stress 2020;2020-05-26;missing;ipi_mx;2020-03;late data;True;True;late data;;;;True;True
+stress 2020;2020-05-26;revision_old_k10;x_us;2020-03;large revision;True;True;large revision;;;;True;True
+stress 2020;2020-05-26;revision_recent_k5;x_vol_jp;2020-03;large revision;True;True;large revision;;10.0;9.0;True;True
+stress 2020;2020-05-26;rescaled_x1_5;x_vol_afr;2020-03;history rescaled;True;True;history rescaled;;6.0;10.0;True;True
+stress 2020;2020-05-26;drift_6m;manuf_orders_us_2;2020-03;(none yet: IN-22);False;False;;;;;True;True
+test 2021-2025;2021-01-12;unit_x1000;x_servs_us;2020-11;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2021-01-12;comma_x10;is_br;2020-11;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2021-01-12;comma_div10;air_freight_hkg;2020-12;possible scale error;True;True;possible scale error;;1.0;1.0;False;True
+test 2021-2025;2021-01-12;sign;is_uk;2020-11;unusual new value;True;True;impossible value, unusual new value;530.5;1.0;1.0;True;True
+test 2021-2025;2021-01-12;zero;manuf_shipments_us;2020-11;unusual new value;True;True;impossible value, unusual new value;137.1;1.0;1.0;True;True
+test 2021-2025;2021-01-12;spike_k3;manuf_orders_us_2;2020-11;unusual new value;False;False;;;1.0;1.0;True;True
+test 2021-2025;2021-01-12;spike_k5;ipi_de;2020-11;unusual new value;True;True;unusual new value;6.0;1.0;1.0;True;True
+test 2021-2025;2021-01-12;stale_3m;cci_cn;2020-09;late data;True;True;late data;;;;True;True
+test 2021-2025;2021-01-12;missing;x_sg;2020-11;late data;True;True;late data;;;;False;True
+test 2021-2025;2021-01-12;revision_old_k10;manuf_emp_fut_de;2020-12;large revision;True;True;large revision;;;;True;True
+test 2021-2025;2021-01-12;revision_recent_k5;rti_vol_ca;2020-10;large revision;True;True;large revision;;;;True;True
+test 2021-2025;2021-01-12;rescaled_x1_5;x_vol_ema;2020-10;history rescaled;True;True;history rescaled;;;;True;True
+test 2021-2025;2021-01-12;drift_6m;ipi_mx;2020-10;(none yet: IN-22);False;False;;;;;True;True
+test 2021-2025;2022-01-25;unit_x1000;rti_val_ca;2021-11;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2022-01-25;comma_x10;x_jp;2021-12;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2022-01-25;comma_div10;x_servs_fr;2021-11;possible scale error;True;True;possible scale error;;1.0;1.0;False;True
+test 2021-2025;2022-01-25;sign;x_kr;2021-12;unusual new value;True;True;impossible value, unusual new value;42.7;1.0;1.0;True;True
+test 2021-2025;2022-01-25;stale_3m;x_vol_jp;2021-10;late data;True;True;late data;;;;True;True
+test 2021-2025;2022-01-25;missing;container_hk;2021-12;late data;True;True;late data;;;;False;True
+test 2021-2025;2022-01-25;revision_old_k10;x_servs_fr;2021-11;large revision;True;True;large revision, unusual new value;5.8;1.0;1.0;False;True
+test 2021-2025;2022-01-25;revision_recent_k5;x_world;2021-09;large revision;False;False;;;;;False;True
+test 2021-2025;2022-01-25;rescaled_x1_5;bci_de;2021-12;history rescaled;True;True;history rescaled;;;;True;True
+test 2021-2025;2022-01-25;drift_6m;x_jp;2021-12;(none yet: IN-22);False;False;;;2.0;1.0;True;True
+test 2021-2025;2023-01-03;unit_x1000;rti_val_es;2022-11;possible scale error;True;True;possible scale error;;2.0;1.0;True;True
+test 2021-2025;2023-01-03;comma_x10;ipi_kr;2022-11;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2023-01-03;comma_div10;rti_vol_ca;2022-10;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2023-01-03;zero;manuf_ba_conf_de;2022-12;unusual new value;False;False;;;2.0;1.0;True;True
+test 2021-2025;2023-01-03;spike_k3;export_orders_fr;2022-12;unusual new value;False;False;;;1.0;1.0;True;True
+test 2021-2025;2023-01-03;spike_k5;export_orders_nl;2022-12;unusual new value;True;True;unusual new value;5.0;2.0;1.0;True;True
+test 2021-2025;2023-01-03;spike_k7;manuf_ba_conf_pl;2022-12;unusual new value;True;True;unusual new value;8.6;2.0;1.0;True;True
+test 2021-2025;2023-01-03;repeat;export_orders_de;2022-12;repeated value;True;True;repeated value;;2.0;4.0;True;True
+test 2021-2025;2023-01-03;stale_3m;bci_de;2022-11;late data;True;True;late data;;;;True;True
+test 2021-2025;2023-01-03;missing;rti_vol_de;2022-10;late data;True;True;late data;;;;True;True
+test 2021-2025;2023-01-03;revision_old_k10;rti_val_it;2022-10;large revision;True;True;large revision;;;;True;True
+test 2021-2025;2023-01-03;revision_recent_k5;manuf_emp_fut_de;2022-12;large revision;True;True;large revision;;11.0;9.0;True;True
+test 2021-2025;2023-01-03;rescaled_x1_5;rti_vol_jp;2022-08;history rescaled;True;True;history rescaled;;;;True;True
+test 2021-2025;2023-01-03;drift_6m;manuf_ba_conf_de;2022-12;(none yet: IN-22);False;False;;;5.0;1.0;True;True
+test 2021-2025;2023-11-21;unit_x1000;rti_val_us;2023-10;possible scale error;True;True;possible scale error;;6.0;1.0;True;True
+test 2021-2025;2023-11-21;comma_x10;container_hk;2023-10;possible scale error;True;True;possible scale error;;1.0;1.0;False;True
+test 2021-2025;2023-11-21;comma_div10;cci_kr;2023-10;possible scale error;True;True;possible scale error;;2.0;1.0;True;True
+test 2021-2025;2023-11-21;sign;bci_de;2023-10;unusual new value;True;True;impossible value, unusual new value;1138.0;1.0;1.0;True;True
+test 2021-2025;2023-11-21;zero;bci_uk;2023-10;unusual new value;True;True;impossible value, unusual new value;308.0;1.0;1.0;True;True
+test 2021-2025;2023-11-21;spike_k3;x_us;2023-09;unusual new value;False;False;;;2.0;1.0;True;True
+test 2021-2025;2023-11-21;spike_k5;rti_vol_jp;2023-07;unusual new value;True;True;unusual new value;5.9;5.0;1.0;True;True
+test 2021-2025;2023-11-21;spike_k7;ipi_jp;2023-09;unusual new value;True;True;unusual new value;6.9;1.0;1.0;True;True
+test 2021-2025;2023-11-21;repeat;x_servs_fr;2023-09;repeated value;True;True;repeated value;;9.0;5.0;False;True
+test 2021-2025;2023-11-21;stale_3m;rti_vol_ca;2023-08;late data;True;True;late data;;;;True;True
+test 2021-2025;2023-11-21;missing;manuf_orders_us;2023-09;late data;True;True;late data;;;;True;True
+test 2021-2025;2023-11-21;revision_old_k10;manuf_emp_fut_nl;2023-10;large revision;True;True;large revision;;;;True;True
+test 2021-2025;2023-11-21;revision_recent_k5;manuf_ba_conf_pl;2023-10;large revision;True;True;large revision;;;;True;True
+test 2021-2025;2023-11-21;rescaled_x1_5;x_oecd;2023-08;history rescaled;True;True;history rescaled;;;;True;True
+test 2021-2025;2023-11-21;drift_6m;serv_conf_fr;2023-10;(none yet: IN-22);False;False;;;;;True;True
+test 2021-2025;2024-06-04;unit_x1000;rti_val_it;2024-04;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2024-06-04;comma_x10;rti_val_es;2024-04;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2024-06-04;comma_div10;rti_val_fr;2024-04;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2024-06-04;sign;manuf_shipments_us;2024-04;unusual new value;True;True;impossible value, unusual new value;207.4;1.0;1.0;True;True
+test 2021-2025;2024-06-04;zero;ipi_kr;2024-04;unusual new value;True;True;impossible value, unusual new value;46.4;1.0;1.0;True;True
+test 2021-2025;2024-06-04;spike_k3;rti_vol_ca;2024-03;unusual new value;False;False;;;1.0;1.0;True;True
+test 2021-2025;2024-06-04;spike_k5;manuf_orders_us_2;2024-04;unusual new value;True;True;unusual new value;5.4;1.0;1.0;True;True
+test 2021-2025;2024-06-04;stale_3m;x_servs_us;2024-03;late data;True;True;late data;;;;True;True
+test 2021-2025;2024-06-04;missing;x_us;2024-03;late data;True;True;late data;;;;True;True
+test 2021-2025;2024-06-04;revision_old_k10;export_orders_it;2024-05;large revision;True;True;large revision;;;;True;True
+test 2021-2025;2024-06-04;revision_recent_k5;x_sg;2024-04;large revision;True;True;large revision;;;;False;True
+test 2021-2025;2024-06-04;rescaled_x1_5;x_fr;2024-03;history rescaled;True;True;history rescaled;;;;True;True
+test 2021-2025;2024-06-04;drift_6m;x_world;2023-12;(none yet: IN-22);False;False;;;;;False;True
+test 2021-2025;2024-11-19;unit_x1000;x_ca;2024-09;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2024-11-19;comma_x10;cci_cn;2024-08;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2024-11-19;comma_div10;ipi_jp;2024-09;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2024-11-19;sign;x_sg;2024-10;unusual new value;True;True;impossible value, unusual new value;15.3;1.0;1.0;False;True
+test 2021-2025;2024-11-19;zero;x_fr;2024-09;unusual new value;True;True;impossible value, unusual new value;31.6;1.0;1.0;True;True
+test 2021-2025;2024-11-19;spike_k3;rti_vol_de;2024-09;unusual new value;False;False;;;1.0;1.0;True;True
+test 2021-2025;2024-11-19;spike_k5;x_servs_ez;2024-09;unusual new value;True;True;unusual new value;7.1;2.0;1.0;True;True
+test 2021-2025;2024-11-19;spike_k7;manuf_orders_nl;2024-09;unusual new value;True;True;unusual new value;6.6;1.0;1.0;True;True
+test 2021-2025;2024-11-19;repeat;ipi_mx;2024-09;repeated value;True;True;repeated value;;13.0;12.0;True;True
+test 2021-2025;2024-11-19;stale_3m;rti_vol_jp;2024-07;late data;True;True;late data;;;;True;True
+test 2021-2025;2024-11-19;missing;x_kr;2024-09;late data;True;True;late data;;;;True;True
+test 2021-2025;2024-11-19;revision_old_k10;export_orders_nl;2024-10;large revision;True;True;large revision;;;;True;True
+test 2021-2025;2024-11-19;revision_recent_k5;x_ca;2024-09;large revision;True;True;large revision;;2.0;11.0;True;True
+test 2021-2025;2024-11-19;rescaled_x1_5;cci_kr;2024-10;history rescaled;True;True;history rescaled;;16.0;9.0;True;True
+test 2021-2025;2024-11-19;drift_6m;export_orders_fr;2024-10;(none yet: IN-22);False;False;;;;;True;True
+test 2021-2025;2025-05-06;unit_x1000;manuf_shipments_us;2025-03;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2025-05-06;comma_x10;ipi_kr;2025-03;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2025-05-06;comma_div10;manuf_orders_us_2;2025-03;possible scale error;True;True;possible scale error;;1.0;1.0;True;True
+test 2021-2025;2025-05-06;sign;rti_val_it;2025-03;unusual new value;True;True;impossible value, unusual new value;266.3;1.0;1.0;True;True
+test 2021-2025;2025-05-06;zero;rti_val_fr;2025-03;unusual new value;True;True;impossible value, unusual new value;94.6;1.0;1.0;True;True
+test 2021-2025;2025-05-06;spike_k3;rti_vol_ca;2025-02;unusual new value;False;False;;;1.0;1.0;True;True
+test 2021-2025;2025-05-06;spike_k5;x_servs_us;2025-03;unusual new value;False;False;;;1.0;1.0;True;True
+test 2021-2025;2025-05-06;spike_k7;ipi_br;2025-03;unusual new value;True;True;unusual new value;8.7;1.0;1.0;True;True
+test 2021-2025;2025-05-06;repeat;rti_val_es;2025-03;repeated value;False;False;;;1.0;1.0;True;False
+test 2021-2025;2025-05-06;stale_3m;x_servs_us;2025-03;late data;True;True;late data;;;;True;True
+test 2021-2025;2025-05-06;missing;is_br;2025-02;late data;True;True;late data;;;;True;True
+test 2021-2025;2025-05-06;revision_old_k10;x_vol_afr;2025-02;large revision;True;True;large revision;;;;True;True
+test 2021-2025;2025-05-06;revision_recent_k5;container_hk;2025-03;large revision;True;True;large revision;;;;False;True
+test 2021-2025;2025-05-06;rescaled_x1_5;manuf_orders_us_2;2025-03;history rescaled;True;True;history rescaled;;3.0;1.0;True;True
+test 2021-2025;2025-05-06;drift_6m;manuf_orders_nl;2025-02;(none yet: IN-22);False;False;;;;;True;True

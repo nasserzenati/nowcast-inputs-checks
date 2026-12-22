@@ -1,0 +1,16 @@
+period;start;series;frequency;due;found;first_alert;weeks_after_due;releases_missed;checks
+calibration 2010-2019;2017-10-17;manuf_emp_fut_it;m;2017-10-28;True;2017-11-28;4.428571428571429;1.0192339306263358;release later than usual
+calibration 2010-2019;2019-01-29;x_world;q;2019-04-15;True;2019-05-14;4.142857142857143;0.3178256342813305;release later than usual
+calibration 2010-2019;2016-08-16;export_orders_de;m;2016-08-28;True;2016-09-27;4.285714285714286;0.9863554167351636;release later than usual
+calibration 2010-2019;2015-04-28;x_ca;m;2015-05-11;True;2015-06-09;4.142857142857143;0.9534769028439916;release later than usual
+calibration 2010-2019;2018-07-03;x_vol_world;m;2018-07-26;True;2018-08-21;3.7142857142857135;0.8548413611704752;release later than usual
+calibration 2010-2019;2018-04-10;x_world;q;2018-04-15;True;2018-05-15;4.285714285714286;0.3287851389117212;release later than usual
+calibration 2010-2019;2013-01-08;rti_val_fr;m;2013-02-04;True;2013-03-05;4.142857142857143;0.9534769028439916;release later than usual
+calibration 2010-2019;2017-12-19;ipi_br;m;2018-01-05;True;2018-01-30;3.571428571428572;0.821962847279303;release later than usual
+calibration 2010-2019;2019-10-15;x_world;q;2020-01-15;False;;;;
+calibration 2010-2019;2010-08-31;export_orders_nl;m;2010-09-28;True;2010-10-26;4.0;0.9205983889528194;release later than usual
+calibration 2010-2019;2019-08-06;x_world;q;2019-10-15;True;2019-11-12;4.0;0.3068661296509398;release later than usual
+calibration 2010-2019;2017-07-18;export_orders_fr;m;2017-07-28;True;2017-08-29;4.571428571428571;1.0521124445175078;release later than usual
+calibration 2010-2019;2015-01-20;serv_conf_fr;m;2015-01-28;True;2015-02-24;3.857142857142857;0.8877198750616473;release later than usual
+calibration 2010-2019;2019-02-12;x_world;q;2019-04-15;True;2019-05-14;4.142857142857143;0.3178256342813305;release later than usual
+calibration 2010-2019;2012-12-25;rti_vol_ca;m;2013-01-01;True;2013-01-29;4.0;0.9205983889528194;release later than usual

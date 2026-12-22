@@ -1,0 +1,3 @@
+date;check;series;name;month;detail;severity;backup_source
+2026-12-14;backup source ahead;industrial_production_index_germany;Industrial production index, Germany;2026-10;"Eurostat sts_inpr_m already has 2026-10; the collection stops at 2026-09";1;Eurostat sts_inpr_m
+2026-12-14;backup source ahead;industrial_production_index_italy;Industrial production index, Italy;2026-10;"Eurostat sts_inpr_m already has 2026-10; the collection stops at 2026-09";1;Eurostat sts_inpr_m

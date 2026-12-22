@@ -1,0 +1,2 @@
+date;check;series;name;source;models;detail;severity;month;value;base;part;ref;weight;proposal;proposal_method;proposal_confidence;other_proposals;proposal_base;proposal_note;proposal_gap_typical_changes;source_value;corrected_copy;cascade;period;week
+2011-05-10;unusual new value;ipi_jp;Industrial production index, Japan;OECD;gdp;2011-03: change -0.165, robust z -12.0;2;2011-03;87.65794;sa;;104.9239;30.7;105.44479866479145;trend;rough estimate (for the nowcast, no better than leaving the value empty);;adjusted;;12.2;;;;calibration 2010-2019;2011-05-10

@@ -1,0 +1,14 @@
+# Never publish: keys, raw archives, generated files
+.cle_*
+*.key
+.env
+**/archive/
+**/logs/
+controle_production/etat/
+controle_production/rapports/
+controle_production/journal_revue.csv
+production_files/
+controle_production/sources/public/
+nowcasts_unctad_archive/raw/
+__pycache__/
+.DS_Store

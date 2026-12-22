@@ -1,0 +1,11 @@
+{
+ "id": "AMTMVS",
+ "title": "Manufacturers' Value of Shipments: Total Manufacturing",
+ "frequency": "Monthly",
+ "units": "Millions of Dollars",
+ "seasonal_adjustment": "Seasonally Adjusted",
+ "observation_start": "1992-01-01",
+ "observation_end": "2026-09-01",
+ "last_updated": "2026-11-03 09:37:01-06",
+ "notes": "Estimates of Shipments for the semiconductor industry are no longer shown separately, but are included in Computers and Electronic Products industry and in all other applicable aggregate totals."
+}

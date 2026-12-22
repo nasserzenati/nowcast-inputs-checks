@@ -1,0 +1,3 @@
+date_donnees;nowcast;trimestre;replique_pct;cnuced_publie_pct;parametres;rmse_entrainement_pp
+2026-11-03;merch_val;2026Q3;4.937456175684929;5.4993759840727;variables=25, muettes_ecartees=1, n_timesteps=12, n_models=10, episodes=100, remplissage=ARMA, graine=1, cible complétée avec la version actuelle pour 2026-Q1, 2026-Q2, désaisonnalisation X-13;0.7316488705588581
+2026-11-03;merch_val;2026Q4;2.7476299554109573;3.2010167837143;variables=25, muettes_ecartees=1, n_timesteps=12, n_models=10, episodes=100, remplissage=ARMA, graine=1, cible complétée avec la version actuelle pour 2026-Q1, 2026-Q2, désaisonnalisation X-13;0.7316488705588581

@@ -1,0 +1,29 @@
+date;check;series;name;source;models;detail;severity;month;value;base;part;ref;period;week
+2011-05-10;unusual new value;manuf_orders_us_2;Manufacturers' new orders, United States;FRED;merch_val;2011-03: change +0.0526, robust z +3.0;2;2011-03;448079;sa;;425675;calibration 2010-2019;2011-05-10
+2011-05-10;unusual new value;manuf_shipments_us;Manufacturers' shipments, United States;FRED;merch_vol+merch_val+gdp;2011-03: change +0.0326, robust z +2.2;2;2011-03;457499;sa;;443044;calibration 2010-2019;2011-05-10
+2015-03-24;unusual new value;x_jp;Merchandise exports, Japan;OECD;merch_val;2015-02: change -0.0684, robust z -2.2;2;2015-02;52.81213;sa;;56.69202;calibration 2010-2019;2015-03-24
+2020-03-17;unusual new value;bci_cn;Business confidence index, China;OECD;merch_vol;2020-01: change -0.0168, robust z -6.7;2;2020-01;96.05961;sa;;97.70558;stress 2020;2020-03-17
+2020-03-17;unusual new value;bci_uk;Business confidence index, United Kingdom;OECD;merch_vol;2020-02: change -0.00593, robust z -2.2;2;2020-02;98.19389;sa;;98.77994;stress 2020;2020-03-17
+2020-03-17;unusual new value;cci_kr;Consumer confidence index, South Korea;OECD;gdp;2020-02: change -0.0103, robust z -5.4;2;2020-02;98.92117;sa;;99.9474;stress 2020;2020-03-17
+2020-03-17;unusual new value;ipi_de;Industrial production index, Germany;OECD;merch_vol;2020-01: change +0.0326, robust z +2.2;2;2020-01;104.6;sa;;101.3;stress 2020;2020-03-17
+2020-03-17;unusual new value;is_br;Services production index, Brazil;IBGE;serv;2020-01: change -0.108, robust z -3.4;2;2020-01;81.25312;sa;;91.06145;stress 2020;2020-03-17
+2020-03-17;unusual new value;is_uk;Services production index, United Kingdom;ONS;merch_vol;2020-01: change -0.00526, robust z -2.3;2;2020-01;94.6;sa;;95.1;stress 2020;2020-03-17
+2020-03-17;unusual new value;rti_vol_jp;Retail trade index, volume, Japan;OECD;serv;2019-11: change +0.0573, robust z +5.8;2;2019-11;98.85336;sa;;93.49812;stress 2020;2020-03-17
+2020-09-08;unusual new value;ipi_br;Industrial production index, Brazil;IBGE;merch_val;2020-07: change +0.161, robust z +2.3;2;2020-07;106.0344;sa;;91.33918;stress 2020;2020-09-08
+2020-09-08;unusual new value;manuf_orders_us_2;Manufacturers' new orders, United States;FRED;merch_val;2020-07: change +0.0561, robust z +3.4;2;2020-07;450419;sa;;426502;stress 2020;2020-09-08
+2020-09-08;unusual new value;manuf_shipments_us;Manufacturers' shipments, United States;FRED;merch_vol+merch_val+gdp;2020-07: change +0.0464, robust z +6.1;2;2020-07;479530;sa;;458275;stress 2020;2020-09-08
+2020-09-08;unusual new value;rti_val_es;Retail trade index, value, Spain;OECD;merch_vol;2020-07: change +0.0171, robust z +2.4;2;2020-07;95;sa;;93.4;stress 2020;2020-09-08
+2020-09-08;unusual new value;rti_val_it;Retail trade index, value, Italy;OECD;merch_val;2020-07: change +0.0172, robust z +2.5;2;2020-07;94.4;sa;;92.8;stress 2020;2020-09-08
+2020-09-08;large revision;x_servs_us;Exports of services, United States;FRED;serv;6 of 342 past values revised, largest 2020-04: -0.0709 (13 typical changes);1;2020-04;51684.14826;sa;;;stress 2020;2020-09-08
+2021-11-02;unusual new value;manuf_emp_fut_nl;Manufacturing employment future tendency, Netherlands;OECD;merch_vol;2021-10: change +4.2, robust z +2.1;2;2021-10;21.4;sa;;17.2;test 2021-2025;2021-11-02
+2021-11-02;unusual new value;rti_vol_br;Retail trade index, volume, Brazil;OECD;gdp;2021-08: change -0.0466, robust z -4.2;2;2021-08;102.6452;sa;;107.6571;test 2021-2025;2021-11-02
+2022-05-17;unusual new value;bci_cn;Business confidence index, China;OECD;merch_vol;2022-03: change -0.0047, robust z -2.1;2;2022-03;98.06335;sa;;98.52621;test 2021-2025;2022-05-17
+2022-05-17;unusual new value;cci_cn;Consumer confidence index, China;OECD;merch_vol;2022-02: change -0.00937, robust z -4.1;2;2022-02;101.9719;sa;;102.9362;test 2021-2025;2022-05-17
+2022-05-17;unusual new value;ipi_de;Industrial production index, Germany;OECD;merch_vol;2022-03: change -0.0526, robust z -3.6;2;2022-03;95.4;sa;;100.7;test 2021-2025;2022-05-17
+2022-05-17;unusual new value;is_br;Services production index, Brazil;IBGE;serv;2022-03: change +0.115, robust z +2.7;2;2022-03;96.65159;sa;;86.69916;test 2021-2025;2022-05-17
+2022-05-17;unusual new value;x_ca;Merchandise exports, Canada;OECD;merch_val+gdp;2022-03: change +0.0601, robust z +2.3;2;2022-03;50.22875;sa;;47.38152;test 2021-2025;2022-05-17
+2022-05-17;unusual new value;x_us;Merchandise exports, United States;OECD;merch_val;2022-03: change +0.0513, robust z +2.6;2;2022-03;168.457;sa;;160.234;test 2021-2025;2022-05-17
+2022-05-17;large revision;manuf_orders_us_2;Manufacturers' new orders, United States;FRED;merch_val;2 of 362 past values revised, largest 2021-12: -0.0568 (3 typical changes);1;2021-12;494810;sa;;;test 2021-2025;2022-05-17
+2022-05-17;large revision;manuf_shipments_us;Manufacturers' shipments, United States;FRED;merch_vol+merch_val+gdp;21 of 363 past values revised, largest 2022-03: -0.0463 (5 typical changes);1;2022-03;530615;sa;;;test 2021-2025;2022-05-17
+2024-01-30;unusual new value;export_orders_nl;Manufacturing export order books, Netherlands;OECD;merch_val+serv;2024-01: change +4.4, robust z +3.5;2;2024-01;-7.8;sa;;-12.2;test 2021-2025;2024-01-30
+2024-01-30;unusual new value;rti_vol_uk;Retail trade index, volume, United Kingdom;OECD;gdp;2023-12: change -0.0396, robust z -3.5;2;2023-12;105.3489;sa;;109.6932;test 2021-2025;2024-01-30

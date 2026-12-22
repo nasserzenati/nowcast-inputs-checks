@@ -1,0 +1,20 @@
+"DateTime";"Nowcast";"Actual ";"Economic sentiment - Service confidence indicator, France";"Export volumes - Export volumes, Africa and Middle East";"Industrial production - Industrial production index, Mexico";"Manufacturing - Manufacturing business activity confidence indicator, Poland";"Manufacturing - Manufacturing employment future tendency, Germany";"Manufacturing - Manufacturing export order books, Germany";"Manufacturing - Manufacturing export order books, Netherlands";"Manufacturing - Manufacturing order books, Germany";"Manufacturing - Manufacturing order books, Netherlands";"Manufacturing - Manufacturing order books, United States";"Merchandise exports - Merchandise exports, France";"Merchandise exports - Merchandise exports, United Kingdom";"Port traffic - Container throughput, Hong Kong port";"Retail trade - Retail trade index, volume, Germany";"Retail trade - Retail trade index, volume, Japan";"Services production - Services production index, Brazil";"Services trade - Exports of services, United States";"Services trade - International tourist arrivals, Thailand";"Impact of revisions"
+"2026-09-08 00:00:00";1,7523553222418;;-0,0142134827911;;;-0,0114352500532;-0,0092754416983;-0,0174660293851;0,0030444498407;0,0180820701644;0,015803820861;0,0439717201516;;;;;;;-0,0738031114452;;0,0560074229725
+"2026-09-15 00:00:00";1,8895940855145;;;;;;;;;;;;;0,1177120953798;;;;0,0180376897333;;;0,0014889729755
+"2026-09-22 00:00:00";1,6736125573516;;;;;;;;;;;;-0,0411459594034;;-0,1775928772986;;;;;;0,0027573063562
+"2026-09-29 00:00:00";1,6689956188202;;;;-0,003657117486;;;;;;;;;;;;;;;;-0,0009598210454
+"2026-10-06 00:00:00";1,7024202272296;;0,0484097050503;;;-0,0191627637832;0,0000736791378;-0,0167299978784;0,0115858027129;0,0134997200803;0,0076885437011;0,0054694672144;;;;;;;;;-0,0174095490365
+"2026-10-13 00:00:00";1,6108812764287;;;;;;;;;;;;;;;;;;-0,076049938798;;-0,0154890120029
+"2026-10-20 00:00:00";1,6225773841143;;;;;;;;;;;;0,0419498508563;-0,0254154350841;0,0373199989554;;;-0,0474780419609;;;0,0053197349189
+"2026-10-27 00:00:00";1,6025561839342;;;;-0,0168262049556;;;;;;;;;;;;;;;;-0,0031949952245
+"2026-11-03 00:00:00";-1,0819098912179;;-0,0160257681273;-2,6141028851271;;-0,0017732856577;-0,0042846178985;-0,0554822559934;0,0057911565818;0,0085687701358;-0,0022818274374;;;;;;;;;;-0,0048753714509
+"2026-11-10 00:00:00";-0,8428926579654;;;;;;;;;;;-0,0261974520981;;;;0,2322143176571;;;0,0284176901914;;0,0045826665882
+"2026-11-17 00:00:00";-0,4888058174402;;;;0,0445156707428;;;;;;;;-0,0746436999179;0,3402339294553;-0,01213726282;;0,0042250569095;0,0262119836407;;;0,0256811559666
+"2026-11-24 00:00:00";-0,4888058174402;;;;;;;;;;;;;;;;;;;;
+"2026-12-01 00:00:00";-0,5139405839145;;-0,0524498522282;;;0,0161145726452;0,0047549830924;-0,0051584080211;-0,0011270152754;-0,0015507048374;-0,0038759662857;;;;;;;;;;0,0181576237082
+"2026-12-08 00:00:00";-0,6061038468033;;;;;;;;;;;-0,0222709000809;;;;-0,0651887734421;0,0348364119418;;;;-0,0395400013076
+#,"Nowcasts: trade in services"
+#,"All values expressed in percentage"
+#,"Source: UNCTADstat"
+#,"Detailed information can be found on UNCTADstat at https://unctadstat.unctad.org/EN/Nowcasts.html."
+#,"Last updated: Dec 8, 2026"
