@@ -28,6 +28,11 @@ Checks the latest weekly database against the previous one, for the series used 
      went back, values removed from the history, frequency mismatch with the catalogue, catalogue changed against
      etat/catalogue_reference.csv (accept a new catalogue with --accept-catalogue), duplicated catalogue code, download
      group partly updated (a series that updates with 90%+ of its group, when 2/3 of the group got a new month).
+     Processed data incomplete (22.12.2026): an input missing from the adjusted or the transformed database, or whose
+     latest month there differs from the raw one: the models would read old data for it.
+Targets (22.12.2026): the series the models forecast and that are not inputs (config: model list, column
+target_variable) are read too, with the checks on values, revisions and structure only: they are never late, silent or
+downloaded with the inputs, but a wrong one would enter the next training.
 Backup sources are NOT used here: they never replace the production inputs (see collecte_entrees/README.md).
 Sources (04.12.2026): the same checks and thresholds run on any source exported in the layout of the production
 pipeline, listed in config_controles.json ("sources"): the production pipeline (default) and the public collection
@@ -71,6 +76,13 @@ def lire(nc):
             if v.strip():
                 modeles.setdefault(v.strip(), []).append(str(r.target_variable).strip())
     return cat, modeles
+
+
+def lire_cibles(nc, series):
+    """Target variables of the models that are not inputs of any of them, in the order of the model list."""
+    par = pd.read_csv(os.path.join(nc, "update_unctad_nowcasts/parameters.csv"))
+    noms = [str(x).strip() for x in par.target_variable.dropna()]
+    return [v for v in dict.fromkeys(noms) if v and v not in set(series)]
 
 
 def bases(nc, suffixe):
@@ -202,9 +214,44 @@ def frequence_observee(x):
     return int((x.index > x.index.max() - pd.DateOffset(months=C["frequency_window_months"])).sum()) if len(x) else 0
 
 
-def structure(nc, cat, series, jour, veille, brut, cvs, jours, alerte, etat=ETAT, avec_tf=True):
+def donnees_traitees_incompletes(d_raw, autres, series, cat, avec_tf, alerte):
+    """An input missing from the adjusted or transformed database, or whose latest month there is not the raw one
+    (22.12.2026): the models read the transformed file, so they would run on old data for that input. A public series
+    without an adjusted version (catalogue sa = n; the pipeline adjusts these itself, the collection does not) is left
+    out. Many inputs at once in one file: one line for the file."""
+    raw = lire_base_df(d_raw).set_index("date")
+    for nom_f, d in autres.items():
+        x = lire_base_df(d).set_index("date")
+        absentes, decalees = [], []
+        for v in series:
+            if v not in raw or not raw[v].notna().any():
+                continue  # reported by the checks on the raw database
+            if v not in x:
+                if avec_tf or str(cat.at[v, "sa"] if v in cat.index and "sa" in cat else "").strip().lower() not in ("n", "no", "false"):
+                    absentes.append(v)
+                continue
+            m_raw, m = raw[v].dropna().index.max(), x[v].dropna().index.max()
+            if pd.isna(m):
+                continue  # reported as "series empty" or "transformed data inconsistent"
+            if m != m_raw:
+                decalees.append((v, m, m_raw))
+        lim = max(C["cascade_min_series"], C["cascade_min_share"] * len(series))
+        if len(absentes) + len(decalees) >= lim:
+            alerte("processed data incomplete", "ALL", f"{nom_f} database: {len(absentes)} inputs missing and "
+                   f"{len(decalees)} with another latest month than the raw database (file of another week?), for example "
+                   + ", ".join((absentes + [v for v, _, _ in decalees])[:5]), 3, part=nom_f)
+            continue
+        for v in absentes:
+            alerte("processed data incomplete", v, f"missing from the {nom_f} database, present in the raw one", 3, part=nom_f)
+        for v, m, m_raw in decalees:
+            alerte("processed data incomplete", v, f"latest month {m:%Y-%m} in the {nom_f} database, {m_raw:%Y-%m} in the raw "
+                   "one", 3, part=nom_f)
+
+
+def structure(nc, cat, series, jour, veille, brut, cvs, jours, alerte, etat=ETAT, avec_tf=True, cibles=()):
     """Checks of the structure of this week's files (validation levels 0 and 1), added 03.12.2026 after the blind test.
-    Each part has its own guard: a damaged file stops only the checks that need it."""
+    Each part has its own guard: a damaged file stops only the checks that need it. cibles: the targets of the models,
+    checked on their values in the raw file only."""
     with garde(alerte, "ALL", "catalogue"):
         # catalogue: duplicated codes, and changes against the reference copy (etat/catalogue_reference.csv)
         brut_cat = pd.read_csv(os.path.join(nc, "nowcast_data_update/helper/catalog.csv"))
@@ -302,15 +349,22 @@ def structure(nc, cat, series, jour, veille, brut, cvs, jours, alerte, etat=ETAT
             if perdues:
                 alerte("rows lost", "ALL", f"{nom_f} database: {len(perdues)} dates with values last week are now empty "
                        f"({perdues[0]:%Y-%m} to {perdues[-1]:%Y-%m})", 3, part=nom_f, mois=perdues[0])
+    with garde(alerte, "ALL", "processed data"):
+        if "raw" in fichiers:
+            autres = {k: fichiers[k] for k in ("seasonally adjusted", "transformed") if k in fichiers}
+            donnees_traitees_incompletes(fichiers["raw"], autres, series, cat, avec_tf, alerte)
     if "raw" in fichiers and "raw last week" in fichiers:
         d_now, d_old = fichiers["raw"], fichiers["raw last week"]
         if d_now.shape == d_old.shape and list(d_now.columns) == list(d_old.columns) and d_now.equals(d_old):
             alerte("nothing new this week", "ALL", f"raw database identical to the one of {veille}", 3, part="raw")
         n_now, n_old = lire_base_df(d_now).set_index("date"), lire_base_df(d_old).set_index("date")
         mois_base = pd.Period(jour, "M")
-        for v in series:
+        for v in [*series, *cibles]:
             with garde(alerte, v, "structure"):
                 if v not in n_now:
+                    if v in cibles and v in n_old:  # a missing input is reported as late data
+                        alerte("target missing", v, f"in the database of {veille}, not in this week's", 3,
+                               mois=n_old[v].last_valid_index(), base="raw")
                     continue
                 x = pd.to_numeric(n_now[v], errors="coerce")
                 brut_v = d_now.set_index(pd.to_datetime(d_now.date, errors="coerce"))[v] if v in d_now else None
@@ -1008,26 +1062,37 @@ def rapport_simple(al):
     return lignes
 
 
+def nombre_codes(al):
+    """Series behind the lines of a report, each counted once (grouped lines carry theirs in series_list)."""
+    codes = set(al[~al.series.astype(str).str.startswith("ALL: ")].series)
+    if "series_list" in al:
+        codes |= {c for x in al.series_list.dropna() for c in str(x).split(",") if c}
+    return len(codes)
+
+
 def rapport_suivi(al, fermees):
-    """Report grouped by follow-up status: what is new first, then what is still open, then what was closed."""
+    """Report in two parts (22.12.2026): what asks for something, then what is only good to know (information and known
+    issues); inside each, what is new first, then what is still open. What was closed comes last."""
     lignes = []
-    al = al.assign(severity=pd.to_numeric(al.severity))
-    for statut, titre, aide in [
-            ("new", "New this week", ""),
-            ("confirmed error", "Confirmed by the review, not resolved yet", ""),
-            ("ongoing", "Still open", "Raised in an earlier week and not resolved."),
-            ("known issue", "Known issues (review log)", "Still present, already reviewed.")]:
-        sub = al[al.status == statut]
-        if not len(sub):
-            continue
-        codes = set(sub[~sub.series.astype(str).str.startswith("ALL: ")].series)
-        if "series_list" in sub:  # the series behind the grouped lines, each counted once
-            codes |= {c for x in sub.series_list.dropna() for c in str(x).split(",") if c}
-        n = len(codes)
-        lignes += ["", f"## {titre} ({n} series)"] + ([aide] if aide else [])
-        lignes += ["", "| Priority | Series | Checks | Since | Detail |", "|---|---|---|---|---|"]
-        lignes += [f"| {NIVEAUX[int(r.severity)]} | {r['name']} ({r.series}) | {r.checks} | {r.since} | {r.detail} |"
-                   for _, r in par_serie(sub).iterrows()]
+    if len(al):
+        al = al.assign(severity=pd.to_numeric(al.severity))
+        agir = suivi.a_traiter(al)
+        for partie, titre_p, aide_p in [
+                (al[agir], "To act on", "To check or correct: new or open alerts of priority 2 or 3, and errors confirmed by the review."),
+                (al[~agir], "To know", "Nothing to do: information, and known issues that have not changed.")]:
+            lignes += ["", f"## {titre_p} ({nombre_codes(partie)} series)", aide_p if len(partie) else "Nothing this week."]
+            for statut, titre, aide in [
+                    ("new", "New this week", ""),
+                    ("confirmed error", "Confirmed by the review, not resolved yet", ""),
+                    ("ongoing", "Still open", "Raised in an earlier week and not resolved."),
+                    ("known issue", "Known issues (review log)", "Still present, already reviewed.")]:
+                sub = partie[partie.status == statut]
+                if not len(sub):
+                    continue
+                lignes += ["", f"### {titre} ({nombre_codes(sub)} series)"] + ([aide] if aide else [])
+                lignes += ["", "| Priority | Series | Checks | Since | Detail |", "|---|---|---|---|---|"]
+                lignes += [f"| {NIVEAUX[int(r.severity)]} | {r['name']} ({r.series}) | {r.checks} | {r.since} | {r.detail} |"
+                           for _, r in par_serie(sub).iterrows()]
     if len(fermees):
         n_f = int(pd.to_numeric(fermees.series_count, errors="coerce").fillna(1).sum()) if "series_count" in fermees else len(fermees)
         lignes += ["", f"## Resolved or closed since the last run ({n_f} alerts)", "",
@@ -1074,6 +1139,7 @@ def main():
         rapport_impossible(nc, a.date or jour, suffixe, f"{type(e).__name__}: {str(e)[:200]}")
         return
     series = sorted(modeles)
+    cibles = lire_cibles(nc, series)
     reference_refaite = False
     if a.accept_catalogue or not os.path.exists(ref_p):
         os.makedirs(os.path.dirname(ref_p), exist_ok=True)
@@ -1082,12 +1148,13 @@ def main():
         print(f"Catalogue reference written: {ref_p}")
     nom = lambda v: cat.at[v, "name"] if v in cat.index else ("whole database" if v == "ALL" else v)
     alertes = []
+    roles = {**{v: ["target"] for v in cibles}, **modeles}  # column "models": the nowcasts an input feeds, or "target"
 
     def alerte(check, v, detail, gravite, mois=None, valeur=None, base="", part="", ref=None):
         num = lambda x: f"{float(x):.10g}" if x is not None and pd.notna(x) else ""
         alertes.append({"date": jour, "check": check, "series": v, "name": nom(v),
                         "source": cat.at[v, "source"] if v in cat.index else "",
-                        "models": "+".join(modeles.get(v, [])), "detail": detail, "severity": gravite,
+                        "models": "+".join(roles.get(v, [])), "detail": detail, "severity": gravite,
                         "month": f"{mois:%Y-%m}" if mois is not None else "", "value": num(valeur), "base": base,
                         "part": part, "ref": num(ref)})
 
@@ -1111,7 +1178,8 @@ def main():
         age = (aujourd_hui - date.fromisoformat(jour)).days
         if age > C["max_days_without_database"]:
             alerte("no new database", "ALL", f"latest weekly database is {jour}, {age} days old", 3)
-    structure(nc, cat, series, jour, veille, brut, cvs, jours, alerte, etat, src.get("transformed_file", True))
+    structure(nc, cat, series, jour, veille, brut, cvs, jours, alerte, etat, src.get("transformed_file", True),
+              cibles)
 
     # 1. download failures
     log = os.path.join(nc, f"nowcast_data_update/output/{jour}_log.csv")
@@ -1177,7 +1245,7 @@ def main():
         r_now = r_old = None
         if d_now is not None:
             r_now, r_old = d_now.set_index("date"), lire_base(brut[veille]).set_index("date")
-    for v in series if r_now is not None else []:
+    for v in [*series, *cibles] if r_now is not None else []:
         # series in levels only (06.12.2026, review): growth rates, balances and flows can be negative
         if v not in r_now or v.startswith("fc_") or not (
                 v in cat.index and str(cat.at[v, "transformation"]).startswith("growthr")):
@@ -1249,7 +1317,7 @@ def main():
         s_now = lire_base(cvs[jour]).set_index("date")
         s_old = lire_base(cvs[veille]).set_index("date")
     r_veille = None
-    for v in series if s_now is not None else []:
+    for v in [*series, *cibles] if s_now is not None else []:
         with garde(alerte, v, "unusual values and revisions"):
             # a series without an adjusted version (public series not adjusted at the source, 04.12.2026) is judged
             # on the raw database, on its change over 12 months (seasonality cancels out without estimating it)
@@ -1447,10 +1515,15 @@ def main():
                         reste = gros.drop(echelle_rev)
                         if len(reste) or rebase:
                             m = (reste if len(reste) else gros if len(gros) else ecart.dropna()).abs().idxmax()
-                            alerte("history rescaled" if rebase else "large revision", v,
+                            # off until decided (22.12.2026): from this size, to check and followed until the value
+                            # comes back, instead of being shown one week for information
+                            suivie = C.get("large_revision_followed_from")
+                            suivie = not rebase and bool(suivie) and abs(ecart[m]) / mad >= suivie
+                            alerte("history rescaled" if rebase else "very large revision" if suivie else "large revision", v,
                                    f"{max(len(reste), int((ecart.abs() > 1e-12).sum()) if facteur_bal else 0)} of {len(commun)} "
                                    f"past values revised, largest {m:%Y-%m}: {ecart[m]:+.3g} "
-                                   f"({abs(ecart[m]) / mad:.0f} typical changes)", 3 if rebase else 1, mois=m, valeur=s[m], base=base_v)
+                                   f"({abs(ecart[m]) / mad:.0f} typical changes)", 3 if rebase else 2 if suivie else 1, mois=m, valeur=s[m], base=base_v,
+                                   ref=p[m])
 
     # 8. Isolation Forest (IN-41, 04.12.2026): "shadow" = computed and written apart, no alert, until the comparison
     # with and without it decides (config forest_mode: off, shadow, alert)
@@ -1480,7 +1553,8 @@ def main():
         columns=["date", "check", "series", "name", "source", "models", "detail", "severity", "month", "value", "base"])
     # checking list (IN-39): every new value and revised history, ranked by likely impact = size (robust z or typical
     # changes, capped) x weight of the series in the nowcasts (with a floor, so that size still ranks series without news)
-    liste = pd.DataFrame(inhabituels, columns=["series", "item", "month", "size", "detail"])
+    liste = pd.DataFrame([x for x in inhabituels if x["series"] not in cibles],  # a target moves no nowcast this week
+                         columns=["series", "item", "month", "size", "detail"])
     if len(liste):
         liste["weight"] = liste.series.map(lambda v: poids.get(v, (0, ""))[0])
         liste["nowcast"] = liste.series.map(lambda v: poids.get(v, (0, ""))[1])
@@ -1505,7 +1579,7 @@ def main():
         if len(al):  # rows carried from the state (raised in an earlier week) come back without name, source, models
             vide = lambda c: al[c].isna() | (al[c].astype(str).isin(["", "nan"])) if c in al else pd.Series(True, index=al.index)
             for c, f in [("name", nom), ("source", lambda v: cat.at[v, "source"] if v in cat.index else ""),
-                         ("models", lambda v: "+".join(modeles.get(v, [])))]:
+                         ("models", lambda v: "+".join(roles.get(v, [])))]:
                 m = vide(c) & ~al.series.astype(str).str.startswith("ALL: ")  # plain ALL: "whole database"
                 al.loc[m, c] = al.loc[m, "series"].map(f)
             al.loc[vide("date"), "date"] = jour
@@ -1562,17 +1636,18 @@ def main():
                       "so catalogue changes made before this week cannot be seen.")
     if n_echecs is not None:
         lignes.append(f"- Download log: {n_echecs} of {len(lg)} catalogue series not updated this week.")
-    for c in (["database missing", "database incomplete", "no new database", "file missing", "file unreadable",
+    comptes = {c: nombre_de_series(al, c) for c in (["database missing", "database incomplete", "no new database", "file missing", "file unreadable",
               "log missing", "nothing new this week", "log not from this week", "duplicated dates", "unreadable dates",
               "download failure", "late data", "probably discontinued", "related series disagree", "release later than usual", "silent in the nowcasts", "series empty", "non-numeric value",
               "value dated in the future", "impossible value", "latest month went back", "values removed from the history",
-              "values added to the history", "duplicated column", "review log row not applied", "frequency mismatch", "catalogue changed", "duplicated catalogue code", "group partly updated",
+              "values added to the history", "duplicated column", "review log row not applied", "processed data incomplete", "target missing", "frequency mismatch", "catalogue changed", "duplicated catalogue code", "group partly updated",
               "group back to an older version", "missing from the log", "transformed data rescaled", "rows lost",
               "transformed data inconsistent", "seasonal adjustment not applied", "check could not run",
               "possible scale error", "unusual new value", "repeated value"]
               + [c for c in ("unusual zero", "long repeat") if C.get(c.replace(" ", "_"))]  # only when turned on
-              + ["history rescaled", "large revision", "sign of change reversed", "annual revision"]):
-        lignes.append(f"- {c.capitalize()}: {nombre_de_series(al, c)} series")
+              + ["history rescaled"] + (["very large revision"] if C.get("large_revision_followed_from") else [])
+              + ["large revision", "sign of change reversed", "annual revision"])}
+    lignes += suivi.compte_controles(comptes)
     if suivi_actif:
         lignes += rapport_suivi(al_r, fermees)
     else:

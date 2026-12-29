@@ -87,6 +87,7 @@ TRADUCTIONS_CALENDRIER = [
 # Statuts du journal de collecte : (libellé affiché, ton de l'étiquette, couleur dans les graphiques).
 STATUT_JOURNAL = {
     "échec": ("Failed", "critique", "#D03B3B"),
+    "suspecte": ("Shortened, not used", "critique", "#D55181"),  # stops earlier than the version in force (22.12.2026)
     "à faire à la main": ("Manual", "eleve", "#C98500"),
     "modifiée": ("Changed", "normal", "#009EDB"),
     "ok": ("First version", "ok", "#199E70"),

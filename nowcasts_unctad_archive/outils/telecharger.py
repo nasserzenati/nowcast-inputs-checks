@@ -8,7 +8,9 @@ La page https://unctadstat.unctad.org/EN/Nowcasts.html lit des fichiers fixes, p
 Ces fichiers ont un autre format que le CSV du bouton « Download » (codes au lieu des noms, point décimal, dates
 m/j/aaaa, pas de pied de page). Le script :
   1. télécharge index.json, dictionary.csv et les fichiers de la période en cours, plus ceux de la période précédente
-     tant qu'elle est encore mise à jour (même dernière semaine que la période en cours) ;
+     tant qu'elle est encore mise à jour (même dernière semaine que la période en cours), et ceux de la période
+     suivante dès que le site la publie (23.12.2026 : le T1 2027 est en ligne depuis la semaine du 08.12, alors que la
+     période par défaut du site est encore le T4 2026) ;
   2. date la publication par la dernière semaine des fichiers de la période en cours ; si raw/<date>/ existe déjà,
      ne fait rien (règle 3 du README : une mise à jour archivée n'est jamais retéléchargée) ;
   3. garde les fichiers du site tels quels dans raw/<date>/source/ (jamais modifiés) ;
@@ -75,6 +77,7 @@ def main():
     noms = dict(zip(dico[0], dico[1]))
     an, tr = int(index["defaultPeriod"]["year"]), int(index["defaultPeriod"]["quarter"])
     prec = (an, tr - 1) if tr > 1 else (an - 1, 4)
+    suiv = (an, tr + 1) if tr < 4 else (an + 1, 1)
     annuels = set(index.get("yearly", []))
     fichiers = {}  # (code, period label) -> (site path, content, table)
     for code in index["series"]:
@@ -82,14 +85,14 @@ def main():
             continue
         if code not in CODES:
             sys.exit(f"Unknown nowcast on the site: {code} (add it to CODES)")
-        periodes = [(an, None), (an - 1, None)] if code in annuels else [(an, tr), prec]
+        periodes = [(an, None), (an - 1, None)] if code in annuels else [(an, tr), prec, suiv]
         for i, (y, q) in enumerate(periodes):
             chemin = f"{code}/{code}-{y}.csv" if q is None else f"{code}/{code}-{y}-{q}.csv"
             try:
                 c = get(chemin)
-            except requests.HTTPError:
-                if i == 0:
-                    raise
+            except requests.HTTPError as e:
+                if i == 0 or e.response is None or e.response.status_code != 404:
+                    raise  # only "no such file" is normal, for the previous or the next period
                 continue
             fichiers[(code, str(y) if q is None else f"{y}Q{q}", i)] = (chemin, c, table(c))
     courants = [t for (code, _, i), (_, _, t) in fichiers.items() if i == 0]

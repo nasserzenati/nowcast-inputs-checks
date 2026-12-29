@@ -4,6 +4,7 @@ Usage (depuis le dossier collecte_entrees) :
     python collecter.py                  # toutes les séries
     python collecter.py --only oecd fred # seulement certaines méthodes
     python collecter.py --cpb-url URL    # si le lien CPB n'est pas trouvé automatiquement
+    python collecter.py --accepter ID    # accepte une série raccourcie, après vérification à la source
 
 Pour chaque série du catalogue (catalogue_series.csv), le script :
 1. télécharge la réponse brute de la source et la garde telle quelle (archive/AAAA-MM-JJ/brut/) ;
@@ -12,6 +13,9 @@ Pour chaque série du catalogue (catalogue_series.csv), le script :
    (archive/AAAA-MM-JJ/comparaison.csv) ;
 4. note le résultat de chaque série dans archive/journal.csv.
 Une collecte déjà faite le même jour n'est jamais écrasée.
+Série raccourcie (22.12.2026) : si la série reçue s'arrête plus tôt que la version enregistrée, ou arrive vide, elle
+n'est pas utilisée. La version précédente reste en vigueur, la réponse est gardée à part (archive/AAAA-MM-JJ/suspectes/)
+et le journal porte le statut « suspecte ». La série est redemandée à chaque passage, et l'alerte de panne la signale.
 Données publiques uniquement. Dépendances : pip install requests pandas openpyxl
 """
 import argparse, csv, datetime as dt, hashlib, io, json, os, re, sys, time
@@ -149,8 +153,9 @@ def fetch_sdmx_csv(r):  # BCE et Eurostat
     urls = [r["url"]]
     if r["method"] == "ecb":
         # I10 = zone euro à 21 (composition fixe, avec la Bulgarie depuis le 01.01.2026, recalculée sur le passé) : c'est
-        # pour ça que I9 (zone à 20) s'arrête en 12.2025. Puis U2 (composition variable), puis I9 en dernier recours.
-        urls = [r["url"].replace("M.Y.I9.", "M.Y.I10."), r["url"].replace("M.Y.I9.", "M.Y.U2."), r["url"]]
+        # pour ça que I9 (zone à 20) s'arrête en 12.2025. Puis U2 (composition variable). Plus de repli sur I9 depuis le
+        # 22.12.2026 : une série arrêtée remplaçait la bonne en silence, mieux vaut un échec visible.
+        urls = list(dict.fromkeys([r["url"].replace("M.Y.I9.", "M.Y.I10."), r["url"].replace("M.Y.I9.", "M.Y.U2.")]))
     for k, u in enumerate(urls):
         try:
             resp = get(u)
@@ -336,6 +341,23 @@ def compare(sid, new, p):
     return rows
 
 
+def raccourcie(new, p):
+    """Texte si la série reçue s'arrête avant la version enregistrée p (ou n'a plus aucune valeur), sinon ""."""
+    if not p:
+        return ""
+    old = pd.read_csv(p, sep=";", dtype={"period": str, "flag": str}).dropna(subset=["value"])
+    if not len(old):
+        return ""
+    avant = old["period"].max()
+    if not len(new):
+        return f"aucune valeur reçue, la version enregistrée va jusqu'à {avant} ; version précédente gardée"
+    fin = new["period"].max()
+    if fin >= avant:
+        return ""
+    return (f"s'arrête à {fin}, la version enregistrée va jusqu'à {avant} ({int((old['period'] > fin).sum())} période(s) "
+            "en moins) ; version précédente gardée")
+
+
 def wait_network(max_min=10):
     """Au réveil du Mac, le réseau peut mettre quelques minutes à revenir : on attend avant de collecter."""
     for i in range(max_min * 2):
@@ -353,6 +375,7 @@ def main():
     ap.add_argument("--cpb-url")
     ap.add_argument("--completer", action="store_true", help="ajoute à la collecte du jour les séries qui y manquent (avec --only)")
     ap.add_argument("--refaire", action="store_true", help="avec --completer : refait aussi les séries --only déjà collectées ce jour (pour corriger une lecture)")
+    ap.add_argument("--accepter", nargs="*", default=[], metavar="ID", help="séries raccourcies à accepter telles quelles (après vérification à la source)")
     a = ap.parse_args()
 
     cat = list(csv.DictReader(open(os.path.join(ROOT, "catalogue_series.csv"), encoding="utf-8"), delimiter=";"))
@@ -400,6 +423,16 @@ def main():
             df = df.dropna(subset=["value"]).astype({"period": str})
             df["value"] = pd.to_numeric(df["value"], errors="coerce")
             prevp = last_series(sid, today)
+            motif = "" if sid in a.accepter else raccourcie(df, prevp)
+            if motif:
+                sus = os.path.join(day, "suspectes")
+                os.makedirs(sus, exist_ok=True)
+                with open(os.path.join(sus, f"{sid}.{ext}"), "wb") as f:
+                    f.write(raw)
+                df.to_csv(os.path.join(sus, f"{sid}__serie.csv"), sep=";", index=False)
+                log.append((today, sid, method, "suspecte", motif, df["period"].max() if len(df) else "",
+                            hashlib.sha256(raw).hexdigest()[:16], ""))
+                continue
             d = compare(sid, df, prevp)
             if prevp and not d and not a.refaire:  # rien n'a changé : on ne recopie pas la série
                 log.append((today, sid, method, "inchangée", "", df["period"].max() if len(df) else "", hashlib.sha256(raw).hexdigest()[:16], ""))

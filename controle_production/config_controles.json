@@ -28,6 +28,8 @@
         "scale_tolerance_typical_changes": 3,
         "_scale_tolerance": "scale error: ratio to a robust reference within the series' own tolerance, median + 3 robust sd of its log changes, between 0.05 and scale_tolerance_log10, against the previous month; and within scale_tolerance_log10 against the median of the 12 months before (07.12.2026, two reviews)",
         "revision_typical_changes": 3,
+        "large_revision_followed_from": null,
+        "_large_revision_followed_from": "off (null) until decided (22.12.2026): a revision of at least this many typical changes (proposal: 8) is an alert to check, followed until the value comes back, instead of being shown one week for information",
         "rescaled_share_of_history": 0.5,
         "balance_factor_min_change": 0.05,
         "balance_factor_tolerance": 0.01,
@@ -117,8 +119,8 @@
         "backup_min_common": 36,
         "_backup": "IN-26 (14.12.2026): growth of the collected series against its validated backup source, last 3 common months, robust z of the gap against the past gaps since 2010 (36 months at least)",
         "backup_min_gap_typical_changes": 0.5,
-        "backup_identical_copies": false,
-        "_backup_identical_copies": "IN-26 fix of 21.12.2026, off until switched on after the Tuesday run: when the backup has been an identical copy of the series so far (past gaps all equal, robust sd 0), the robust z cannot be computed and the series was never checked (12 of the 19 validated backups); with this rule a recent gap of at least backup_min_gap_typical_changes typical changes is flagged",
+        "backup_identical_copies": true,
+        "_backup_identical_copies": "IN-26 fix of 21.12.2026, switched on on 22.12.2026 after the Tuesday run: when the backup has been an identical copy of the series so far (past gaps all equal, robust sd 0), the robust z cannot be computed and the series was never checked (12 of the 19 validated backups); with this rule a recent gap of at least backup_min_gap_typical_changes typical changes is flagged",
         "transformed_recompute_tolerance": 1e-09,
         "sa_min_values": 24,
         "sa_equal_share": 0.95,
@@ -147,7 +149,8 @@
         "revisions_pt": 1.0,
         "add_up_tolerance_pt": 0.01,
         "frozen_runs": 4,
-        "period_end_days": 30,
+        "period_end_days": {"quarter": 50, "year": 320},
+        "_period_end_days": "days after its end before the oldest period of a nowcast may leave the output (22.12.2026: 30 for both, while a quarter usually stays about 55 days and a year of GDP about 330)",
         "max_days_without_run": 8,
         "missing_memory_runs": 52,
         "_missing_memory_runs": "a nowcast or period seen in the last 52 runs and missing now keeps firing (it was 8: a long absence ended as 'resolved'; 07.12.2026)",
@@ -171,6 +174,10 @@
         "info_share": 0.5,
         "_info": "IN-05 (14.12.2026): inputs with news on the period since its first run, below this share of the median at the same run of at least 4 past periods of the nowcast; from the 4th run of the period",
         "info_min_runs": 4
+    },
+    "bench": {
+        "collection_day": "2026-12-15",
+        "_collection_day": "evaluation bench (banc_public/): the public collection is read as it stood on this day (values, publication days, weights), so that a run can be repeated: every new day of collection moved the random draws. 2026-12-15 = day of the first simulation (v6g0, v6g1, v6gW); 'latest' = everything collected. To be set again when the evaluation protocol is frozen (22.12.2026)"
     },
     "comparison": {
         "_about": "Weekly comparison of the production inputs with the public collection (comparer_sources.py), validation level 5 (other source).",

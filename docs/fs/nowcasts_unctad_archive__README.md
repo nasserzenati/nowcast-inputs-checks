@@ -36,7 +36,8 @@ Périodes : `2026Q4` pour un trimestre, `2026` pour une année.
 UNCTADstat (`Nowcasts/index.json`, `dictionary.csv`, un CSV par nowcast et par période). Les fichiers du site sont
 gardés tels quels dans `raw/<date>/source/` ; à côté, `raw/<date>/<date>_<nowcast>_<période>.csv` est la même table
 au format du bouton « Download » (vérifié le 14.12.2026 : colonnes et valeurs identiques aux fichiers téléchargés à
-la main sur toutes les semaines communes), et le manifest le note comme converti. Le PIB n'est pas pris : il n'est
+la main sur toutes les semaines communes), et le manifest le note comme converti. Depuis le 23.12.2026, il prend aussi le trimestre
+suivant dès que le site le publie (le T1 2027 est en ligne depuis la semaine du 08.12). Le PIB n'est pas pris : il n'est
 plus affiché sur la page depuis le 03.11.2026, même si son fichier reste en ligne. Il tourne chaque mardi dans
 `publication/mettre_a_jour_page.py`. La routine manuelle ci-dessous reste possible.
 

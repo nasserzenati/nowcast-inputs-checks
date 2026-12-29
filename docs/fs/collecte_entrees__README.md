@@ -36,6 +36,7 @@ archive/
 ```
 
 Une collecte du même jour n'est jamais écrasée. Une source en panne n'arrête pas les autres : elle apparaît en « échec » dans le journal.
+Une série qui arrive raccourcie (elle s'arrête plus tôt que la version enregistrée, ou elle est vide) apparaît en « suspecte » (depuis le 22.12.2026) : la version précédente reste en vigueur, la réponse reçue est gardée à part dans `AAAA-MM-JJ/suspectes/`, la série est redemandée à chaque passage et l'alerte de panne la signale. Si la source a vraiment raccourci sa série : `python3 collecter.py --accepter <id>`. Cas réel : les exportations de services de la zone euro le 18.12.2026 (9 mois perdus, la source de repli s'arrêtait en 12.2025 ; ce repli est supprimé).
 
 ## Le catalogue (catalogue_series.csv)
 
@@ -56,7 +57,7 @@ Les codes viennent du dépôt public de la CNUCED `github.com/dhopp1-UNCTAD/nowc
 
 - **FRED (4 séries : AMXDNO, AMTMVS, RSXFS, BOPSEXP)** : depuis le 19.12, `fred.stlouisfed.org/graph/fredgraph.csv` répond 403 « Access Denied » à tout script (pare-feu du site, quel que soit l'en-tête). Correctif : `fetch_fred` passe par l'API officielle (`api.stlouisfed.org/fred/series/observations`), même code de série, avec la clé déjà utilisée pour ALFRED. Vérifié le 21.12 : valeurs identiques, période par période, au dernier fichier archivé des 4 séries (0 écart). Les messages d'erreur ne contiennent jamais la clé.
 - **OMC (merchandise_exports_world)** : panne du 18.12 au 21.12, terminée le 21.12 à 21h30 (la série répond de nouveau, valeurs inchangées). Pendant la panne, l'API officielle répondait 500 à toute requête de données (autres indicateurs, autres pays, sans filtre de période), clé acceptée ; la copie DBnomics aussi. Panne côté OMC : rien n'a été corrigé ici. Aucune source de remplacement : la dernière version valide (17.12, jusqu'à 2026-Q3) est restée en vigueur.
-- **Alerte** (`alerte_pannes.py`, lancé à la fin de chaque passage de `collecter.py`) : dès qu'une série a un dernier essai du jour en échec, notification macOS à chaque passage, fenêtre à fermer quand une série entre en panne, fichier `ALERTE_COLLECTE.md` (ignoré par git, effacé quand tout refonctionne), bloc « ALERTE » dans `logs/collecte.log` et bloc en tête du rapport hebdomadaire. Collecte absente après 13h30 = panne aussi. Test : `python3 alerte_pannes.py --test`.
+- **Alerte** (`alerte_pannes.py`, lancé à la fin de chaque passage de `collecter.py`) : dès qu'une série a un dernier essai du jour en échec ou « suspecte » (raccourcie), notification macOS à chaque passage, fenêtre à fermer quand une série entre en panne, fichier `ALERTE_COLLECTE.md` (ignoré par git, effacé quand tout refonctionne), bloc « ALERTE » dans `logs/collecte.log` et bloc en tête du rapport hebdomadaire. Collecte absente après 13h30 = panne aussi. Test : `python3 alerte_pannes.py --test`.
 
 ## Premier lancement (24.10.2026)
 

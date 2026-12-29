@@ -1,0 +1,10 @@
+id;series;period;check;detail;weight_pct
+retail_trade_index_value_canada;Retail trade index, value, Canada;;silent in the nowcasts;no contribution in merch_vol for 28 weeks (last: none since 09.06.2026 (start of the archived files));0.0
+retail_trade_index_value_spain;Retail trade index, value, Spain;;silent in the nowcasts;no contribution in merch_vol for 28 weeks (last: none since 09.06.2026 (start of the archived files));0.0
+retail_trade_index_value_united_states;Retail trade index, value, United States;;silent in the nowcasts;no contribution in merch_vol for 28 weeks (last: none since 09.06.2026 (start of the archived files));0.0
+retail_trade_index_value_italy;Retail trade index, value, Italy;;silent in the nowcasts;no contribution in merch_val for 28 weeks (last: none since 09.06.2026 (start of the archived files));0.0
+international_tourist_arrivals_thailand;International tourist arrivals, Thailand;;silent in the nowcasts;no contribution in serv for 28 weeks (last: none since 09.06.2026 (start of the archived files));0.0
+industrial_production_index_italy;Industrial production index, Italy;2026-10;expected but not collected;announced for 2026-12-11;0.7044
+industrial_production_index_mexico;Industrial production index, Mexico;2026-10;expected but not collected;announced for 2026-12-11;0.3124
+retail_trade_index_volume_canada;Retail trade index, volume, Canada;2026-10;expected but not collected;announced for 2026-12-18;0.1208
+retail_trade_index_volume_united_kingdom;Retail trade index, volume, United Kingdom;2026-11;expected but not collected;announced for 2026-12-18;0.1129

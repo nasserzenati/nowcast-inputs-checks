@@ -141,6 +141,7 @@ def journal_semaine(journal, code, jour, groupes):
         # "à faire à la main": the collection could not get the series by itself (no stable endpoint): not collected,
         # so not "Took ..." (07.12.2026, review lot 2: it was exported as a successful download)
         etat = (f"Failed on {r.date}: {r.detail[:100]}" if r.statut == "échec"
+                else f"Failed on {r.date}: shorter than the version in force, not used. {r.detail[:100]}" if r.statut == "suspecte"
                 else f"Not collected on {r.date}: manual collection needed. {r.detail[:80]}" if r.statut == "à faire à la main"
                 else f"Took 0 minutes on {r.date}")
         lignes.append({"code": code[sid], "download_group": groupes.get(code[sid], ""), "status": etat})

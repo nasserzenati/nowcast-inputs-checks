@@ -300,7 +300,7 @@ def main():
     # 5. Collecte : dernier essai de la semaine en échec
     jw = journal[(journal.date > debut) & (journal.date <= fin)]
     dernier = jw.groupby("serie").tail(1)
-    for _, r in dernier[dernier.statut == "échec"].iterrows():
+    for _, r in dernier[dernier.statut.isin(["échec", "suspecte"])].iterrows():
         if r.serie in cat.index:
             alerte(r.serie, "", "collection failed", f"last attempt {r.date}: {r.detail[:80]}")
 

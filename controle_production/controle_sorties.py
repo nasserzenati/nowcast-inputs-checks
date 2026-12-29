@@ -137,13 +137,14 @@ def controler(w, actual, run, publies=None):
     passe = w[w.run < run]
     for _, r in cette.iterrows():
         n, p = r.nowcast, r.period
-        if pd.isna(r.change):
-            continue  # first run of this period
+        # first run of this period: no previous level, so no weekly change, but its news and revisions are there
+        # (22.12.2026: "one series" and "revisions" were skipped too)
+        premier = pd.isna(r.change)
         # the change is measured from this period's previous run: if that is not the previous run of the output (the
         # period or the whole nowcast was missing in between), the change covers several runs while the news cover one
         meme_rythme = r.previous_run == precedent
         # 2. large change
-        z = z_robuste(r.change, passe[passe.nowcast == n].change.dropna().values) if meme_rythme else None
+        z = z_robuste(r.change, passe[passe.nowcast == n].change.dropna().values) if meme_rythme and not premier else None
         grand = z is not None and abs(z) >= Z and abs(r.change) >= MIN_SAUT
         # 3. one series
         seul = abs(r.top_value) >= MIN_SERIE and r.abs_news > 0 and abs(r.top_value) / r.abs_news >= PART
@@ -157,6 +158,8 @@ def controler(w, actual, run, publies=None):
         # 4. revisions
         if abs(r.revisions) >= MIN_REV:
             alerte("revisions", n, p, "", f"impact of revisions {r.revisions:+.2f} pt", 2)
+        if premier:
+            continue
         # 5. news add up
         ecart = r.change - r.news - r.revisions
         if meme_rythme and abs(ecart) > TOL:
@@ -170,6 +173,27 @@ def controler(w, actual, run, publies=None):
     return pd.DataFrame(alertes, columns=COLONNES)
 
 
+def marge(lo, hi):
+    return max(C["range_margin_pt"], C["range_margin_share"] * (hi - lo))
+
+
+def officiels_plausibles(niveaux, officiels):
+    """The official figures inside the range of all the other values (past levels and other official figures), margin
+    included: one wrong figure must not widen the range and switch the check off (22.12.2026)."""
+    garde = []
+    for k, v in enumerate(officiels):
+        autres = np.concatenate([niveaux, np.delete(officiels, k)])
+        if len(autres) < C["range_min_levels"] or autres.min() - marge(autres.min(), autres.max()) <= v \
+                <= autres.max() + marge(autres.min(), autres.max()):
+            garde.append(v)
+    return np.array(garde, dtype=float)
+
+
+def finis(x):
+    x = np.asarray(x, dtype=float)
+    return x[np.isfinite(x)]
+
+
 def hors_plage(w, actual, run):
     """OUT-09: level of each nowcast updated this run outside [min, max] of the target's past levels (every period, runs
     before this one) and official figures known before it, widened by a margin: the larger of range_margin_pt and
@@ -177,13 +201,13 @@ def hors_plage(w, actual, run):
     when it builds up over several runs or arrives with a new period."""
     al = []
     for _, r in w[w.run == run].iterrows():
-        h = np.concatenate([w[(w.nowcast == r.nowcast) & (w.run < run)].level.values,
-                            actual[(actual.nowcast == r.nowcast) & (actual.run < run)].value.astype(float).values])
-        h = h[np.isfinite(h)]
+        niveaux = finis(w[(w.nowcast == r.nowcast) & (w.run < run)].level.values)
+        officiels = finis(actual[(actual.nowcast == r.nowcast) & (actual.run < run)].value.values)
+        h = np.concatenate([niveaux, officiels_plausibles(niveaux, officiels)])
         if len(h) < C["range_min_levels"]:
             continue
         lo, hi = h.min(), h.max()
-        m = max(C["range_margin_pt"], C["range_margin_share"] * (hi - lo))
+        m = marge(lo, hi)
         if r.level < lo - m or r.level > hi + m:
             al.append({"date": run, "check": "level out of range", "nowcast": NOMS.get(r.nowcast, r.nowcast),
                        "period": r.period, "series": "",
@@ -311,11 +335,17 @@ def actuels_nouveaux(w, actual, run, dossier):
                 continue  # a period this output never nowcast
             d = avant.iloc[-1].level - a.value
             quoi = "actual released" if ancien is None else "actual revised"
+            # a figure outside everything seen before for this target: to check, not only for information (22.12.2026)
+            h = np.concatenate([finis(w[(w.nowcast == a.nowcast) & (w.run < run)].level.values),
+                                finis(act[(act.nowcast == a.nowcast) & (act.period != a.period)].value.values)])
+            loin = len(h) >= C["range_min_levels"] and not (h.min() - marge(h.min(), h.max()) <= a.value
+                                                            <= h.max() + marge(h.min(), h.max()))
             alertes.append({"date": run, "check": "actual released", "nowcast": NOMS.get(a.nowcast, a.nowcast),
-                            "period": a.period, "series": "", "severity": 1,
+                            "period": a.period, "series": "", "severity": 2 if loin else 1,
                             "detail": f"{quoi}: {a.value:.2f}%" + ("" if ancien is None else f" (was {float(ancien):.2f}%)")
                             + f", last nowcast {avant.iloc[-1].level:.2f}% on {avant.iloc[-1].run} "
-                              f"(error {d:+.2f} pt)"})
+                              f"(error {d:+.2f} pt)"
+                            + (f"; outside the past range {h.min():.2f}% to {h.max():.2f}%: check the figure" if loin else "")})
     return pd.DataFrame(alertes, columns=COLONNES), act
 
 
@@ -330,12 +360,13 @@ def modeles_params(nc):
 
 
 def fin_normale(w, n, p, precedent, run):
-    """A period normally leaves the output when it is the oldest one of its nowcast and ended 30+ days before the run."""
+    """A period normally leaves the output when it is the oldest one of its nowcast and ended long enough before the
+    run (config: period_end_days; a quarter is nowcast until its first official figure, a year of GDP much longer)."""
     avant = sorted(w[(w.run == precedent) & (w.nowcast == n)].period)
     if not avant or p != avant[0]:
         return False
     fin = (pd.Period(p, "Q") if "Q" in p else pd.Period(p, "Y")).end_time
-    return (pd.Timestamp(run) - fin).days >= C["period_end_days"]
+    return (pd.Timestamp(run) - fin).days >= C["period_end_days"]["quarter" if "Q" in p else "year"]
 
 
 def structure(brut, run, precedent, params, w):
@@ -370,6 +401,7 @@ def structure(brut, run, precedent, params, w):
         hors = sorted(set(g.series) - params.get(n, set(g.series)))
         if hors:
             alerte("input not in this model", n, p, hors[0], f"news from {', '.join(hors)}, not inputs of this model", 3)
+    presents = b[b.series == "nowcast"]  # a period is there when its nowcast is: news alone do not count (22.12.2026)
     # a target period nowcast at the previous run, without its official figure yet, and absent now
     # (looking at the last runs, so the alert keeps firing while the period is missing)
     signales = set()
@@ -377,7 +409,7 @@ def structure(brut, run, precedent, params, w):
         runs = sorted(w.run.unique())
         i = runs.index(run) if run in runs else len(runs)
         recents = w[w.run.isin(runs[max(0, i - C["missing_memory_runs"]):i])]
-        maintenant = set(zip(b.nowcast, b.period))
+        maintenant = set(zip(presents.nowcast, presents.period))
         for (n, p), g in recents.groupby(["nowcast", "period"]):
             derniere = g.run.max()
             if (n, p) not in maintenant and not fin_normale(w, n, p, derniere, run) and n in set(b.nowcast):
@@ -386,8 +418,8 @@ def structure(brut, run, precedent, params, w):
     # quarterly nowcasts cover the same quarters: a quarter that the others have this run and this one has not
     trim = [n for n in ["merch_val", "merch_vol", "serv"] if n in set(b.nowcast)]
     for n in trim:
-        autres = set().union(*[set(b.period[b.nowcast == m]) for m in trim if m != n]) if len(trim) > 1 else set()
-        for p in sorted(autres - set(b.period[b.nowcast == n])):
+        autres = set().union(*[set(presents.period[presents.nowcast == m]) for m in trim if m != n]) if len(trim) > 1 else set()
+        for p in sorted(autres - set(presents.period[presents.nowcast == n])):
             if (n, p) not in signales:
                 alerte("period missing", n, p, "", f"the other quarterly nowcasts have {p} on {run}, this one has not", 2)
     return pd.DataFrame(alertes, columns=COLONNES)
@@ -400,18 +432,24 @@ def ecrire_rapport(al, run, precedent, source, fermees=None):
     al.to_csv(os.path.join(ICI, "rapports", f"outputs_alerts_{suffixe}.csv"), sep=";", index=False)
     lignes = [f"# Nowcast output checks – run of {run}", "",
               f"Source: {source} outputs. Compared with the run of {precedent}.", ""]
-    for c in ["check could not run", "no new run", "run missing", "unreadable rows", "unreadable dates", "impossible period",
+    comptes = {c: int((al.check == c).sum()) for c in ["check could not run", "no new run", "run missing", "unreadable rows", "unreadable dates", "impossible period",
               "duplicated rows", "missing value", "input not in this model",
               "period missing", "not published", "large change", "one series", "revisions", "news do not add up",
-              "no movement", *NOUVEAUX, "actual released", "review log row not applied", "review log unreadable"]:
-        lignes.append(f"- {c.capitalize()}: {(al.check == c).sum()}")
+              "no movement", *NOUVEAUX, "actual released", "review log row not applied", "review log unreadable"]}
+    lignes += suivi.compte_controles(comptes, "")
     niveaux = {3: "To check first", 2: "To check", 1: "For information"}
-    if "status" in al:  # follow-up on: grouped by status, most severe first inside each group
-        for statut, titre in [("new", "New this run"), ("confirmed error", "Confirmed by the review, not resolved yet"),
-                              ("ongoing", "Still open"), ("known issue", "Known issues (review log)")]:
-            sub = al[al.status == statut]
+    if "status" in al:  # follow-up on: to act on, then to know; by status, most severe first inside each group
+        agir = suivi.a_traiter(al.assign(series=al.nowcast.astype(str) + "|" + al.period.astype(str))) if len(al) else []
+        for partie, titre_p, statut, titre in [(p, tp, s, ti) for p, tp in (
+                [(al[agir], "To act on"), (al[~agir], "To know")] if len(al) else [])
+                for s, ti in [("", ""), ("new", "New this run"), ("confirmed error", "Confirmed by the review, not resolved yet"),
+                              ("ongoing", "Still open"), ("known issue", "Known issues (review log)")]]:
+            if not statut:
+                lignes += ["", f"## {titre_p} ({len(partie)})"] + ([] if len(partie) else ["Nothing this run."])
+                continue
+            sub = partie[partie.status == statut]
             if len(sub):
-                lignes += ["", f"## {titre} ({len(sub)})", "", "| Priority | Nowcast | Period | Check | Since | Detail |",
+                lignes += ["", f"### {titre} ({len(sub)})", "", "| Priority | Nowcast | Period | Check | Since | Detail |",
                            "|---|---|---|---|---|---|"]
                 lignes += [f"| {niveaux[int(r.severity)]} | {r.nowcast} | {r.period} | {r.check} | {r.first_seen} | {r.detail} |"
                            for _, r in sub.iterrows()]
@@ -430,7 +468,7 @@ def ecrire_rapport(al, run, precedent, source, fermees=None):
     lignes += ["", "Alerts are things to check, not confirmed errors. For 'one series', see the input checks of the same week."]
     with open(os.path.join(ICI, "rapports", f"outputs_check_{suffixe}.md"), "w") as f:
         f.write("\n".join(lignes) + "\n")
-    print("\n".join(lignes[:11]))
+    print("\n".join(lignes[:8]))
     print(f"... {len(al)} alerts -> rapports/outputs_check_{suffixe}.md")
 
 

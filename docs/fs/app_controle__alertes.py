@@ -27,6 +27,7 @@ def niveau_retard(r):
 
 
 OK_COLLECTE = {"ok", "inchangée", "modifiée"}
+ECHEC_COLLECTE = {"échec", "suspecte"}  # suspecte: series shorter than the version in force, not used (22.12.2026)
 
 
 def echecs_collecte(journal, jour):
@@ -36,7 +37,7 @@ def echecs_collecte(journal, jour):
     the last success and the last error. Days with only manual or information rows do not count either way."""
     import pandas as pd
     j = journal[journal.date <= jour]
-    j = j[j.statut.isin(OK_COLLECTE | {"échec"})]
+    j = j[j.statut.isin(OK_COLLECTE | ECHEC_COLLECTE)]
     if j.empty:
         return pd.DataFrame(columns=["serie", "jours", "dernier_succes", "erreur"])
     par_jour = j.groupby(["serie", "date"]).statut.apply(lambda s: bool(set(s) & OK_COLLECTE)).reset_index(name="ok")
@@ -46,7 +47,7 @@ def echecs_collecte(journal, jour):
             continue
         reussis = g[g.ok]
         depuis = g[g.date > reussis.date.max()] if len(reussis) else g
-        erreur = j[(j.serie == serie) & (j.statut == "échec")].detail.iloc[-1]
+        erreur = j[(j.serie == serie) & j.statut.isin(ECHEC_COLLECTE)].detail.iloc[-1]
         out.append({"serie": serie, "jours": len(depuis),
                     "dernier_succes": reussis.date.max() if len(reussis) else "", "erreur": erreur})
     return pd.DataFrame(out, columns=["serie", "jours", "dernier_succes", "erreur"])

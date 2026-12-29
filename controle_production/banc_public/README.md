@@ -21,6 +21,11 @@ python3 banc.py --weeks 40 --parts 6 --part 0 --tag z2 --z-min 2   # every z >= 
 python3 biais_alfred.py ; python3 derive.py
 ```
 
+Since 22.12.2026 the bench reads the public collection as it stood on a fixed day (`bench.collection_day` in
+`../config_controles.json`, or `--collection-day`; `latest` for everything): before, each new day of collection moved
+the random draws, so the same command gave other errors a week later. Every result file says which day and which data
+(`collection_day`, `data_hash`). The files of v5 and z2 (collection of 04.12.2026) do not have these columns.
+
 ## Results (v5, checks of 04.12.2026 evening: 90 weeks, 1 216 injected errors)
 Detection by the expected check, calibration / 2020 / test (95% Wilson intervals in `banc.py --merge`):
 

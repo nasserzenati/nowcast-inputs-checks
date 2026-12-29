@@ -51,7 +51,7 @@ def visuel1(x):
     src, grp = dict(zip(m.series, m.source)), dict(zip(m.series, m.grouping))
     x = x.copy()
     x["nowcast_label"] = x.nowcast.map(LAB)
-    x["cible"] = x.target.astype(str).map(lambda t: f"T{t[-1]} 2026" if "Q" in t else "Année 2026")
+    x["cible"] = x.target.astype(str).map(lambda t: f"T{t[-1]} {t[:4]}" if "Q" in t else f"Année {t}")
     keys = ["name", "nowcast_label", "cible"]
     g = x.groupby(keys).agg(impact_pp=("abs", "sum"), semaines=("week", "nunique"), plus_forte_pp=("abs", "max")).reset_index()
     idx = x.loc[x.groupby(keys)["abs"].idxmax()][keys + ["week"]]

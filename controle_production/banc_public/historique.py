@@ -13,10 +13,15 @@ are therefore absent from the history (except ALFRED), the first values are alre
 regular. This favours the checks on new values a little, and makes the revision checks testable only on ALFRED and on
 injected revisions. 2020 is kept apart as a stress test (extreme but true values).
 
+Fixed collection (22.12.2026): the collection is cut at a day (config_controles.json, bench.collection_day; or
+Historique(jour_collecte=...)), as if it had stopped there: a value collected later does not exist, a value replaced
+later is still in force. Without it, each new day of collection changes the values, the publication days and so the
+random draws, and a run cannot be repeated. `empreinte` is a hash of the data used, written in every result file.
+
 The history is never written to disk: Historique.base(w) builds one week in memory. The bench (banc.py) shows it to
 controle_hebdo.py through empty placeholder files and a reading hook, so the checks run unchanged.
 """
-import json, os, sys
+import hashlib, json, os, sys
 
 import numpy as np
 import pandas as pd
@@ -31,13 +36,29 @@ import exporter_collecte_publique as ex  # noqa: E402
 ALFRED = {"AMXDNO": "manuf_orders_us_2", "AMTMVS": "manuf_shipments_us", "RSXFS": "rti_val_us", "BOPSEXP": "x_servs_us"}
 
 
+with open(os.path.join(PROD, "config_controles.json"), encoding="utf-8") as _f:
+    JOUR_COLLECTE = json.load(_f).get("bench", {}).get("collection_day", "latest")
+
+
+def arreter_collecte(base, jour):
+    """The version base as it stood at the end of `jour`: later versions left out, those replaced later in force."""
+    b = base[base.debut_validite <= jour].copy()
+    b.loc[b.fin_validite > jour, "fin_validite"] = ""
+    return b
+
+
 class Historique:
-    def __init__(self, jour_valeurs=None, avec_alfred=True):
+    def __init__(self, jour_collecte=None, avec_alfred=True):
+        """jour_collecte: last day of the collection used ("latest": all of it; default: the config)."""
         cat, cor, base, _, code = ex.lire_collecte()
+        jour_collecte = jour_collecte or JOUR_COLLECTE
+        if jour_collecte != "latest":
+            base = arreter_collecte(base, jour_collecte)
         self.catalogue = ex.catalogue(cat, cor, code)
         self.codes = list(self.catalogue.code)
-        jour_valeurs = jour_valeurs or base.debut_validite.max()
-        self.jour_valeurs = jour_valeurs
+        jour_valeurs = base.debut_validite.max()
+        self.jour_valeurs = jour_valeurs  # last day with a new version
+        self.jour_collecte = jour_valeurs if jour_collecte == "latest" else jour_collecte
         U = ex.instantane(base, code, self.codes, jour_valeurs)
         U.index = pd.to_datetime(U.index)
         self.U = U.sort_index()
@@ -53,6 +74,15 @@ class Historique:
         self.R = R
         self.alfred = self._alfred() if avec_alfred else {}  # without: today's values for the 4 FRED series too
         self.cvs = set(self.catalogue.code[self.catalogue.sa == "y"])
+        self.empreinte = self._empreinte()
+
+    def _empreinte(self):
+        """Hash of what the history is made of: values, publication days, catalogue, ALFRED versions."""
+        h = hashlib.sha256()
+        for d in [self.U.reset_index(), pd.DataFrame(sorted((v, *map(str, x)) for v, x in self.publication.items())),
+                  self.catalogue, *(self.alfred[v] for v in sorted(self.alfred))]:
+            h.update(d.to_csv(index=False, float_format="%.10g").encode())
+        return h.hexdigest()[:16]
 
     def _publication(self, base, cor, code):
         lag = dict(zip(cor.id.map(code), cor.publication_lag_mois.astype(int)))

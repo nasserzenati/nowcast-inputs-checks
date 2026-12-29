@@ -16,8 +16,8 @@ if journal is None or journal.empty:
     st.stop()
 
 # Ordre d'affichage des statuts, et ordre de priorité pour le bilan d'une journée.
-ORDRE = ["échec", "à faire à la main", "modifiée", "ok", "inchangée"]
-PRIORITE_BILAN = ["modifiée", "ok", "inchangée", "échec", "à faire à la main"]
+ORDRE = ["échec", "suspecte", "à faire à la main", "modifiée", "ok", "inchangée"]
+PRIORITE_BILAN = ["modifiée", "ok", "inchangée", "échec", "suspecte", "à faire à la main"]
 
 
 def nom_statut(s):
@@ -37,7 +37,8 @@ par_jour = bilan.groupby(["date", "statut"]).size().unstack(fill_value=0).reinde
 passages_par_jour = journal.groupby("date")["passage"].max()
 calendrier_complet = pd.date_range(jours[0], dernier_jour).strftime("%Y-%m-%d")
 jours_absents = [j for j in calendrier_complet if j not in set(jours)]
-jours_avec_echec = [j for j in jours if par_jour.at[j, "échec"] > 0]
+RATES = ["échec", "suspecte"]  # nothing usable came: a failure, or a series shorter than the version in force
+jours_avec_echec = [j for j in jours if par_jour.loc[j, RATES].sum() > 0]
 
 style.entete("Daily collection", "Collection health",
              f"{len(jours)} days in the journal, from {d.fmt_date(jours[0])} to {d.fmt_date(dernier_jour)}  ·  "
@@ -49,8 +50,8 @@ nb_passages = int(passages_par_jour[dernier_jour])
 style.indicateurs([
     {"nom": "Latest collection", "valeur": d.fmt_date(dernier_jour),
      "detail": f"{nb_passages} pass{'es' if nb_passages != 1 else ''}, {int(aujourd.sum())} series"},
-    {"nom": "Failed on that day", "valeur": int(aujourd["échec"]), "ton": "critique" if aujourd["échec"] else "ok",
-     "detail": "series still failing after the last pass" if aujourd["échec"] else "no series left in failure"},
+    {"nom": "Failed on that day", "valeur": int(aujourd[RATES].sum()), "ton": "critique" if aujourd[RATES].sum() else "ok",
+     "detail": "series still failing after the last pass" if aujourd[RATES].sum() else "no series left in failure"},
     {"nom": "Changed on that day", "valeur": int(aujourd["modifiée"] + aujourd["ok"]),
      "detail": f"{int(aujourd['modifiée'])} changed, {int(aujourd['ok'])} first versions"},
     {"nom": "Days with failures", "valeur": f"{len(jours_avec_echec)} of {len(jours)}",
@@ -96,12 +97,13 @@ for jour in reversed(jours):
         c = compte.loc[(jour, p)]
         lignes.append([d.fmt_date(jour) if p == 1 else "", f"{p} of {total}" if total > 1 else "1",
                        str(int(essayees[(jour, p)])), nombre(c["ok"]), nombre(c["inchangée"]), nombre(c["modifiée"]),
-                       nombre(c["échec"]), nombre(c["à faire à la main"])])
+                       nombre(c["échec"]), nombre(c["suspecte"]), nombre(c["à faire à la main"])])
 style.tableau([("Day", "ac-serre"), ("Pass", "ac-serre"), ("Series tried", "ac-nombre"), ("First version", "ac-nombre"),
-               ("Unchanged", "ac-nombre"), ("Changed", "ac-nombre"), ("Failed", "ac-nombre"), ("Manual", "ac-nombre")],
+               ("Unchanged", "ac-nombre"), ("Changed", "ac-nombre"), ("Failed", "ac-nombre"), ("Shortened", "ac-nombre"), ("Manual", "ac-nombre")],
               lignes, lignes_en_evidence=evidence, compact=True)
 style.petit("A pass after the first one retries the series that failed, or reruns some sources by hand. "
             "First version: the series was collected for the first time, with nothing to compare it with. "
+            "Shortened: the series received stops earlier than the version in force, so it was not used. "
             "Manual: no automatic source for the series on that day.")
 if notes is not None and not notes.empty:
     for n in notes.itertuples():
@@ -142,7 +144,7 @@ style.petit(f"{len(vue)} of {len(derniere)} series shown. Last change: last day 
             "(or a first version). Last success: last day on which the source answered. Click a series name to open its page.")
 
 # ---------- erreurs ----------
-echecs = journal[journal["statut"] == "échec"]
+echecs = journal[journal["statut"].isin(RATES)]
 if not echecs.empty:
     with st.expander(f"Error messages ({len(echecs)} failed attempts)"):
         erreurs = (echecs.assign(message=echecs["detail"].str.slice(0, 160))

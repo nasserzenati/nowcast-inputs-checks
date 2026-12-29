@@ -79,4 +79,7 @@ IN-43;Inputs;Treatment (automatic);Corrected copy of the week's databases: scale
 IN-44;Inputs;Revisions;Values removed from the history (past values present last week, empty now);1;;Done;;controle_hebdo.py;Done
 IN-45;Inputs;Revisions;Values added to the history (past months filled in that were empty last week);1;;Done;;controle_hebdo.py;Done
 IN-46;Inputs;Timeliness;Download failing in the public collection (the collection code itself, from its daily log);0;;Tested;;app_controle/alertes.py;Done
+IN-47;Inputs;Validity;Processed data incomplete: input missing from the adjusted or transformed database, or another latest month than in the raw one;0;;Tested;;controle_hebdo.py;Done
+IN-48;Inputs;Validity;Targets of the models that are not inputs: checks on values, revisions and structure, target missing;2;;Tested;;controle_hebdo.py;Done
+IN-49;Inputs;Completeness;Series received shorter than the version in force, or empty: not used, version in force kept, collection alert;0;;Tested;;collecte_entrees/collecter.py;Done
 OPS-16;Operation;Usability;Weekly alert load against the agreed budget (new alerts a week);;;Done;;app_controle/vues/controles_publics.py, config_controles.json;Done

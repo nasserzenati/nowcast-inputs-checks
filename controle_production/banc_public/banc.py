@@ -136,15 +136,20 @@ def preparer():
     rev[rev.basis == "ALFRED"].to_csv(os.path.join(DOSSIER, "revisions_annuelles_public.csv"), sep=";", index=False)
     ch.C["revision_calendar"] = os.path.join(DOSSIER, "revisions_annuelles_public.csv")
     # weights of the inputs: published news exist only from 2026, so the bench uses today's weights for every week
-    # (assumption: the weights are stable enough; stated in the README)
+    # (assumption: the weights are stable enough; stated in the README). Today = the day the collection is cut at
     pub_out = os.path.join(pub, "update_unctad_nowcasts", "output", "nowcast_data_output.csv")
-    w = ch.poids_series(pub_out, H.codes, "2100-01-01")
+    w = ch.poids_series(pub_out, H.codes, H.jour_collecte)
     pd.DataFrame([{"code": k, "weight": v[0]} for k, v in w.items()]).to_csv(
         os.path.join(DOSSIER, "poids_publics.csv"), sep=";", index=False)
     ch.C["checklist_weights_fallback"] = os.path.join(DOSSIER, "poids_publics.csv")
     ch.C["release_calendar"] = ""
     ch.pd.read_csv = lire
     return DOSSIER
+
+
+def dater(d):
+    """The day the collection was cut at and the hash of the data, on every row of a result file (22.12.2026)."""
+    return d.assign(collection_day=H.jour_collecte, data_hash=H.empreinte)
 
 
 def lancer(jour, rapports):
@@ -555,6 +560,8 @@ def main():
     ap.add_argument("--windows-periods", action="store_true", help="variant W: timing windows in periods of the series")
     ap.add_argument("--quarterly", type=int, default=0, help="--delay: this many extra trials per period on the "
                     "quarterly series (there is one, x_world)")
+    ap.add_argument("--collection-day", help="last day of the public collection used, or 'latest' (default: "
+                    "config_controles.json, bench.collection_day)")
     ap.add_argument("--merge-delay", action="store_true", help="merge the parts of a --delay run and print the table")
     a = ap.parse_args()
     global RUN_C, GARDER
@@ -582,14 +589,15 @@ def main():
             liste_controle(e)
         tableaux_c(e, p, n.groupby("period").size().to_dict())
         return
-    H = historique.Historique()
+    H = historique.Historique(jour_collecte=a.collection_day)
+    print(f"Public collection as of {H.jour_collecte}, data {H.empreinte}")
     if a.z_min is not None:
         ch.Z = a.z_min
     preparer()
     rapports = tempfile.mkdtemp(prefix="banc_rapports_")
     if a.delay:
         r = delais(a.seed + a.part, a.delay, rapports, a.quarterly)
-        r.to_csv(os.path.join(SORTIE, f"delais_{a.tag}_part{a.part}.csv"), sep=";", index=False)
+        dater(r).to_csv(os.path.join(SORTIE, f"delais_{a.tag}_part{a.part}.csv"), sep=";", index=False)
         return print(r.to_string(index=False))
     tirage = [x for k, x in enumerate(semaines(a.seed, a.weeks)) if k % a.parts == a.part
               and (not GARDER or any(x[0].startswith(g) for g in GARDER))]
@@ -599,9 +607,9 @@ def main():
         p, l = essai_semaine(per, jour, rng, rapports)
         propres.append(p)
         essais += l
-    pd.concat(propres).to_csv(os.path.join(SORTIE, f"propres_{a.tag}_part{a.part}.csv"), sep=";", index=False)
-    pd.DataFrame(essais).to_csv(os.path.join(SORTIE, f"essais_{a.tag}_part{a.part}.csv"), sep=";", index=False)
-    pd.DataFrame(tirage, columns=["period", "week"]).to_csv(os.path.join(SORTIE, f"semaines_{a.tag}_part{a.part}.csv"),
+    dater(pd.concat(propres)).to_csv(os.path.join(SORTIE, f"propres_{a.tag}_part{a.part}.csv"), sep=";", index=False)
+    dater(pd.DataFrame(essais)).to_csv(os.path.join(SORTIE, f"essais_{a.tag}_part{a.part}.csv"), sep=";", index=False)
+    dater(pd.DataFrame(tirage, columns=["period", "week"])).to_csv(os.path.join(SORTIE, f"semaines_{a.tag}_part{a.part}.csv"),
                                                           sep=";", index=False)
     print(f"{len(tirage)} weeks, {len(essais)} injected errors -> resultats/")
 

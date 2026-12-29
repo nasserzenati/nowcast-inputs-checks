@@ -8,7 +8,9 @@ collecte_entrees/archive/tests_acces/<date>/comparaisons/<id>__<source>.csv. For
   - differs from the backup source: over the last `backup_recent_months` common months, the gap between the two growth
     rates is unusual against the series' own past gaps (robust z >= `backup_robust_z`, median and MAD of the gaps since
     2010, at least `backup_min_common` months) and at least `backup_min_gap_typical_changes` of the series' typical
-    change (rounding between two copies of one source is not a gap). Severity 2: a question for the source, not a confirmed error;
+    change (rounding between two copies of one source is not a gap). Severity 2: a question for the source, not a confirmed error.
+    When the backup has been an identical copy so far, z cannot be computed: any recent gap of that size counts
+    (config: backup_identical_copies, on since 22.12.2026);
   - backup source ahead (information): the backup already has a month the collection does not have yet.
 Writes rapports/backup_alerts_<date>.csv and rapports/backup_check_<date>.md (date of the backup download).
 Usage:  python3 comparer_secours.py [--date YYYY-MM-DD]
@@ -32,9 +34,10 @@ def derniere_date(avant=None):
     return dates[-1] if dates else None
 
 
-def comparer(jour, cat, tests, dossier=None):
+def comparer(jour, cat, tests, dossier=None, bilan=None):
     """Alerts for the backup download of `jour`. cat: collection catalogue (index id); tests: sources_secours.csv;
-    dossier: folder of the month-by-month comparisons (default: that of the download; tests use a temporary one)."""
+    dossier: folder of the month-by-month comparisons (default: that of the download; tests use a temporary one); bilan: a dict that
+    receives the series judged, by "gaps" (robust z) or "identical copy"."""
     dossier = dossier or os.path.join(TESTS, jour, "comparaisons")
     al = []
     valides = cat[cat.backup_status == "validé"]
@@ -64,9 +67,11 @@ def comparer(jour, cat, tests, dossier=None):
         # copies of the same source differ by rounding only, which a near-zero MAD would turn into huge z)
         typique = np.median(np.abs(commun.a - commun.a.median())) * 1.4826
         # 21.12.2026: a backup that has been an identical copy so far (mad 0) was never checked, since z cannot be
-        # computed; with backup_identical_copies (off until decided), any recent gap that matters for the series counts
+        # computed; with backup_identical_copies (on since 22.12.2026), any recent gap that matters for the series counts
         copie = mad == 0 and K.get("backup_identical_copies", False)
         if mad > 0 or copie:
+            if bilan is not None:
+                bilan[sid] = "gaps" if mad > 0 else "identical copy"
             for m, e in recents.items():
                 z = (e - passe.median()) / mad if mad > 0 else (np.inf if e != passe.median() else 0.0)
                 if abs(z) >= K["backup_robust_z"] and abs(e - passe.median()) >= K["backup_min_gap_typical_changes"] * typique:
@@ -93,13 +98,16 @@ def main():
         raise SystemExit("No backup download yet: run collecte_entrees/tester_sources_secours.py")
     cat = pd.read_csv(os.path.join(COLLECTE, "catalogue_series.csv"), sep=";", dtype=str, keep_default_na=False).set_index("id")
     tests = pd.read_csv(os.path.join(TESTS, jour, "sources_secours.csv"), sep=";")
-    al = comparer(jour, cat, tests)
+    juges = {}
+    al = comparer(jour, cat, tests, bilan=juges)
     os.makedirs(os.path.join(ICI, "rapports"), exist_ok=True)
     al.to_csv(os.path.join(ICI, "rapports", f"backup_alerts_{jour}.csv"), sep=";", index=False)
     n = int((cat.backup_status == "validé").sum())
     lignes = [f"# Input series against their backup sources – download of {jour}", "",
               f"{n} series have a validated backup source (public, never used automatically). "
-              "A gap is a question for the source, not a confirmed error.", "",
+              "A gap is a question for the source, not a confirmed error.",
+              f"Compared this time: {len(juges)} of {n}, of which {list(juges.values()).count('identical copy')} whose backup "
+              "was an identical copy until now (any gap that matters is flagged).", "",
               f"- Differs from the backup source: {(al.check == 'differs from the backup source').sum()}",
               f"- Backup source ahead: {(al.check == 'backup source ahead').sum()}", ""]
     if len(al):
@@ -109,7 +117,7 @@ def main():
         lignes.append("No gap with the backup sources.")
     with open(os.path.join(ICI, "rapports", f"backup_check_{jour}.md"), "w") as f:
         f.write("\n".join(lignes) + "\n")
-    print("\n".join(lignes[:7]))
+    print("\n".join(lignes[:8]))
 
 
 if __name__ == "__main__":

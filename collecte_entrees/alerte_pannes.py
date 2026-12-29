@@ -5,7 +5,8 @@ Lancé à la fin de chaque passage de collecter.py (9h30, 13h30, 21h30), ou à l
     python3 alerte_pannes.py            # calcule l'état, écrit ALERTE_COLLECTE.md, notifie si panne
     python3 alerte_pannes.py --test     # envoie une notification de test, sans rien écrire
 
-Une série est « en panne » si son dernier essai du jour est un échec (ou une réponse vide). On donne pour chacune la
+Une série est « en panne » si son dernier essai du jour est un échec, une réponse vide ou une série
+raccourcie (statut « suspecte » : elle s'arrête plus tôt que la version enregistrée, qui reste en vigueur). On donne pour chacune la
 date de son dernier succès, donc depuis quand elle est en panne. Si aucune collecte n'a eu lieu aujourd'hui après
 13h30, c'est aussi une panne (Mac éteint, réseau absent, script planté).
 
@@ -30,7 +31,7 @@ JOURNAL = os.path.join(ICI, "archive", "journal.csv")
 FICHIER = os.path.join(ICI, "ALERTE_COLLECTE.md")
 ETAT = os.path.join(ICI, "logs", "alerte_etat.json")  # séries déjà signalées par une fenêtre
 SUCCES = ("ok", "inchangée", "modifiée")
-PANNE = ("échec", "vide")
+PANNE = ("échec", "vide", "suspecte")  # suspecte : série raccourcie, pas utilisée (22.12.2026)
 
 
 def etat_pannes(aujourd_hui=None, journal=JOURNAL, heure=None):
@@ -52,7 +53,7 @@ def etat_pannes(aujourd_hui=None, journal=JOURNAL, heure=None):
         if r["statut"] in PANNE:
             ds = dernier_succes.get(sid, "")
             jours = (dt.date.fromisoformat(aujourd_hui) - dt.date.fromisoformat(ds)).days if ds else None
-            pannes.append({"serie": sid, "methode": r["methode"], "detail": r["detail"][:160], "dernier_succes": ds or "jamais", "jours": jours})
+            pannes.append({"serie": sid, "methode": r["methode"], "statut": r["statut"], "detail": r["detail"][:160], "dernier_succes": ds or "jamais", "jours": jours})
     absente = not dernier_jour and heure >= "13:30"
     return pannes, absente
 
@@ -63,7 +64,8 @@ def texte_alerte(pannes, absente, aujourd_hui):
     out = []
     for p in pannes:
         depuis = f"dernier succès le {p['dernier_succes']}" + (f", soit {p['jours']} jour(s)" if p["jours"] else "")
-        out.append(f"{p['serie']} ({p['methode']}) : {depuis} — {p['detail']}")
+        quoi = "SÉRIE RACCOURCIE, à vérifier à la source (si c'est voulu : collecter.py --accepter), " if p.get("statut") == "suspecte" else ""
+        out.append(f"{p['serie']} ({p['methode']}) : {quoi}{depuis} — {p['detail']}")
     return out
 
 

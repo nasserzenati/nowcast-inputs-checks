@@ -3420,6 +3420,294 @@ class Exportateur(unittest.TestCase):
         self.assertTrue(st["x_c"].startswith("Not collected on 2026-11-16"))  # not a successful download
 
 
+class SuitesAudit(Base):
+    """Corrections of 22.12.2026, after the internal audit of the checks."""
+
+    def valeur(self, facteurs, col="lvl", mois="2024-12-01"):
+        """The value of one month multiplied by facteurs[week] in the raw and adjusted files of that week."""
+        def m(s, nom, d):
+            if s in facteurs and nom in ("database", "database_sa"):
+                d.loc[d.date == pd.Timestamp(mois), col] *= facteurs[s]
+            return d
+        return m
+
+    # ---- follow-up of a wrong value
+    def suivre(self, facteurs, modifier=None):
+        m0 = self.valeur(facteurs)
+        nc = self.fabriquer((lambda s, nom, d: modifier(s, nom, m0(s, nom, d))) if modifier else m0)
+        out = {}
+        for s in S[4:]:
+            al = lancer_entrees(nc, self.tmp, s, suivi=True)
+            out[s] = al[(al.series == "lvl") & al.check.isin(["unusual new value", "possible scale error"])]
+        return out
+
+    def test_erreur_qui_s_aggrave_reste_ouverte(self):
+        r = self.suivre({S[4]: 1.6, S[5]: 2.4, S[6]: 2.4, S[7]: 2.4})
+        self.assertEqual(set(r[S[4]].status), {"new"}, r[S[4]].to_string())
+        for s in S[5:]:  # 2.4 instead of 1.6: further away, the old rule closed the alert
+            self.assertTrue(len(r[s]) and (r[s].first_seen == S[4]).any(), f"{s}: {r[s].to_string()}")
+
+    def test_erreur_corrigee_se_ferme(self):
+        r = self.suivre({S[4]: 1.6})  # right from the second week on
+        self.assertTrue(len(r[S[4]]))
+        self.assertEqual(len(r[S[5]]), 0, r[S[5]].to_string())
+
+    def test_historique_change_d_echelle_ne_ferme_pas(self):
+        def tout(s, nom, d):  # from week 6 on, the whole series in another base year: x 0.5
+            if s in S[5:] and nom in ("database", "database_sa"):
+                d["lvl"] *= 0.5
+            return d
+        r = self.suivre({s: 1.6 for s in S[4:]}, tout)
+        for s in S[5:]:
+            self.assertTrue(len(r[s]), f"{s}: the error is still there, the alert must be too")
+        self.assertIn("whole history rescaled", " ".join(r[S[5]].detail))
+
+    def test_regle_mi_chemin(self):
+        """0 corrected into a value far on the other side of the reference is a correction, not a worse error."""
+        for v, ref, a, attendu in [(160, 100, 240, False), (160, 100, 125, True), (160, 100, 135, False),
+                                   (0, 100, 180, True), (0, 100, 60, True), (0, 100, -50, False)]:
+            self.assertEqual(suivi.resolue("halfway", pd.Series({"value": v, "ref": ref}), a), attendu, (v, ref, a))
+
+    # ---- known issue
+    def test_probleme_connu_reste_connu_puis_revient_s_il_s_aggrave(self):
+        def al(gr):
+            return pd.DataFrame([{"check": "late data", "target": "lvl", "month": "", "value": "", "base": "", "ref": "",
+                                  "part": "", "detail": "x", "severity": gr}])
+        j = os.path.join(self.tmp, "j.csv")
+        with open(j, "w") as f:
+            f.write("date;side;check;target;month;verdict;comment\n2025-01-08;inputs;late data;lvl;;known issue;\n")
+        etat = os.path.join(self.tmp, "suivi")
+        statuts = []
+        for run, gr in zip(S, [2, 2, 2, 3, 3]):
+            vue, _ = suivi.suivre(al(gr), "inputs", run, etat, j, None, 8)
+            statuts.append(vue.status.iloc[0])
+        self.assertEqual(statuts, ["known issue", "known issue", "known issue", "new", "ongoing"])
+        self.assertIn("worse since", pd.read_csv(os.path.join(etat, "suivi_inputs", f"{S[3]}.csv"), sep=";").detail.iloc[0])
+
+    # ---- adjusted and transformed files
+    def test_fichiers_traites_incomplets(self):
+        def m(s, nom, d):
+            if s == DERNIERE and nom == "database_tf":
+                d = d.drop(columns="lvl")
+            if s == DERNIERE and nom == "database_sa":
+                d.loc[derniere_valeur(d, "bal"), "bal"] = np.nan
+            return d
+        al = lancer_entrees(self.fabriquer(m), self.tmp)
+        x = al[al.check == "processed data incomplete"]
+        self.assertEqual(set(zip(x.series, x.part)), {("lvl", "transformed"), ("bal", "seasonally adjusted")}, al.to_string())
+        self.assertEqual(set(x.severity), {"3"})
+
+    # ---- targets of the models
+    def cible(self, modifier):
+        def m(s, nom, d):
+            if nom == "catalog":
+                return pd.concat([d, d[d.code == "qtr"].assign(code="x_world", name="World exports", download_group=9)],
+                                 ignore_index=True)
+            if nom.startswith("database"):
+                d = d.copy()
+                d["x_world"] = d["qtr"] * 3 if nom != "database_tf" else d["qtr"]
+                d = modifier(s, nom, d)
+            return d
+        return self.fabriquer(m)
+
+    def test_cible_controlee_sans_etre_en_retard(self):
+        self.assertEqual(ch.lire_cibles(self.cible(lambda s, n, d: d), ["lvl"])[0], "x_world")
+        al = lancer_entrees(self.cible(lambda s, n, d: d), self.tmp)
+        self.assertEqual(len(al), 0, al.to_string())  # no log row, no news: normal for a target
+
+        def historique(s, nom, d):
+            if s == DERNIERE and nom in ("database", "database_sa"):
+                d["x_world"] *= 1.5
+            return d
+        al = lancer_entrees(self.cible(historique), self.tmp)
+        x = al[al.series == "x_world"]
+        self.assertIn("history rescaled", set(x.check), al.to_string())
+        self.assertEqual(set(x.models), {"target"})
+        self.assertEqual(set(al.series), {"x_world"})
+
+    def test_cible_disparue(self):
+        def m(s, nom, d):
+            return d.drop(columns="x_world") if s == DERNIERE else d
+        al = lancer_entrees(self.cible(m), self.tmp)
+        self.assertEqual(set(zip(al.check, al.series)), {("target missing", "x_world")}, al.to_string())
+
+    # ---- very large revision, off by default
+    def test_tres_grande_revision(self):
+        nc = self.fabriquer(self.valeur({s: 1.15 for s in S[6:]}, mois="2023-06-01"))
+        self.assertIsNone(ch.C["large_revision_followed_from"])
+        al = lancer_entrees(nc, self.tmp, S[6], suivi=True)
+        self.assertIn("large revision", self.checks(al, "lvl"))
+        self.assertNotIn("very large revision", self.checks(al, "lvl"))
+        shutil.rmtree(os.path.join(self.tmp, "suivi"))
+        try:
+            ch.C["large_revision_followed_from"] = 8
+            a1 = lancer_entrees(nc, self.tmp, S[6], suivi=True)
+            a2 = lancer_entrees(nc, self.tmp, S[7], suivi=True)
+        finally:
+            ch.C["large_revision_followed_from"] = None
+        for al, statut in [(a1, "new"), (a2, "ongoing")]:
+            x = al[(al.series == "lvl") & (al.check == "very large revision")]
+            self.assertEqual(x.status.tolist(), [statut], al.to_string())
+            self.assertEqual(x.severity.astype(float).tolist(), [2.0])
+
+    # ---- report in two parts
+    def test_rapport_en_deux_parties(self):
+        al = pd.DataFrame([["a", "late data", 3, "new"], ["b", "late data", 2, "ongoing"], ["b", "large revision", 1, "ongoing"],
+                           ["c", "late data", 2, "known issue"], ["d", "release later than usual", 1, "new"],
+                           ["e", "release later than usual", 1, "confirmed error"]],
+                          columns=["series", "check", "severity", "status"])
+        al = al.assign(name=al.series, models="", detail="x", first_seen=S[0], month="")
+        self.assertEqual(suivi.a_traiter(al).tolist(), [True, True, True, False, False, True])
+        md = "\n".join(ch.rapport_suivi(al, pd.DataFrame()))
+        agir, savoir = md.split("## To know")
+        self.assertIn("## To act on (3 series)", agir)
+        self.assertNotIn("(c)", agir)
+        self.assertTrue("(c)" in savoir and "(d)" in savoir and "(a)" not in savoir)
+        self.assertEqual(suivi.compte_controles({"x": 2, "y": 0, "z": 0}), ["- X: 2 series", "- Nothing from the 2 other checks."])
+
+    # ---- outputs
+    def sorties(self, modifier, semaine=DERNIERE):
+        nc = self.fabriquer(lambda s, nom, d: modifier(d) if nom == "output" else d)
+        return lancer_sorties(nc, self.tmp, semaine)
+
+    def test_periode_sans_nowcast_est_absente(self):
+        """Only news rows left for a period (its nowcast row is gone): the period is missing."""
+        def m(d):
+            return d[~((d.date_forecast == DERNIERE) & (d.target == "x_world") & (d.series == "nowcast"))]
+        al = self.sorties(m)
+        self.assertIn("period missing", set(al[al.nowcast == "Merchandise, values"].check), al.to_string())
+
+    def test_fin_normale_trimestre_et_annee(self):
+        w = pd.DataFrame({"run": ["2026-11-03"] * 3, "nowcast": ["serv", "serv", "gdp"], "period": ["2026Q3", "2026Q4", "2025"]})
+        self.assertFalse(cs.fin_normale(w, "serv", "2026Q3", "2026-11-03", "2026-11-10"))  # 41 days after the end
+        self.assertTrue(cs.fin_normale(w, "serv", "2026Q3", "2026-11-03", "2026-11-24"))   # 55 days
+        self.assertFalse(cs.fin_normale(w, "gdp", "2025", "2026-11-03", "2026-06-02"))
+        self.assertTrue(cs.fin_normale(w, "gdp", "2025", "2026-11-03", "2026-11-24"))
+        self.assertFalse(cs.fin_normale(w, "serv", "2026Q4", "2026-11-03", "2027-12-01"))  # not the oldest one
+
+    def test_premier_passage_d_une_periode(self):
+        """A new quarter opened this run: its single large news and its revisions are checked, its level change is not."""
+        def m(d):
+            n = [{"date_forecast": DERNIERE, "target_period": "2025-06-01", "target": "x_world", "series": s, "full_series_name": s,
+                  "value": v} for s, v in [("nowcast", 0.05), ("revisions", 0.02), ("lvl", 0.03), ("bal", 0.0001)]]
+            return pd.concat([d, pd.DataFrame(n)], ignore_index=True)
+        al = self.sorties(m)
+        x = al[(al.nowcast == "Merchandise, values") & (al.period == "2025Q2")]
+        self.assertTrue({"one series", "revisions"} <= set(x.check), al.to_string())
+        self.assertFalse({"large change", "news do not add up"} & set(x.check), al.to_string())
+
+    def test_chiffre_officiel_aberrant(self):
+        """A wrong official figure neither widens the range of the level check nor passes for information only."""
+        runs = [f"2025-{m:02d}-{j:02d}" for m in range(1, 5) for j in (7, 14, 21, 28)] + ["2025-05-06"]
+        w = pd.concat([pd.DataFrame({"nowcast": "serv", "period": p, "run": runs, "level": np.linspace(1, 3, len(runs)) + k})
+                       for k, p in enumerate(["2025Q1", "2025Q2"])], ignore_index=True)
+        w.loc[(w.run == runs[-1]) & (w.period == "2025Q2"), "level"] = 50.0
+        actual = pd.DataFrame({"run": ["2025-01-07"] * 2, "nowcast": "serv", "period": ["2024Q4", "2024Q3"], "value": [2.0, 927.0]})
+        self.assertEqual(cs.hors_plage(w, actual, runs[-1]).period.tolist(), ["2025Q2"])
+        dossier = os.path.join(self.tmp, "vus")
+        os.makedirs(dossier)
+        actual.to_csv(os.path.join(dossier, "2025-04-28.csv"), sep=";", index=False)
+        for v, gr in [(2.5, 1), (927.0, 2)]:
+            nouveau = pd.DataFrame({"run": ["2025-05-06"], "nowcast": "serv", "period": ["2025Q1"], "value": [v]})
+            base = actual[actual.value < 100]
+            al, _ = cs.actuels_nouveaux(w[w.level < 50], pd.concat([base, nouveau]), runs[-1], dossier)
+            self.assertEqual(al.severity.tolist(), [gr], al.to_string())
+
+    # ---- evaluation bench
+    def test_collecte_arretee_a_un_jour(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(ICI), "banc_public"))
+        import historique
+        b = pd.DataFrame({"id": "a", "valeur": ["1", "2", "3"], "debut_validite": ["2026-12-01", "2026-12-10", "2026-12-20"],
+                          "fin_validite": ["2026-12-10", "2026-12-20", ""]})
+        x = historique.arreter_collecte(b, "2026-12-15")
+        self.assertEqual(x.valeur.tolist(), ["1", "2"])
+        self.assertEqual(x.fin_validite.tolist(), ["2026-12-10", ""])  # the value replaced on 20.12 was still in force
+
+
+class CollecteRaccourcie(unittest.TestCase):
+    """A series received shorter than the version in force is not used (collecte_entrees/collecter.py, 22.12.2026)."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ICI)), "collecte_entrees"))
+        try:
+            import alerte_pannes
+            import collecter
+        except ImportError as e:
+            raise unittest.SkipTest(f"collection script not importable: {e}")
+        cls.c, cls.a = collecter, alerte_pannes
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="test_collecte_")
+        self.garde = {k: getattr(self.c, k) for k in ("ROOT", "ARCH", "wait_network", "fetch_ons")}
+        self.c.ROOT, self.c.ARCH, self.c.wait_network = self.tmp, os.path.join(self.tmp, "archive"), lambda: True
+        with open(os.path.join(self.tmp, "catalogue_series.csv"), "w", encoding="utf-8") as f:
+            f.write("id;series;method;url;code;notes\ns1;Series 1;ons;;;\n")
+        d = os.path.join(self.c.ARCH, "2026-01-05", "series")
+        os.makedirs(d)
+        self.serie("2026-01").to_csv(os.path.join(d, "s1.csv"), sep=";", index=False)
+        self.jour = os.path.join(self.c.ARCH, pd.Timestamp.today().strftime("%Y-%m-%d"))
+
+    def tearDown(self):
+        for k, v in self.garde.items():
+            setattr(self.c, k, v)
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def serie(self, fin, n=12):
+        p = pd.period_range(end=fin, periods=n, freq="M").astype(str)
+        return pd.DataFrame({"period": p, "value": np.arange(float(n))})
+
+    def collecter(self, recu, *options):
+        self.c.fetch_ons = lambda r: [(r["id"], b"raw", "csv", recu.copy())]
+        sys.argv = ["collecter.py", *options]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.c.main()
+        return pd.read_csv(os.path.join(self.c.ARCH, "journal.csv"), sep=";", dtype=str, keep_default_na=False)
+
+    def test_raccourcie_puis_retablie(self):
+        ici = os.path.join(self.jour, "series", "s1.csv")
+        j = self.collecter(self.serie("2025-10"))
+        self.assertEqual(j.statut.tolist(), ["suspecte"])
+        self.assertIn("2025-10", j.detail.iloc[0])
+        self.assertFalse(os.path.exists(ici))  # the version in force does not change
+        self.assertTrue(os.path.exists(os.path.join(self.jour, "suspectes", "s1__serie.csv")))
+        pannes, _ = self.a.etat_pannes(os.path.basename(self.jour), os.path.join(self.c.ARCH, "journal.csv"), "12:00")
+        self.assertEqual([p["serie"] for p in pannes], ["s1"])
+        self.assertIn("RACCOURCIE", self.a.texte_alerte(pannes, False, "")[0])
+        j = self.collecter(self.serie("2026-02", 13))  # asked again at the next pass of the day: complete
+        self.assertEqual(j.statut.tolist(), ["suspecte", "modifiée"])
+        self.assertTrue(os.path.exists(ici))
+        self.assertEqual(self.a.etat_pannes(os.path.basename(self.jour), os.path.join(self.c.ARCH, "journal.csv"), "12:00")[0], [])
+
+    def test_vide(self):
+        j = self.collecter(self.serie("2026-01").iloc[0:0])
+        self.assertEqual(j.statut.tolist(), ["suspecte"])
+        self.assertFalse(os.path.exists(os.path.join(self.jour, "series", "s1.csv")))
+
+    def test_acceptee_a_la_main(self):
+        self.collecter(self.serie("2025-10"))
+        j = self.collecter(self.serie("2025-10"), "--accepter", "s1")
+        self.assertEqual(j.statut.tolist(), ["suspecte", "modifiée"])
+        self.assertTrue(os.path.exists(os.path.join(self.jour, "series", "s1.csv")))
+
+    def test_meme_fin_ou_plus_tard(self):
+        p = os.path.join(self.c.ARCH, "2026-01-05", "series", "s1.csv")
+        self.assertEqual(self.c.raccourcie(self.serie("2026-01", 10), p), "")
+        self.assertEqual(self.c.raccourcie(self.serie("2026-02"), p), "")
+        self.assertEqual(self.c.raccourcie(self.serie("2025-01"), None), "")  # first version
+
+    def test_echecs_et_journal_exporte(self):
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(ICI)), "app_controle"))
+        import alertes
+        j = pd.DataFrame([["2026-12-01", "s1", "ok", ""], ["2026-12-02", "s1", "suspecte", "shorter"]],
+                         columns=["date", "serie", "statut", "detail"])
+        self.assertEqual(alertes.echecs_collecte(j, "2026-12-02").erreur.tolist(), ["shorter"])
+        sys.path.insert(0, os.path.join(os.path.dirname(ICI), "sources"))
+        import exporter_collecte_publique as ex
+        lg = ex.journal_semaine(j, {"s1": "c1"}, "2026-12-02", {})
+        self.assertTrue(lg.status.iloc[0].startswith("Failed on 2026-12-02"))
+
+
 if __name__ == "__main__":
     unittest.main()
 

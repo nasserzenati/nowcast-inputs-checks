@@ -29,6 +29,7 @@ METHODES = ["scale", "source", "last_week", "trend"]
 ORDRE = {
     "possible scale error": ["scale", "source", "trend"],
     "large revision": ["source", "last_week"],
+    "very large revision": ["source", "last_week"],
     "history rescaled": ["source", "last_week"],
     "unusual new value": ["source", "trend"],
     "impossible value": ["source", "trend"],

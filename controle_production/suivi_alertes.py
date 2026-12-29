@@ -6,12 +6,17 @@ alert therefore has its own way of being closed (RESOLUTION):
   state     the check fires again every week while the problem is there (late data, damaged file...): open while it
             fires, resolved when it stops firing;
   halfway   a wrong value (unusual value, scale error): resolved when the flagged value has moved at least halfway back
-            towards the value it was compared with (small routine revisions do not close it);
+            towards the value it was compared with (small routine revisions do not close it, and since 22.12.2026
+            neither does a value that moves further away);
   differs   a repeated value: resolved when the value is no longer the repeated one;
   restored  values removed from the history, latest month gone back: resolved when the value is back;
   manual    rescaled history, rows lost, transformed data rescaled, group back to an older version: no reliable automatic
             test; open until a reviewer closes it or it expires;
   info      for information only (large revision, actual released): reported the week it happens, never carried over.
+A week where the whole history of a series is rescaled, its open value alerts are never closed by themselves: the old
+and the new levels cannot be compared any more, so they wait for the review log or for their expiry (22.12.2026).
+A known issue (review log) stays known while nothing changes; if its severity gets higher than when it was judged, it
+comes back as new and asks for a new verdict (22.12.2026).
 Open value alerts expire after `semaines_max` weeks (status "expired", listed once). If a check could not run this
 week, open alerts it did not confirm are kept open ("not verified this run") instead of being closed.
 On the outputs, one-week events (large change, one series...) are not carried over unless a reviewer marks them as an
@@ -44,10 +49,12 @@ RESOLUTION = {
     "inputs": {"possible scale error": "halfway", "unusual new value": "halfway", "impossible value": "halfway", "repeated value": "differs",
                "unusual zero": "differs", "long repeat": "differs",
                "latest month went back": "restored", "values removed from the history": "restored",
+               "target missing": "restored",
                "history rescaled": "manual", "rows lost": "manual", "transformed data rescaled": "manual",
                "seasonal adjustment not applied": "manual",
                "group back to an older version": "manual", "large revision": "info", "annual revision": "info",
-               "sign of change reversed": "info", "values added to the history": "info"},
+               "sign of change reversed": "info", "values added to the history": "info",
+               "very large revision": "halfway"},
     "sources": {},  # comparison with the public collection: every check fires again while the gap is there
     "outputs": {"large change": "event", "one series": "event", "revisions": "event", "news do not add up": "event",
                 "actual released": "info"}}
@@ -57,6 +64,8 @@ COLS = ["side", "check", "target", "month", "part", "base", "value", "ref", "fir
 # verdict applies whatever its month (07.12.2026, review: they closed and reopened as production advanced)
 SANS_MOIS = {"newer data at the source", "older data in the public collection"}
 FERMANTS = {"real change", "false alarm"}
+# checks saying that most of a series' history changed level this week: its older value alerts cannot be compared
+RECHELONNE = {"history rescaled", "annual revision"}
 
 
 COLONNES_JOURNAL = ["date", "side", "check", "target", "month", "verdict", "comment"]
@@ -143,7 +152,9 @@ def resolue(mode, r, actuelle):
     if mode == "differs":
         return abs(a - v) > 1e-9 * max(1.0, abs(v))
     if mode == "halfway" and ref is not None and abs(v - ref) > 0:
-        return abs(a - v) >= 0.5 * abs(v - ref)
+        # halfway back towards the reference, in that direction (22.12.2026: the distance alone was measured, and a
+        # wrong value that got worse closed its own alert)
+        return (a - v) * (ref - v) >= 0.5 * (v - ref) ** 2
     return None
 
 
@@ -180,6 +191,7 @@ def suivre(al, side, run, dossier, journal_p, valeur_actuelle=None, semaines_max
     # are not verified this run (07.12.2026, second review: one failing series made the whole run degraded)
     pannes = set(al.loc[al.check == "check could not run", "target"].astype(str)) if "target" in al else set()
     degrade_pour = lambda cible: bool(pannes) and ("ALL" in pannes or str(cible) in pannes)
+    reechelonnees = set(al.loc[al.check.isin(RECHELONNE), "target"].astype(str)) if "target" in al else set()
     vue, fermees, nouvel_etat = [], [], []
     # a verdict written with a month for an alert that has none (late data, a whole-file alert...) can never apply:
     # said in the report instead of ignored (07.12.2026, review lot 2)
@@ -211,6 +223,19 @@ def suivre(al, side, run, dossier, journal_p, valeur_actuelle=None, semaines_max
         saut = _sauter(r)
         v = verdict(journal, cote_journal, r.check, r.target, r.month, r.first_seen, saut)
         r["closed_severity"] = ""
+        if v == "known issue" and r["mode"] == "state":
+            # same problem, same severity as when it was judged: it stays known. Worse: a new episode, to judge again
+            gr = _nombre(ancien.get("closed_severity", "")) if ancien is not None else None
+            gr = gr if gr is not None else _nombre(ancien.get("severity", "")) if ancien is not None else None
+            gr = gr if gr is not None else _nombre(r.severity)
+            if gr is not None and _nombre(r.severity) is not None and _nombre(r.severity) > gr:
+                dv = date_verdict(journal, cote_journal, r.check, r.target, r.month, r.first_seen, saut)
+                r["detail"] = (f"{r.detail} | known issue of {dv}, worse since: severity {int(gr)} when judged, now "
+                               f"{int(_nombre(r.severity))}; a new verdict is needed")
+                deja = len(_lignes(journal, cote_journal, r.check, r.target, r.month, run))
+                r["first_seen"], r["reopened"], r["reopened_skip"], v, ancien = run, run, str(deja), "", None
+            else:
+                r["closed_severity"] = f"{gr:g}" if gr is not None else ""
         if v in FERMANTS and r["mode"] == "state":
             # a closing verdict on a state alert (late data, newer data at the source...) stops applying when the
             # problem gets worse (higher severity than when the verdict was first applied) or after semaines_max
@@ -271,6 +296,9 @@ def suivre(al, side, run, dossier, journal_p, valeur_actuelle=None, semaines_max
             continue
         r = r.copy()
         mode = r["mode"] or modes.get(r.check, "state")
+        if mode in ("halfway", "differs") and str(r.target) in reechelonnees:
+            mode = r["mode"] = "manual"  # kept in the state: next week's level cannot be compared either
+            r["detail"] = f"{str(r.detail).split(' | still open since ')[0]} | whole history rescaled on {run}"
         v = verdict(journal, cote_journal, r.check, r.target, r.month, r.first_seen, _sauter(r))
         semaines = (pd.Timestamp(run) - pd.Timestamp(r.first_seen)).days // 7
         actuelle = valeur_actuelle(r.target, r.month, r.base) if valeur_actuelle is not None and r.month else None
@@ -325,3 +353,19 @@ def suivre(al, side, run, dossier, journal_p, valeur_actuelle=None, semaines_max
     # rows come from this run's alerts and from the state: their labels can repeat, so the index is renumbered
     # (duplicated labels stopped the report, fixed on 08.12.2026)
     return pd.DataFrame(garder).reset_index(drop=True), pd.DataFrame(fermees).reset_index(drop=True)
+
+
+def a_traiter(al):
+    """The part of the followed alerts that asks for something (22.12.2026): not judged a known issue, and either a
+    confirmed error or a severity of 2 or more. A series keeps its lines of one status together: if one of them is to
+    act on, its information goes with it."""
+    gr = pd.to_numeric(al.severity).groupby([al.series, al.status]).transform("max")
+    return (al.status != "known issue") & ((gr >= 2) | (al.status == "confirmed error"))
+
+
+def compte_controles(comptes, unite=" series"):
+    """Summary lines of a report: the checks that raised something, then how many raised nothing (22.12.2026)."""
+    muets = sum(1 for n in comptes.values() if not n)
+    return ([f"- {c.capitalize()}: {n}{unite}" for c, n in comptes.items() if n]
+            + ([f"- Nothing from the {muets} other checks."] if muets and muets < len(comptes) else
+               [f"- Nothing from the {muets} checks."] if muets else []))
